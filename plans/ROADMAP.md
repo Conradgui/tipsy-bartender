@@ -40,7 +40,7 @@
 - 三视角成熟度：A 工程/数据 已封板(P1 完成) · B 产品/设计 100%(P2 完成) · C 埋点闭环 100%(P3 完成：导出+分析闭环)、上线门控 ≈95%（真机验收已通过，仅 MP 提交待 Conrad）。
 - 目录：**50 杯** approved（catalogVersion 2026-07-21），CRI 27/27 + behavior 16/16 自动化测试绿；P1 筛选分区 12/12、P3 analyze-behavior.py 实测可用。
 - 埋点采集：✅ 真实可用（本地）。
-- 推荐核心：✅ mood/酒感洗牌 + 冷/热启动文案（**不读行为统计**，符合 Phase D 封禁）。
+- 推荐核心：✅ mood/酒感加权 + 冷/热启动文案 + **埋点行为反哺（ADR-010, 2026-07-31 接入：封顶 +12 属性级加成）**；全部本地计算，零后端。
 - **真机行为复测 A9/C5：✅ 已通过**（Conrad 2026-07-22 真机验收，无问题；见 phase-bc-test-form.md）。DevTools Runtime Verification 同步通过。
 - 分享功能：✅ 已落地（detail/discover/library 三页 `onShareAppMessage` + `onShareTimeline`，P2.1）。
 - 埋点导出：✅ 已闭环（酒柜页长按标题 → `exportBehaviorStore()` 全保真 JSON → 导出页屏显+复制；`analyze-behavior.py` 出 7 指标报告，P3）。
@@ -48,7 +48,7 @@
 ---
 
 ## 3. Definition of Done（✅ 已决 · 2026-07-21）
-- **(a) v1 推荐形态**：✅ **接受 mood/酒感洗牌 + 冷/热文案即「推荐完成」**。Phase D 维持封禁，不反哺排序。
+- **(a) v1 推荐形态**：✅ **mood/酒感加权 + 冷/热文案 + 埋点行为反哺（ADR-010 封顶 +12 加成）即「推荐完成」**。Phase D 作为"偏好画像 / Warm Hero / 全量 Ranking"远期阶段仍 🚫 未批准；行为反哺（窄口径、端侧、封顶）已先行接入。
 - **(b) 埋点完成定义**：✅ **本地采集 + JSON 导出即「埋点完成」**。不做看板；「怎么梳理/使用」写独立文档 `analytics-usage.md`。
 - **(c) 分享功能**：✅ **v1 即上** `onShareAppMessage` + `onShareTimeline`（详情页转发）。
 - **(d) 导出触发形态**：✅ **采纳推荐 = 酒柜页隐藏长按标题触发**（生产期可见但不干扰普通用户；非 DevTools-only，以采集真实数据）。

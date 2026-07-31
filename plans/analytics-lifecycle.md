@@ -89,11 +89,12 @@
 - 输出上述指标表（打印 + 写 `analysis-<ts>.md`）；
 - 纯标准库（`json`/`collections`/`datetime`），无第三方依赖，零后端可跑。
 
-### 3.3 反哺闭环（未来，需解禁 Phase D）
+### 3.3 反哺闭环（窄口径已落地，全量仍属 Phase D）
 当导出分析显示某 mood 下 swap-away 偏高，可：
 1. 线下调整 `moodTags` 标注 / 候选集权重；或
-2. 若解禁 Phase D：把 `getStats()` 接入 `discover` 候选排序（按 impression/makeComplete 升权、swapAway 降权）。
-本设计为该闭环预留了数据燃料，但**不在 v1 实现**。
+2. 行为反哺（ADR-010 已落地）：端侧 `getStats()` 经 `learnFromBehavior()` 反推属性级偏好，对匹配酒**封顶 +12 加成**（不自动调权、不写偏好档案）。
+3. 全量 Phase D（偏好画像 / Warm Hero / 自动 Ranking 调权）仍 🚫 未批准，属未来决策。
+本设计为闭环预留了数据燃料；ADR-010 已先落地窄口径端侧反哺。
 
 ---
 

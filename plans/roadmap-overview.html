@@ -334,7 +334,7 @@
       </div>
       <div class="body">
         <table>
-          <tr><td class="k">说明</td><td class="v">Phase D（用埋点统计反哺排序/偏好画像）= 你明确封禁。解禁前不得将 getStats() 接入推荐排序。v4 再评估 LLM。埋点先「采集 + 导出 + 分析」但不反哺，符合当前边界。</td></tr>
+          <tr><td class="k">说明</td><td class="v">Phase D 全量（偏好画像 / Ranking / LLM）= 你明确封禁，v4 再评估。注：窄口径端侧行为反哺（埋点→属性级偏好，封顶 +12 加成）已于 2026-07-31 经 <b>ADR-010</b> 先行接入打分，不属此处全量 Phase D；仍为本地计算、零后端。</td></tr>
         </table>
       </div>
     </div>
@@ -345,7 +345,7 @@
     <p class="sec-note">已全部拍板，见 ROADMAP §3 / §5。这四项决定 P2/P3/P5 的形态。</p>
     <div class="dec">
       <h4>(a) v1 推荐形态 · ✅ 已决</h4>
-      <p>Phase D 维持封禁下，「mood/酒感洗牌 + 冷/热文案」是否算推荐完成？还是要能消费行为数据（那等于解禁 Phase D）？</p>
+      <p>「mood/酒感加权 + 冷/热文案 + 行为反哺（ADR-010 封顶 +12）」即算推荐完成（2026-07-31 更新）。全量 Phase D（偏好画像 / Ranking）仍 🚫 未批准。</p>
       <div class="opts"><span class="opt" style="background:var(--green-soft);color:var(--green);border-color:var(--green)">✅ 接受 mood 洗牌即完成</span><span class="opt">解禁 Phase D 做反哺</span></div>
     </div>
     <div class="dec">

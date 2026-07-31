@@ -80,7 +80,7 @@
 1. ~~**理性饮酒免责声明**~~ **✅ 已加**：首次启动 Overlay 底部 + 资料库页常驻页脚双处，文案「理性饮酒 · 仅供 18 岁以上参考 / 请适量饮酒」，色值 #666F6B（AA 对比度达标）。独立 Agent 审阅通过。
 2. **按你确认的类目微调隐私政策措辞**。
 3. ~~**Skyline / TDesign 评估**~~ **✅ 已评估**（见 [tech-evaluation-skyline-tdesign.md](./tech-evaluation-skyline-tdesign.md)）：Skyline=提审后 Phase 7 可选；TDesign=不采纳。
-4. **Phase D 推荐算法**：仍 🚫 未批准，需你明确解除禁令才动手。
+4. **全量 Phase D 推荐算法（偏好画像 / Warm Hero / 自动 Ranking 调权）**：仍 🚫 未批准。注：窄口径端侧行为反哺（封顶 +12 加成）已于 2026-07-31 经 ADR-010 先行接入打分，不属此处所指全量 Phase D。
 
 ---
 
