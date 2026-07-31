@@ -1,0 +1,156 @@
+/* 资料库页主容器：flex 弹性列，自动适配屏幕高度 */
+.page {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  background: var(--white);
+  border: 1rpx solid var(--border);
+  border-radius: 28rpx;
+  padding: 23rpx 31rpx;
+  margin: 31rpx 0;
+}
+.search__icon {
+  font-size: 30rpx;
+  margin-right: 16rpx;
+  color: var(--place);
+}
+.search__input {
+  flex: 1;
+  font-size: 28rpx;
+  color: var(--ink);
+  background: transparent;
+}
+.search__ph {
+  color: var(--place);
+}
+
+.section-label {
+  margin: 31rpx 0 23rpx;
+}
+
+.collections {
+  display: flex;
+  gap: 16rpx;
+}
+.col-card {
+  flex: 1;
+  padding: 31rpx 23rpx;
+  transition: background 0.12s ease, transform 0.12s ease;
+}
+.col-card:active {
+  background: var(--cream);
+  transform: scale(var(--press-scale));
+}
+.col-card--on {
+  border-color: var(--amber-ink);
+  box-shadow: 0 0 0 2rpx var(--amber-ink) inset;
+}
+.col-card__title {
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 8rpx;
+}
+.col-card__sub {
+  color: var(--place);
+}
+
+.clear-link {
+  margin: 16rpx 0 8rpx;
+  font-size: 26rpx;
+  color: var(--amber-ink);
+  font-weight: 600;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.filter-banner {
+  background: var(--paper-tint);
+  border: 1rpx solid var(--paper-line);
+  border-left: 6rpx solid var(--amber-ink);
+  border-radius: 16rpx;
+  padding: 20rpx 23rpx;
+  margin: 23rpx 0 8rpx;
+}
+.filter-banner__title {
+  display: block;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--amber-ink);
+  margin-bottom: 12rpx;
+}
+.filter-banner__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+.filter-banner__chip {
+  font-size: 24rpx;
+  color: var(--ink);
+  background: var(--white);
+  border: 1rpx solid var(--paper-line);
+  border-radius: 24rpx;
+  padding: 6rpx 18rpx;
+}
+
+.drink-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+.drink-row {
+  display: flex;
+  align-items: center;
+  gap: 23rpx;
+  padding: 20rpx 31rpx;
+  transition: background 0.12s ease;
+}
+.drink-row:active {
+  background: var(--cream);
+}
+.drink-row__text {
+  flex: 1;
+}
+.drink-row__name {
+  font-weight: 600;
+  color: var(--ink);
+}
+.drink-row__en {
+  color: var(--place);
+  margin-top: 4rpx;
+}
+.drink-row__arrow {
+  font-size: 40rpx;
+  color: var(--place);
+}
+
+.footnote {
+  margin: 38rpx 0;
+  font-size: 28rpx;
+}
+
+/* B10：换心情链接，amber 强调 */
+.link-amber {
+  color: var(--amber-ink);
+}
+
+.drink-disclaimer {
+  margin: 24rpx 0 8rpx;
+  font-size: 22rpx;
+  color: var(--sub-soft);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.tabbar-spacer {
+  flex: 1;
+  min-height: 40rpx;
+}

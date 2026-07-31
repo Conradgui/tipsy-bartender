@@ -1,0 +1,108 @@
+/* 采购清单页主容器：flex 弹性列，自动适配屏幕高度 */
+.page {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.shop-header {
+  margin: 0 -31rpx 24rpx;
+  padding: 24rpx 31rpx 20rpx;
+  background: linear-gradient(180deg, rgba(217, 139, 43, 0.07) 0%, rgba(243, 240, 234, 0) 100%);
+  border-bottom: 1rpx solid var(--border);
+}
+
+/* 返回按钮行 */
+.shop-header__top {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+.shop-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6rpx;
+  padding: 8rpx 16rpx;
+  margin-right: 20rpx;
+  border-radius: 999rpx;
+}
+.shop-back:active {
+  background: var(--neutral-tint);
+}
+.shop-back__arrow {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--ink);
+}
+.shop-back__label {
+  font-size: 26rpx;
+  color: var(--sub);
+  font-weight: 600;
+}
+.shop-title {
+  flex: 1;
+}
+
+/* 配料卡 */
+.shop-item {
+  padding: 31rpx 27rpx;
+  margin-bottom: 16rpx;
+}
+.shop-item__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 14rpx;
+}
+.shop-item__name {
+  font-weight: 600;
+  color: var(--ink);
+}
+.shop-item__count {
+  color: var(--amber-ink);
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}
+.shop-item__spec {
+  color: var(--sub);
+  line-height: 1.7;
+}
+
+/* 复制按钮 */
+.shop-actions {
+  margin-top: 31rpx;
+  display: flex;
+}
+.btn-primary {
+  flex: 1;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--amber-fill);
+  color: var(--on-amber);
+  font-size: 30rpx;
+  font-weight: 700;
+  border-radius: 28rpx;
+  box-shadow: var(--shadow-btn);
+}
+
+.empty {
+  margin-top: 120rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.empty__main {
+  margin-bottom: 16rpx;
+}
+.empty__sub {
+  line-height: 1.7;
+  margin-bottom: 46rpx;
+  max-width: 80%;
+}
+
+.tabbar-spacer {
+  flex: 1;
+  min-height: 40rpx;
+}

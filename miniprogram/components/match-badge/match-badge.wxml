@@ -1,0 +1,3 @@
+<view class="badge">
+  <text class="badge__text">{{text}}</text>
+</view>

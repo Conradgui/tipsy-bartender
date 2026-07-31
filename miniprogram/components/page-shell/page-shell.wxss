@@ -1,0 +1,60 @@
+.shell {
+  min-height: 100vh;
+}
+
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  background: var(--cream);
+  z-index: 90;
+}
+
+.nav__back {
+  width: 64rpx;
+  height: 64rpx;
+  margin-left: 23rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 52rpx;
+  color: var(--ink);
+  background: var(--white);
+  border-radius: 999rpx;
+  border: 1rpx solid var(--border);
+}
+
+.nav__title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 40rpx;
+  color: var(--ink);
+  margin-left: 16rpx;
+  padding-right: var(--capsule-safe-right);
+}
+
+.nav__extra {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding-right: var(--capsule-safe-right);
+}
+
+.body {
+  padding-top: var(--page-top);
+}
+
+.body--tab {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: calc(var(--tabbar-height) + env(safe-area-inset-bottom));
+  min-height: calc(100vh - var(--page-top));
+}
+
+.body--detail {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 120rpx);
+}

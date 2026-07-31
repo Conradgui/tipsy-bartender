@@ -1,0 +1,139 @@
+{
+  "identity": {
+    "id": "paloma",
+    "name": "帕洛玛",
+    "enName": "Paloma"
+  },
+  "classification": {
+    "primaryBaseSpirit": "tequila",
+    "baseSpirits": [
+      "tequila"
+    ],
+    "category": "经典长饮",
+    "glass": "collins"
+  },
+  "recipe": {
+    "ingredients": [
+      {
+        "ingredientId": "tequila",
+        "amount": {
+          "quantityType": "exact",
+          "value": 50,
+          "unit": "ml"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "lime-juice",
+        "amount": {
+          "quantityType": "exact",
+          "value": 15,
+          "unit": "ml"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "grapefruit-soda",
+        "amount": {
+          "quantityType": "to_top_up",
+          "value": null,
+          "unit": null,
+          "text": "西柚苏打补满（约 120 ml）"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "agave-syrup",
+        "amount": {
+          "quantityType": "exact",
+          "value": 7.5,
+          "unit": "ml"
+        },
+        "optional": true
+      }
+    ],
+    "steps": [
+      "Collins 杯加冰。",
+      "倒入龙舌兰、青柠汁、龙舌兰糖浆（可选）。",
+      "补满西柚苏打，轻搅。",
+      "青柠角装饰。"
+    ],
+    "estimatedMinutes": 3,
+    "difficulty": 1,
+    "requiredTools": []
+  },
+  "sensoryProfile": {
+    "alcoholIntensity": 2,
+    "sweetness": 2,
+    "sourness": 3,
+    "bitterness": 1,
+    "body": 2,
+    "refreshment": 5,
+    "annotationMeta": {
+      "methodVersion": "sensory-v1",
+      "rationale": "龙舌兰用量小、西柚苏打气泡主导，整体低酒精、高清爽；青柠补酸、龙舌兰糖浆微甜。来源 Difford's/Wikipedia 一致描述为清爽长饮，ABV ~10%。",
+      "confidence": "medium"
+    }
+  },
+  "recommendationFeatures": {
+    "desiredStates": [
+      "relax",
+      "happy"
+    ],
+    "scenes": [
+      "outdoor",
+      "home"
+    ],
+    "annotationMeta": {
+      "methodVersion": "reco-v1",
+      "rationale": "低酒精、气泡清爽，适合居家与户外放松；经典 Paloma 偏轻松日间饮用。",
+      "confidence": "medium"
+    }
+  },
+  "presentation": {
+    "liquid": "grapefruit",
+    "colorHex": null,
+    "quickFacts": [
+      "约 3 分钟",
+      "西柚气泡",
+      "低酒精清爽"
+    ],
+    "servingTempC": null,
+    "glassVolumeMl": null
+  },
+  "content": {
+    "summary": "西柚气泡托着龙舌兰，一口下去像正午拉开窗帘。",
+    "reasons": [
+      {
+        "text": "气泡感很解压。",
+        "annotationRationale": "西柚苏打气泡主导，清爽度最高。",
+        "confidence": "medium"
+      },
+      {
+        "text": "三步走完。",
+        "annotationRationale": "直调 + 补满，无需雪克壶，新手友好。",
+        "confidence": "medium"
+      },
+      {
+        "text": "白天也能喝。",
+        "annotationRationale": "ABV ~10%，属轻柔长饮。",
+        "confidence": "low"
+      }
+    ],
+    "story": "Paloma 是墨西哥国民级 Highball，常被认为比 Margarita 更日常；以龙舌兰打底、西柚苏打赋予粉红气泡，简单却讨喜。",
+    "altText": "用西柚汁替代部分苏打会更浓郁。",
+    "collectionIds": [
+      "light_buzz"
+    ],
+    "barNotes": "采用「苏打版」经典 Paloma（Difford's 1456 用西柚汁+补苏打，3299/Wikipedia 用纯苏打）；本候选取纯西柚苏打以更低 ABV、更清爽。杯型 collins 明确。"
+  },
+  "provenance": {
+    "recipeConfidence": "medium",
+    "sources": [
+      "src-diffords-paloma",
+      "src-diffords-paloma-simple",
+      "src-wiki-paloma"
+    ],
+    "reviewStatus": "approved"
+  }
+}

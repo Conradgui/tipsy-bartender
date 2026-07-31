@@ -1,0 +1,46 @@
+{
+  "greeting": "晚上好",
+  "subtitle": "说说今晚的心情，我帮你挑一杯。",
+  "heroPh": "不知道喝什么？我问你两个问题。",
+  "moods": [
+    {"emoji": "😌", "label": "放松"},
+    {"emoji": "😄", "label": "开心"},
+    {"emoji": "🥂", "label": "热闹"},
+    {"emoji": "🌙", "label": "安静"}
+  ],
+  "feels": [
+    {"label": "轻盈"},
+    {"label": "平衡"},
+    {"label": "浓烈"}
+  ],
+  "selectedMood": "放松",
+  "hasFav": true,
+  "cabinetMode": true,
+  "matchCopy": "今晚推荐",
+  "thinking": false,
+  "rec": {
+    "id": "whiskey-sour",
+    "name": "威士忌酸",
+    "category": "经典酸酒",
+    "summary": "威士忌的醇厚裹着柠檬的明亮酸度，尾韵带一丝橙香与蛋白绵密。",
+    "reasons": [
+      "基酒是威士忌，贴合你今晚的放松心情",
+      "酸度明亮、平衡感刚好，不会太冲"
+    ],
+    "fav": true
+  },
+  "collections": [
+    {"title": "微醺入门", "drinks": [1, 2, 3]},
+    {"title": "派对特调", "drinks": [1, 2, 3, 4]},
+    {"title": "清爽夏日", "drinks": [1, 2, 3, 4, 5]}
+  ],
+  "showIntro": false,
+  "introTitle": "今晚的调酒师",
+  "introBody": "选一个今晚的状态，我帮你挑一杯合适的。",
+  "introCta": "开始",
+  "showQuickPref": false,
+  "qpMood": "",
+  "qpFeel": "",
+  "styleVars": "",
+  "title": ""
+}

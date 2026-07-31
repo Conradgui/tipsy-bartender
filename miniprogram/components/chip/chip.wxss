@@ -1,0 +1,41 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 67rpx;            /* 视觉紧凑 ≈ 35px */
+  padding: 0 30rpx;             /* 热区 ≥ 44px */
+  background: var(--white);
+  border: 1rpx solid var(--border);
+  border-radius: 999rpx;
+  box-sizing: border-box;
+  transition: transform 0.12s ease, opacity 0.12s ease, border-color 0.12s ease;
+}
+
+.chip__label {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.chip--on {
+  background: var(--amber-fill);
+  border-color: var(--amber-fill);
+}
+
+.chip--on .chip__label {
+  color: var(--on-amber);
+  font-weight: 600;
+}
+
+.chip--hover {
+  opacity: 0.85;
+}
+
+.chip:active {
+  transform: scale(var(--press-scale));
+}
+
+.chip--disabled {
+  opacity: 0.45;
+}

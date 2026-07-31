@@ -1,0 +1,9 @@
+{
+  "list": [
+    { "text": "发现", "pagePath": "pages/discover/discover" },
+    { "text": "酒库", "pagePath": "pages/library/library" },
+    { "text": "酒柜", "pagePath": "pages/favorites/favorites" },
+    { "text": "我的", "pagePath": "pages/filter/filter" }
+  ],
+  "selected": 0
+}

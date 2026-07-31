@@ -1,0 +1,130 @@
+{
+  "identity": {
+    "id": "moscow-mule",
+    "name": "莫斯科骡子",
+    "enName": "Moscow Mule"
+  },
+  "classification": {
+    "primaryBaseSpirit": "vodka",
+    "baseSpirits": [
+      "vodka"
+    ],
+    "category": "经典长饮",
+    "glass": "highball"
+  },
+  "recipe": {
+    "ingredients": [
+      {
+        "ingredientId": "vodka",
+        "amount": {
+          "quantityType": "exact",
+          "value": 45,
+          "unit": "ml"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "lime-juice",
+        "amount": {
+          "quantityType": "exact",
+          "value": 15,
+          "unit": "ml"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "ginger-beer",
+        "amount": {
+          "quantityType": "to_top_up",
+          "value": null,
+          "unit": null,
+          "text": "姜汁汽水补满（约 120 ml）"
+        },
+        "optional": false
+      }
+    ],
+    "steps": [
+      "高球杯（或铜杯）加冰。",
+      "倒入伏特加、青柠汁。",
+      "补满姜汁汽水，轻搅。",
+      "青柠角 + 薄荷枝装饰。"
+    ],
+    "estimatedMinutes": 3,
+    "difficulty": 1,
+    "requiredTools": []
+  },
+  "sensoryProfile": {
+    "alcoholIntensity": 2,
+    "sweetness": 2,
+    "sourness": 3,
+    "bitterness": 1,
+    "body": 2,
+    "refreshment": 4,
+    "annotationMeta": {
+      "methodVersion": "sensory-v1",
+      "rationale": "伏特加中性基底 + 姜汁汽水辛辣气泡 + 青柠酸，整体低酒精、清新带姜辣。ABV ~10%，轻柔。IBA 当代经典配方。",
+      "confidence": "high"
+    }
+  },
+  "recommendationFeatures": {
+    "desiredStates": [
+      "happy",
+      "lively"
+    ],
+    "scenes": [
+      "outdoor",
+      "party",
+      "home"
+    ],
+    "annotationMeta": {
+      "methodVersion": "reco-v1",
+      "rationale": "气泡带姜辣、易饮，适合派对/户外/居家；直调无需工具，新手友好。",
+      "confidence": "high"
+    }
+  },
+  "presentation": {
+    "liquid": "ginger",
+    "colorHex": null,
+    "quickFacts": [
+      "约 3 分钟",
+      "姜辣气泡",
+      "无需工具"
+    ],
+    "servingTempC": null,
+    "glassVolumeMl": null
+  },
+  "content": {
+    "summary": "伏特加遇上姜汁汽水，气泡里窜出一点辣——简单，却让人想再来一口。",
+    "reasons": [
+      {
+        "text": "三步搞定。",
+        "annotationRationale": "直调 + 补满，requiredTools=[]，新手友好。",
+        "confidence": "high"
+      },
+      {
+        "text": "气泡带劲。",
+        "annotationRationale": "姜汁汽水辛辣气泡，清爽有记忆点。",
+        "confidence": "medium"
+      },
+      {
+        "text": "聚会稳妥。",
+        "annotationRationale": "低酒精长饮，适配派对/户外。",
+        "confidence": "medium"
+      }
+    ],
+    "story": "Moscow Mule 诞生于 1940 年代初好莱坞，由伏特加商 John Martin 与姜汁汽水商 Jack Morgan 联手推广，标志性铜杯让其迅速走红。",
+    "altText": "换成朗姆/金酒即成各色 Mule 变体。",
+    "collectionIds": [
+      "light_buzz"
+    ],
+    "barNotes": "采用 IBA build & stir 版（Difford's 3402 为加 ginger liqueur 并摇和的变体，非经典）。传统铜杯，按产品映射 highball。"
+  },
+  "provenance": {
+    "recipeConfidence": "high",
+    "sources": [
+      "src-iba-moscow-mule",
+      "src-diffords-moscow-mule"
+    ],
+    "reviewStatus": "approved"
+  }
+}

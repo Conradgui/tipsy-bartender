@@ -1,0 +1,12 @@
+{
+  "empty": false,
+  "drinksCount": 4,
+  "ingredientsCount": 9,
+  "items": [
+    {"name": "鲜榨柠檬汁", "usedByCount": 3, "specs": [{"amount": "30ml", "drinkName": "威士忌酸"}, {"amount": "15ml", "drinkName": "金菲士"}, {"amount": "20ml", "drinkName": "金汤力"}]},
+    {"name": "简单糖浆", "usedByCount": 2, "specs": [{"amount": "15ml", "drinkName": "威士忌酸"}, {"amount": "10ml", "drinkName": "金菲士"}]},
+    {"name": "安高天娜苦精", "usedByCount": 1, "specs": [{"amount": "2 dash", "drinkName": "古典"}]},
+    {"name": "蛋白", "usedByCount": 2, "specs": [{"amount": "1 个", "drinkName": "威士忌酸"}, {"amount": "半个", "drinkName": "金菲士"}]}
+  ],
+  "styleVars": "--page-top:88px;--status-bar-height:44px;"
+}

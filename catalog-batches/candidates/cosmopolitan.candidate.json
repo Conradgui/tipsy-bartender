@@ -1,0 +1,140 @@
+{
+  "identity": {
+    "id": "cosmopolitan",
+    "name": "大都会",
+    "enName": "Cosmopolitan"
+  },
+  "classification": {
+    "primaryBaseSpirit": "vodka",
+    "baseSpirits": [
+      "vodka"
+    ],
+    "category": "经典鸡尾酒",
+    "glass": "coupe"
+  },
+  "recipe": {
+    "ingredients": [
+      {
+        "ingredientId": "citrus-vodka",
+        "amount": {
+          "quantityType": "exact",
+          "value": 45,
+          "unit": "ml"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "cranberry-juice",
+        "amount": {
+          "quantityType": "exact",
+          "value": 30,
+          "unit": "ml"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "lime-juice",
+        "amount": {
+          "quantityType": "exact",
+          "value": 15,
+          "unit": "ml"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "cointreau",
+        "amount": {
+          "quantityType": "exact",
+          "value": 15,
+          "unit": "ml"
+        },
+        "optional": false
+      }
+    ],
+    "steps": [
+      "雪克杯加冰，倒入全部材料。",
+      "摇和 10 秒至杯壁结霜。",
+      "滤入冰镇马天尼杯（coupe）。",
+      "橙皮卷一下，挤出精油后装饰（或以青柠片装饰）。"
+    ],
+    "estimatedMinutes": 4,
+    "difficulty": 2,
+    "requiredTools": [
+      "shaker",
+      "strainer"
+    ]
+  },
+  "sensoryProfile": {
+    "alcoholIntensity": 3,
+    "sweetness": 3,
+    "sourness": 3,
+    "bitterness": 2,
+    "body": 3,
+    "refreshment": 3,
+    "annotationMeta": {
+      "methodVersion": "sensory-v1",
+      "rationale": "配方结构推导——伏特加+君度决定酒精强度适中(3)；蔓越莓甜+君度甜→甜(3)；青柠汁→酸(3)；橙皮微苦→苦(2)；果汁摇和→中等酒体(3)；冷藏果饮无气泡→清爽(3)。各维度有双源佐证；body 为编辑推断。",
+      "confidence": "medium"
+    }
+  },
+  "recommendationFeatures": {
+    "desiredStates": [
+      "lively",
+      "happy"
+    ],
+    "scenes": [
+      "party",
+      "home"
+    ],
+    "annotationMeta": {
+      "methodVersion": "reco-v1",
+      "rationale": "Cosmopolitan 是社交/派对符号（《欲望都市》意象），颜色与甜味适合开心、热闹场合；家庭调酒也常见，故含 home。",
+      "confidence": "medium"
+    }
+  },
+  "presentation": {
+    "liquid": "berry",
+    "colorHex": null,
+    "quickFacts": [
+      "4 分钟",
+      "莓果酸甜",
+      "优雅"
+    ],
+    "servingTempC": null,
+    "glassVolumeMl": null
+  },
+  "content": {
+    "summary": "粉色的酒，酸得很克制，尾韵一点点橙香。",
+    "reasons": [
+      {
+        "text": "蔓越莓和青柠让酸感干净不冲。",
+        "annotationRationale": "cranberry+lime 结构推导",
+        "confidence": "medium"
+      },
+      {
+        "text": "君度带来橙皮香，层次比想象丰富。",
+        "annotationRationale": "Cointreau 橙皮风味",
+        "confidence": "medium"
+      },
+      {
+        "text": "马天尼杯一端的优雅，适合认真喝一杯。",
+        "annotationRationale": "coupe 直饮呈现",
+        "confidence": "medium"
+      }
+    ],
+    "story": "1970 年代起有多地前身，1990 年代由调酒师 Dale DeGroff 在纽约推广出公认标准配方，并因《欲望都市》成为都市鸡尾酒的符号；现为 IBA「当代经典」之一。",
+    "altText": "想更酸？把蔓越莓汁减半，青柠汁加倍。",
+    "collectionIds": [
+      "light_buzz"
+    ],
+    "barNotes": "经典配方用柑橘风味伏特加（citrus vodka），可用普通伏特加替代；现代做法常 fine strain 使口感更顺。注意：本配方以青柠汁（lime-juice）为准，区别于常见误用的柠檬汁（lemon）。建议后续在 ingredient-catalog 新增 citrus-vodka（柑橘伏特加, spirit）以更精确表达经典基酒。 | 用户裁决：canonical 用柑橘伏特加（IBA 经典）；生活易用替代＝普通伏特加 45ml + 青柠汁 15ml（等价）。"
+  },
+  "provenance": {
+    "recipeConfidence": "medium",
+    "sources": [
+      "src-iba-cosmopolitan",
+      "src-diffords-cosmopolitan"
+    ],
+    "reviewStatus": "approved"
+  }
+}

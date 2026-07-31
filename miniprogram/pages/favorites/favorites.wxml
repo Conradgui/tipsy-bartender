@@ -1,0 +1,50 @@
+<page-shell tab="{{true}}">
+  <view class="page">
+    <!-- A6：Page Header Layer（极淡暖色渐变 + 细分隔线），与内容区拉开层级，不过度卡片化 -->
+    <view class="fav-header">
+      <view class="t-h2" bindlongpress="onExportLongPress">你的酒柜</view>
+      <view class="t-sub">{{subtitle}}</view>
+    </view>
+
+    <!-- 空状态 -->
+    <view wx:if="{{!hasFav}}" class="empty">
+      <view class="empty__main t-h2">{{emptyMain}}</view>
+      <view class="empty__sub t-sub">{{emptySub}}</view>
+      <view class="empty-cta" bindtap="onDiscover">
+        <text class="empty-cta__text">去发现一杯 →</text>
+      </view>
+    </view>
+
+    <!-- 有收藏 -->
+    <block wx:else>
+      <view class="insight card">
+        <view class="kicker">{{insight.label}}</view>
+        <view class="insight__body t-body">{{insight.body}}</view>
+      </view>
+
+      <view wx:if="{{hasFav}}" class="fav-row">
+        <view class="section-label t-section">酒柜 · {{count}} 杯</view>
+        <view class="fav-tools__btn" bindtap="onShopping">
+          <text class="fav-tools__icon">🛒</text>
+          <text>生成采购清单</text>
+        </view>
+      </view>
+      <view wx:elif="{{hasFav === false}}" class="section-label t-section">酒柜 · {{count}} 杯</view>
+
+      <view class="grid">
+        <view
+          wx:for="{{grid}}"
+          wx:key="id"
+          class="fav-card card"
+          data-id="{{item.id}}"
+          bindtap="onOpenDrink"
+        >
+          <view class="fav-card__heart" catchtap="onUnfav" data-id="{{item.id}}">♥</view>
+          <mini-drink-visual glass="{{item.glass}}" c1="{{item.c1}}" c2="{{item.c2}}"></mini-drink-visual>
+          <view class="fav-card__name t-body">{{item.name}}</view>
+          <view wx:if="{{item.madeText}}" class="fav-card__made">{{item.madeText}}</view>
+        </view>
+      </view>
+    </block>
+  </view>
+</page-shell>

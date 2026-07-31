@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>调酒灵感小程序 · 上线 Roadmap 全景</title>
+<style>
+  :root{
+    --ink:#1E2724; --ink-soft:#3A4742; --sub:#666F6B;
+    --cream:#F7F4EF; --white:#FFFFFF; --border:#E4DED5;
+    --amber:#D98B2B; --amber-ink:#9A5B12;
+    --green:#3E7C5A; --green-soft:#E6F0EA;
+    --red:#B4452F; --red-soft:#F7E7E2;
+    --amber-soft:#FBEFE0;
+    --blue:#3C6E9E; --blue-soft:#E8F0F7;
+    --shadow:0 2px 10px rgba(30,39,36,.06);
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--cream); color:var(--ink);
+    font-family:"PingFang SC","Noto Sans SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px; margin:0 auto; padding:32px 24px 80px;}
+  header.hero{
+    background:linear-gradient(135deg,#1E2724 0%,#2C3A34 100%);
+    color:var(--cream); border-radius:var(--radius); padding:34px 34px 30px;
+    box-shadow:var(--shadow); position:relative; overflow:hidden;
+  }
+  header.hero::after{
+    content:""; position:absolute; right:-60px; top:-60px; width:240px; height:240px;
+    background:radial-gradient(circle, rgba(217,139,43,.35), transparent 70%); border-radius:50%;
+  }
+  .hero h1{margin:0 0 6px; font-size:26px; letter-spacing:.5px;}
+  .hero .sub{color:#C9D2CC; font-size:14px; max-width:720px;}
+  .hero .meta{margin-top:14px; font-size:12.5px; color:#9FB0A8;}
+  .northstar{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;}
+  .northstar span{
+    background:rgba(217,139,43,.16); color:#F2C98A; border:1px solid rgba(217,139,43,.35);
+    padding:4px 10px; border-radius:999px; font-size:12px;
+  }
+
+  section{margin-top:34px;}
+  h2{font-size:19px; margin:0 0 4px; display:flex; align-items:center; gap:9px;}
+  h2 .bar{width:5px; height:18px; background:var(--amber); border-radius:3px; display:inline-block;}
+  .sec-note{color:var(--sub); font-size:13px; margin:0 0 16px;}
+
+  /* maturity */
+  .gauges{display:grid; grid-template-columns:repeat(4,1fr); gap:14px;}
+  .gauge{
+    background:var(--white); border:1px solid var(--border); border-radius:var(--radius);
+    padding:18px 16px; box-shadow:var(--shadow); text-align:center;
+  }
+  .gauge .num{font-size:30px; font-weight:700; letter-spacing:-.5px;}
+  .gauge .lbl{font-size:12.5px; color:var(--sub); margin-top:2px;}
+  .gauge .tag{display:inline-block; font-size:11px; margin-top:8px; padding:2px 8px; border-radius:999px;}
+  .t-done{background:var(--green-soft); color:var(--green);}
+  .t-mid{background:var(--amber-soft); color:var(--amber-ink);}
+  .t-low{background:var(--red-soft); color:var(--red);}
+  .overall{background:linear-gradient(135deg,#D98B2B,#C97A1E); color:#fff; border:none;}
+  .overall .num{color:#fff;} .overall .lbl{color:#FBE9CF;} .overall .tag{background:rgba(255,255,255,.18); color:#fff;}
+
+  .lens-cards{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:16px;}
+  .lens{
+    background:var(--white); border:1px solid var(--border); border-radius:var(--radius);
+    padding:18px; box-shadow:var(--shadow); border-top:3px solid var(--blue);
+  }
+  .lens.b{border-top-color:var(--amber);}
+  .lens.c{border-top-color:var(--green);}
+  .lens h3{margin:0 0 8px; font-size:15px;}
+  .lens .pct{font-size:13px; font-weight:700; color:var(--ink); margin-bottom:10px;}
+  .lens ul{margin:0; padding-left:17px; font-size:12.8px; color:var(--ink-soft);}
+  .lens li{margin-bottom:6px;}
+
+  /* roadmap timeline */
+  .phase{
+    background:var(--white); border:1px solid var(--border); border-radius:var(--radius);
+    box-shadow:var(--shadow); margin-bottom:14px; overflow:hidden;
+  }
+  .phase .head{
+    display:flex; align-items:center; gap:12px; padding:15px 18px; cursor:default;
+    border-bottom:1px solid var(--border);
+  }
+  .phase .pid{
+    flex:0 0 auto; width:54px; height:54px; border-radius:12px; display:flex; align-items:center;
+    justify-content:center; font-weight:700; font-size:17px; color:#fff;
+  }
+  .p0 .pid{background:var(--green);} .p1 .pid{background:var(--amber);}
+  .p2 .pid{background:var(--amber);} .p3 .pid{background:var(--blue);}
+  .p4 .pid{background:var(--blue);} .p5 .pid{background:var(--ink);} .p6 .pid{background:#8A8F8C;}
+  .phase .title{flex:1;}
+  .phase .title b{font-size:15.5px;}
+  .phase .title .st{font-size:12.5px; color:var(--sub); display:block; margin-top:2px;}
+  .badge{font-size:11.5px; padding:3px 10px; border-radius:999px; font-weight:600; white-space:nowrap;}
+  .b-done{background:var(--green-soft); color:var(--green);}
+  .b-part{background:var(--amber-soft); color:var(--amber-ink);}
+  .b-todo{background:var(--blue-soft); color:var(--blue);}
+  .b-block{background:#EEF0EF; color:#7A807D;}
+  .phase .body{padding:4px 18px 16px;}
+  .phase .body table{width:100%; border-collapse:collapse; font-size:13px;}
+  .phase .body td{padding:9px 8px; border-bottom:1px dashed var(--border); vertical-align:top;}
+  .phase .body tr:last-child td{border-bottom:none;}
+  .phase .body td.k{width:96px; color:var(--sub); font-weight:600; font-size:12.5px;}
+  .phase .body td.v{color:var(--ink-soft);}
+  .phase .body .gate{color:var(--amber-ink); font-weight:600;}
+  .phase .items{margin:6px 0 0; padding-left:18px;}
+  .phase .items li{margin-bottom:5px; font-size:13px; color:var(--ink-soft);}
+  .you{display:inline-block; background:var(--amber-soft); color:var(--amber-ink);
+    border-radius:6px; padding:1px 7px; font-size:11.5px; font-weight:700; margin-right:4px;}
+
+  /* decisions */
+  .dec{background:var(--white); border:1px solid var(--border); border-left:4px solid var(--amber);
+    border-radius:10px; padding:14px 16px; margin-bottom:12px; box-shadow:var(--shadow);}
+  .dec h4{margin:0 0 4px; font-size:14.5px;}
+  .dec p{margin:0; font-size:13px; color:var(--ink-soft);}
+  .dec .opts{margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;}
+  .dec .opt{background:var(--cream); border:1px solid var(--border); border-radius:8px; padding:5px 11px; font-size:12.5px;}
+
+  /* red flags */
+  .flags{display:grid; grid-template-columns:repeat(2,1fr); gap:12px;}
+  .flag{background:var(--red-soft); border:1px solid #EBC9BF; border-radius:10px; padding:13px 15px;}
+  .flag b{color:var(--red); font-size:13.5px;}
+  .flag p{margin:5px 0 0; font-size:12.8px; color:var(--ink-soft);}
+
+  .order-strip{background:var(--ink); color:var(--cream); border-radius:var(--radius); padding:16px 20px;
+    font-size:13.5px; line-height:1.9;}
+  .order-strip b{color:var(--amber);}
+  footer{margin-top:40px; font-size:12px; color:var(--sub); text-align:center; border-top:1px solid var(--border); padding-top:18px;}
+  .legend{display:flex; gap:14px; flex-wrap:wrap; font-size:12px; color:var(--sub); margin-top:10px;}
+  .legend span{display:inline-flex; align-items:center; gap:5px;}
+  .dot{width:10px; height:10px; border-radius:50%; display:inline-block;}
+  @media (max-width:820px){
+    .gauges{grid-template-columns:repeat(2,1fr);}
+    .lens-cards,.flags{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>调酒灵感小程序 · 上线 Roadmap 全景</h1>
+    <div class="sub">以「成熟开发者的质量管控 + 流程管控」视角，由三个独立 Agent（工程·产品·数据）分别审计后合成。目标：完整可上线、设计精美、功能完整、逻辑严谨、体验顺滑、埋点闭环科学。</div>
+    <div class="northstar">
+      <span>完整可上线</span><span>设计精美</span><span>功能完整</span><span>逻辑全面</span>
+      <span>体验顺滑</span><span>数据接口严谨</span><span>业务编辑严谨</span><span>筛选逻辑严谨</span>
+      <span>埋点闭环科学</span><span>拒绝思维惰性</span>
+    </div>
+    <div class="meta">审计日期 2026-07-21 · 数据以代码 + 真机复测为准 · 三视角独立只读审计，互不重叠</div>
+  </header>
+
+  <section>
+    <h2><span class="bar"></span>一、成熟度总览（现在进行到哪了）</h2>
+    <p class="sec-note">三个视角独立打分，均带代码证据。整体「上线就绪度」取三视角等权平均（真实就绪度约 55–58%，因埋点导出/分析 0%、分享/空态缺失而略低于均值），反映「功能骨架扎实，但闭环与真机验收未完」的真实状态。</p>
+    <div class="gauges">
+      <div class="gauge overall">
+        <div class="num">62%</div>
+        <div class="lbl">上线就绪度（整体）</div>
+        <div class="tag">骨架扎实 · 闭环待补</div>
+      </div>
+      <div class="gauge">
+        <div class="num">78%</div>
+        <div class="lbl">A · 工程与数据严谨</div>
+        <div class="tag t-mid">分区无锁 · 待加固</div>
+      </div>
+      <div class="gauge">
+        <div class="num">80%</div>
+        <div class="lbl">B · 产品体验与设计</div>
+        <div class="tag t-mid">分享缺失 · 待补全</div>
+      </div>
+      <div class="gauge">
+        <div class="num">30%</div>
+        <div class="lbl">C · 埋点闭环 / 上线门控</div>
+        <div class="tag t-low">收而不出 · 门控待你</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="bar"></span>二、三视角独立结论摘要</h2>
+    <p class="sec-note">每个视角由不同 Agent 独立产出，互不雷同。红字为真实缺口，非口头假设。</p>
+    <div class="lens-cards">
+      <div class="lens a">
+        <h3>视角 A · 工程与数据严谨</h3>
+        <div class="pct">成熟度 ≈ 78%</div>
+        <ul>
+          <li><b>强项</b>：schema 严格（additionalProperties:false）、validate-catalog 13 项语义校验、CRI 27/27、require('.json') 坑已规避。</li>
+          <li><b>最弱</b>：筛选分区在 n=50 恰好成立，但<b>无任何回归测试锁定</b>该不变量（union===DRINKS.length、每值≥1）。</li>
+          <li><b>红旗</b>：feels/scene 在代码里是 multi-OR，却与 taxonomy 的 single_select 契约冲突；schema $meta 与 taxonomy 仍是旧值（8 杯/旧精选集）；存在 miniprogram/tsconfig.json 违反「无 tsconfig」纪律。</li>
+        </ul>
+      </div>
+      <div class="lens b">
+        <h3>视角 B · 产品体验与设计</h3>
+        <div class="pct">成熟度 ≈ 80%</div>
+        <ul>
+          <li><b>决定性缺口</b>：全仓 grep 零命中——<b>分享功能 100% 缺失</b>（无 onShareAppMessage / 转发按钮）。微信社交生态下是增长闭环硬伤。</li>
+          <li><b>空态缺失</b>：library 搜索 0 杯、filter 筛到 0 杯均无「没找到」引导，用户卡死。</li>
+          <li><b>设计漂移</b>：wxss 多处硬编码 hex 绕过 token；detail.wxss / prep-sheet.wxss（:39）出现 #F2EEEA/#EDE9E0/#C9D2CC 等脱板中性色，不在 token 色板内。</li>
+          <li><b>良好</b>：引导 Overlay、发现流、详情页（首屏决策密度 + 渐进披露）、酒柜空态均达上线级。</li>
+        </ul>
+      </div>
+      <div class="lens c">
+        <h3>视角 C · 埋点闭环与上线门控</h3>
+        <div class="pct">闭环 ≈ 30% · 上线门控 ≈60%（推断）</div>
+        <ul>
+          <li><b>采集扎实</b>：10 事件全部接线、schema+迁移+类型守卫健全（非死代码）。</li>
+          <li><b>导出/分析 0% 落地</b>：analytics-lifecycle.md 设计科学（JSON 全保真 + 算式指标），但 exportBehaviorStore 未实现、analyze-behavior.py 不存在。</li>
+          <li><b>数据墓园风险</b>：getStats/getDrinkStat 零外部功能调用（仅模块内互引），不被推荐/导出消费；去重仅覆盖 2 类且每次冷启动重置 + FIFO 300 截断 → 长周期指标失真。</li>
+          <li><b>门控</b>：真机复测 A9/C5（⏳待你）、MP 类目/隐私/4截图/提交（⏳待你）。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="bar"></span>三、完整 Roadmap（阶段 · 你要做什么 · 门禁）</h2>
+    <p class="sec-note">每阶段标注状态、Conrad 的动作（<span style="background:var(--amber-soft);color:var(--amber-ink);padding:1px 6px;border-radius:5px;font-size:11px;font-weight:700;">你</span> = 须你本人决策/操作，Agent 无法代做）、以及进入下一阶段的门禁。</p>
+
+    <div class="phase p0">
+      <div class="head">
+        <div class="pid">P0</div>
+        <div class="title"><b>基础地基（已完成）</b><span class="st">50 杯目录 · schema · 校验 · CRI · 行为基座 · 四屏 · 引导 · 设计 token</span></div>
+        <div class="badge b-done">✅ 100% 完成</div>
+      </div>
+      <div class="body">
+        <table>
+          <tr><td class="k">交付物</td><td class="v">catalog 50 杯（catalogVersion 2026-07-21）、drinks.schema/taxonomy/ingredient-catalog/source-registry、validate-catalog(13 项)、sync:catalog、CRI 27/27 + behavior 16/16、discover/filter/library/detail/favorites、welcome-overlay、tokens 色板。</td></tr>
+          <tr><td class="k">门禁</td><td class="v gate">已通过：自动化测试绿、结构完整。此阶段不再返工。</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="phase p1">
+      <div class="head">
+        <div class="pid">P1</div>
+        <div class="title"><b>工程严谨加固（上线前必须）</b><span class="st">锁定筛选不变量 · 消除契约漂移 · 代码纪律</span></div>
+        <div class="badge b-part">🟡 ~40% · 待做</div>
+      </div>
+      <div class="body">
+        <ul class="items">
+          <li><b>1.1 筛选分区回归测试</b>：在 run-cri-tests.js 断言——每个维度、每个值 matches≥1，且「所有值并集 === DRINKS.length」。这是「筛选逻辑严谨」最高价值的锁。<span class="you">你</span>拍板是否纳入 CI。</li>
+          <li><b>1.2 liquid/token 注册守卫</b>：断言每杯 drink.liquid ∈ LIQUID 键，防 typo 导致运行时渐变 undefined。</li>
+          <li><b>1.3 feels/scene 与 taxonomy 对齐</b>：代码里 multi-OR 与 taxonomy single_select 冲突 → 要么 UI 改 radio，要么正式放宽契约，不能沉默并存。</li>
+          <li><b>1.4 删除 miniprogram/tsconfig.json</b>：违反「无 tsconfig」纪律，且 noEmit:false 可能让 tsc 吐出 .js 与手维护 .js 脱节。</li>
+          <li><b>1.5 迁移安全门</b>：编辑目录后、sync 前跑一次 schema 校验，防坏数据进包。</li>
+        </ul>
+        <table>
+          <tr><td class="k">你要做</td><td class="v">确认 1.3 走 radio 还是放宽契约；批准删 tsconfig；批准新测试入 CRI。</td></tr>
+          <tr><td class="k">门禁</td><td class="v gate">新增回归测试全绿 + 契约漂移清零（schema $meta / taxonomy 旧值修正）。</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="phase p2">
+      <div class="head">
+        <div class="pid">P2</div>
+        <div class="title"><b>产品完整度（上线前必须）</b><span class="st">分享 · 空态 · 设计一致性 · 文案</span></div>
+        <div class="badge b-part">🟡 ~50% · 待做</div>
+      </div>
+      <div class="body">
+        <ul class="items">
+          <li><b>2.1 分享功能</b>：详情页加 onShareAppMessage + onShareTimeline + 转发按钮（纯程序化分享卡，零资源压力）。✅ 已决：v1 即上（DoD c）。</li>
+          <li><b>2.2 零结果空态</b>：library 搜索 0、filter 筛 0 时显示「没找到 · 换个词 / 回到发现」分支。</li>
+          <li><b>2.3 wxss token 审计</b>：detail/filter/library.wxss 硬编码 hex 改 var(--*)；#F2EEEA/#EDE9E0/#C9D2CC 收敛入板或正式加入 token。</li>
+          <li><b>2.4 引导文案去「算法感」b></b>：introBody「告诉你为什么」措辞贴「建议非判定」voice；fallback 触发时给轻提示而非静默。</li>
+        </ul>
+        <table>
+          <tr><td class="k">你要做</td><td class="v">✅ 已决：v1 即上（DoD c），实现 onShareAppMessage + onShareTimeline + 转发按钮。</td></tr>
+          <tr><td class="k">门禁</td><td class="v gate">UX 走查通过：分享可用 + 所有空/错/加载态齐备 + token 无脱板色。</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="phase p3">
+      <div class="head">
+        <div class="pid">P3</div>
+        <div class="title"><b>埋点闭环（你明确要求，须实现）</b><span class="st">导出标准格式 · 可复现分析 · 死代码清理</span></div>
+        <div class="badge b-todo">⚪ 0% 代码 · 设计已备</div>
+      </div>
+      <div class="body">
+        <ul class="items">
+          <li><b>3.1 实现 exportBehaviorStore + 导出 UI</b>：按 analytics-lifecycle.md 落地 **JSON 单一格式**（ISO 8601 带时区，不做 CSV）；酒柜页**长按标题**触发，剪贴板 + 屏显交付（真机最稳）。<span class="you">你</span>已决。</li>
+          <li><b>3.2 写 scripts/analyze-behavior.py</b>：实现全部指标（曝光→详情转化、制作完成率、swap-away 率、心情亲和、冷→热、Top 杯、筛选使用），防除零。</li>
+          <li><b>3.3 清理死代码</b>：getStats/getDrinkStat 要么接入导出、要么删，不留「看似可用」。</li>
+          <li><b>3.4 记录局限</b>：去重每次冷启动重置 + FIFO 300 截断，长周期分析须说明。</li>
+        </ul>
+        <table>
+          <tr><td class="k">你要做</td><td class="v">无需决策（已决）：JSON 导出 + 酒柜长按触发即满足 (b) 埋点完成定义；按 analytics-usage.md 梳理使用。</td></tr>
+          <tr><td class="k">门禁</td><td class="v gate">导出产物可被 analyze-behavior.py 解析并跑出全部指标（独立 Agent 复核后实现）。</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="phase p4">
+      <div class="head">
+        <div class="pid">P4</div>
+        <div class="title"><b>真机验收（须你本人）</b><span class="st">A9/C5 + 50 杯全量真机 · 性能抽检</span></div>
+        <div class="badge b-block">⏳ 0% · 待你真机</div>
+      </div>
+      <div class="body">
+        <table>
+          <tr><td class="k">你要做</td><td class="v"><span class="you">你</span>真机跑 phase-bc-test-form.md：A9（换一杯随机分布）、C5（mood 继承）在 50 杯下逐项勾选；顺带抽检启动/setData 流畅度。</td></tr>
+          <tr><td class="k">门禁</td><td class="v gate">复测表单全部勾选通过（此前修复已做，但「通过」须你真机签字，不得代报）。</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="phase p5">
+      <div class="head">
+        <div class="pid">P5</div>
+        <div class="title"><b>提审与提交（须你本人在 MP 后台）</b><span class="st">类目 · 隐私 · 截图 · 提交</span></div>
+        <div class="badge b-block">⏳ 0% · 待你操作</div>
+      </div>
+      <div class="body">
+        <ul class="items">
+          <li><b>5.1 选服务类目</b>：工具 → 实用工具。</li>
+          <li><b>5.2 粘贴隐私政策</b>：用 submission-readiness.md 起草版（含零网络/本地数据说明）。</li>
+          <li><b>5.3 截 4 张图</b>：发现 / 详情 / 资料库 / 酒柜。</li>
+          <li><b>5.4 提交审核</b>：回填功能描述文案（2 句）。</li>
+        </ul>
+        <table>
+          <tr><td class="k">你要做</td><td class="v"><span class="you">你</span>在微信公众平台后台完成 5.1–5.4；若被打回，发审核意见由 Agent 针对性修。</td></tr>
+          <tr><td class="k">门禁</td><td class="v gate">提交成功进入审核队列；过审即上线。</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="phase p6">
+      <div class="head">
+        <div class="pid">P6</div>
+        <div class="title"><b>未来迭代（v4+，当前封禁）</b><span class="st">Phase D 行为→推荐反哺 · LLM</span></div>
+        <div class="badge b-block">🚫 未批准</div>
+      </div>
+      <div class="body">
+        <table>
+          <tr><td class="k">说明</td><td class="v">Phase D（用埋点统计反哺排序/偏好画像）= 你明确封禁。解禁前不得将 getStats() 接入推荐排序。v4 再评估 LLM。埋点先「采集 + 导出 + 分析」但不反哺，符合当前边界。</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="bar"></span>四、4 项 Definition of Done（✅ 已决 · 2026-07-21）</h2>
+    <p class="sec-note">已全部拍板，见 ROADMAP §3 / §5。这四项决定 P2/P3/P5 的形态。</p>
+    <div class="dec">
+      <h4>(a) v1 推荐形态 · ✅ 已决</h4>
+      <p>Phase D 维持封禁下，「mood/酒感洗牌 + 冷/热文案」是否算推荐完成？还是要能消费行为数据（那等于解禁 Phase D）？</p>
+      <div class="opts"><span class="opt" style="background:var(--green-soft);color:var(--green);border-color:var(--green)">✅ 接受 mood 洗牌即完成</span><span class="opt">解禁 Phase D 做反哺</span></div>
+    </div>
+    <div class="dec">
+      <h4>(b) 埋点完成定义 · ✅ 已决</h4>
+      <p>本地-only 埋点 + 手动导出，是否算「埋点完成」？还是期望上报/看板（那须先破零后端）？</p>
+      <div class="opts"><span class="opt" style="background:var(--green-soft);color:var(--green);border-color:var(--green)">✅ 本地采集 + JSON 导出即完成</span><span class="opt">须上报/看板</span></div>
+      <p style="margin-top:8px;font-size:12px;color:var(--sub)">看板不做；「怎么梳理/使用」见独立文档 <b>analytics-usage.md</b>。</p>
+    </div>
+    <div class="dec">
+      <h4>(c) 分享功能 · ✅ 已决</h4>
+      <p>v1 是否补 onShareAppMessage + onShareTimeline？还是先不提交审、后续再加？</p>
+      <div class="opts"><span class="opt" style="background:var(--green-soft);color:var(--green);border-color:var(--green)">✅ v1 即上（推荐）</span><span class="opt">延后至 v1.1</span></div>
+    </div>
+    <div class="dec">
+      <h4>(d) 导出触发形态 · ✅ 已决（采纳推荐）</h4>
+      <p>埋点导出入口：隐藏式（长按/菜单，生产期可见）还是 DevTools 调试期专用？</p>
+      <div class="opts"><span class="opt" style="background:var(--green-soft);color:var(--green);border-color:var(--green)">✅ 酒柜页隐藏长按标题</span><span class="opt">DevTools 专用</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="bar"></span>五、拒绝思维惰性 · 红旗清单</h2>
+    <p class="sec-note">成熟开发者不会跳过这些。每条都对应上面某个阶段，避免「看似做了实则没闭环」。</p>
+    <div class="flags">
+      <div class="flag"><b>数据墓园</b><p>埋点采集完好却无导出/分析 = 永不产生学习。必须先有 P3 再谈「埋点完成」。</p></div>
+      <div class="flag"><b>不锁筛选不变量</b><p>分区在 n=50 恰好成立是数据运气，无回归测试则下杯酒可能静默破坏 union===DRINKS.length。</p></div>
+      <div class="flag"><b>微信不上分享</b><p>社交分发闭环缺失；已决 v1 即上（DoD c）。P2.1 实现 onShareAppMessage + onShareTimeline。</p></div>
+      <div class="flag"><b>零结果无空态</b><p>用户筛到 0 杯卡死无出路，挫败感来源。P2.2 补。</p></div>
+      <div class="flag"><b>未真机复测即提审</b><p>最大发布风险。A9/C5 修复已做但「通过」须你真机签字（P4）。</p></div>
+      <div class="flag"><b>合约漂移</b><p>schema $meta / taxonomy 仍是旧值（8 杯/旧精选集），validator 对但文档错。P1.5 修正。</p></div>
+      <div class="flag"><b>设计脱板色</b><p>wxss 出现 token 色板外的 #F2EEEA 等，多屏迭代必漂移。P2.3 收敛。</p></div>
+      <div class="flag"><b>死代码假装可用</b><p>getStats/getDrinkStat 零外部功能调用（仅模块内互引）却导出——接导出或删，不留「看似可用」。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="bar"></span>六、建议推进顺序（不偏移）</h2>
+    <div class="order-strip">
+      <b>① 锁 DoD</b>：✅ 已决（a 接受 mood 洗牌 / b 本地+JSON 导出 / c 分享 v1 即上 / d 酒柜长按触发）→ 见 ROADMAP §3/§5。<br>
+      <b>② 真机验收 P4</b>：你先真机跑 A9/C5 + 50 杯勾选（这是对已交付 P0 代码的质量门，先于新投入，避免在地上错基上盖楼）。<br>
+      <b>③ 工程加固 P1</b>：筛选回归测试 + 契约对齐 + 删 tsconfig + 迁移门（独立 Agent 复核）。<br>
+      <b>④ 产品补全 P2</b>：分享 + 空态 + token 审计 + 文案（UX 走查）。<br>
+      <b>⑤ 埋点闭环 P3</b>：导出 UI + analyze 脚本 + 死代码清理（独立 Agent 复核）。<br>
+      <b>⑥ 提审提交 P5</b>：你选类目 / 粘贴隐私 / 截 4 图 / 提交。<br>
+      <span style="color:#C9D2CC;">每阶段收尾前：独立 Agent 复核（你的铁律）。</span>
+    </div>
+  </section>
+
+  <div class="legend">
+    <span><span class="dot" style="background:var(--green)"></span>已完成</span>
+    <span><span class="dot" style="background:var(--amber)"></span>进行中/部分</span>
+    <span><span class="dot" style="background:var(--blue)"></span>待实现</span>
+    <span><span class="dot" style="background:#8A8F8C"></span>封禁/未批准</span>
+    <span><span class="dot" style="background:var(--red)"></span>红旗</span>
+  </div>
+
+  <footer>
+    调酒灵感小程序 · 上线 Roadmap 全景 · 三视角独立审计合成（工程 A / 产品 B / 数据 C）<br>
+    所有状态以代码 + 真机复测为准，不以口头「通过」为准 · 生成于 2026-07-21
+  </footer>
+
+</div>
+</body>
+</html>

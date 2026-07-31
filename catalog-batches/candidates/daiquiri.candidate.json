@@ -1,0 +1,130 @@
+{
+  "identity": {
+    "id": "daiquiri",
+    "name": "戴吉利",
+    "enName": "Daiquiri"
+  },
+  "classification": {
+    "primaryBaseSpirit": "rum",
+    "baseSpirits": [
+      "rum"
+    ],
+    "category": "经典酸酒",
+    "glass": "coupe"
+  },
+  "recipe": {
+    "ingredients": [
+      {
+        "ingredientId": "rum",
+        "amount": {
+          "quantityType": "exact",
+          "value": 60,
+          "unit": "ml"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "lime-juice",
+        "amount": {
+          "quantityType": "exact",
+          "value": 20,
+          "unit": "ml"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "simple-syrup",
+        "amount": {
+          "quantityType": "exact",
+          "value": 10,
+          "unit": "ml"
+        },
+        "optional": false
+      }
+    ],
+    "steps": [
+      "雪克壶加冰。",
+      "倒入白朗姆、青柠汁、糖浆，摇和 8–10 秒。",
+      "滤入冰镇鸡尾酒杯（coupe）。"
+    ],
+    "estimatedMinutes": 4,
+    "difficulty": 2,
+    "requiredTools": [
+      "shaker",
+      "strainer"
+    ]
+  },
+  "sensoryProfile": {
+    "alcoholIntensity": 3,
+    "sweetness": 3,
+    "sourness": 4,
+    "bitterness": 1,
+    "body": 2,
+    "refreshment": 4,
+    "annotationMeta": {
+      "methodVersion": "sensory-v1",
+      "rationale": "白朗姆 + 青柠 + 糖浆，经典酸酒结构，酸感明亮、甜润平衡、几乎无苦。ABV ~17.7–21%，适中偏上。IBA 官方配方。",
+      "confidence": "high"
+    }
+  },
+  "recommendationFeatures": {
+    "desiredStates": [
+      "happy",
+      "relax"
+    ],
+    "scenes": [
+      "outdoor",
+      "party"
+    ],
+    "annotationMeta": {
+      "methodVersion": "reco-v1",
+      "rationale": "清爽酸酒、易饮，适合派对与户外；IBA 经典，接受度广。",
+      "confidence": "high"
+    }
+  },
+  "presentation": {
+    "liquid": "citrus",
+    "colorHex": null,
+    "quickFacts": [
+      "约 4 分钟",
+      "白朗姆 + 青柠",
+      "清爽酸酒"
+    ],
+    "servingTempC": null,
+    "glassVolumeMl": null
+  },
+  "content": {
+    "summary": "三样东西、十秒摇晃——戴吉利把朗姆的甜和青柠的利落收进一只小杯。",
+    "reasons": [
+      {
+        "text": "干净不腻。",
+        "annotationRationale": "无果汁、无奶油，纯酸酒结构。",
+        "confidence": "high"
+      },
+      {
+        "text": "新手练手好。",
+        "annotationRationale": "三材料、摇和即可，进阶友好。",
+        "confidence": "medium"
+      },
+      {
+        "text": "天热很对。",
+        "annotationRationale": "清爽酸感适配户外/派对。",
+        "confidence": "medium"
+      }
+    ],
+    "story": "Daiquiri 得名于古巴圣地亚哥附近的 Daiquiri 矿镇，约 1900 年由工程师 Jennings Cox 为解暑而调；后由 Ernest Hemingway 在哈瓦那 Floridita 酒吧推向世界。",
+    "altText": "Hemingway 版（Papa Doble）为葡萄柚汁 + 樱桃利口酒、近乎无糖，是另一方向，非本酸酒标准。",
+    "collectionIds": [
+      "light_buzz"
+    ],
+    "barNotes": "IBA 用超细糖 2 勺，本候选用 simple-syrup 10 ml（≈½ oz）以便家庭复刻，与控制批 mojito 一致。杯型 IBA 标 chilled cocktail glass，映射 coupe。"
+  },
+  "provenance": {
+    "recipeConfidence": "high",
+    "sources": [
+      "src-iba-daiquiri",
+      "src-cocktailicons-daiquiri"
+    ],
+    "reviewStatus": "approved"
+  }
+}

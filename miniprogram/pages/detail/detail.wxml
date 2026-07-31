@@ -1,0 +1,140 @@
+<page-shell show-back="{{true}}" bind:back="onBack">
+  <view class="page">
+    <!-- 程序化 Hero -->
+    <view class="hero" style="--c1:{{c1}};--c2:{{c2}};">
+      <view class="hero__glow"></view>
+      <view class="hero__glass hero__glass--{{glass}}"></view>
+    </view>
+
+    <view class="kicker hero-kicker">{{kicker}}</view>
+    <!-- A3：Favorite + Match Badge 移入安全内容区，不与微信 Capsule / Status Bar / Notch 竞争 -->
+    <view class="hero-head">
+      <view class="hero-head__title">
+        <view class="t-h2 detail-name">{{name}}</view>
+        <view class="fav-top {{fav ? 'fav-top--on' : ''}}" catchtap="onToggleFav">{{fav ? '♥' : '♡'}}</view>
+      </view>
+      <view class="hero-head__meta">
+        <view class="cat-pill">{{category}}</view>
+        <match-badge text="{{matchCopy}}"></match-badge>
+        <view wx:if="{{madeLine}}" class="made-pill">{{madeLine}}</view>
+      </view>
+    </view>
+    <view class="t-sub enname">{{enName}}</view>
+
+    <view class="quickfacts t-meta">{{quickFacts}}</view>
+
+    <view class="summary-card">
+      <view class="summary-text t-body">{{summary}}</view>
+    </view>
+
+    <view class="scroll-hint t-meta">下滑查看完整配方与做法 ↓</view>
+
+    <!-- 理由 -->
+    <view class="block-title t-section">为什么适合你</view>
+    <view class="reasons">
+      <view wx:for="{{reasons}}" wx:key="index" class="reason">
+        <text class="reason__check">✓</text>
+        <text class="reason__text t-body">{{item}}</text>
+      </view>
+    </view>
+
+    <!-- 风味 -->
+    <view class="block-title t-section">风味</view>
+    <view class="flavor">
+      <view wx:for="{{flavor}}" wx:key="name" class="flavor-row">
+        <text class="flavor-name t-sub">{{item.name}}</text>
+        <view class="flavor-track"><view class="flavor-fill" style="width:{{item.pct}}%"></view></view>
+        <text class="flavor-val t-meta">{{item.level}}</text>
+      </view>
+    </view>
+
+    <!-- 场景 -->
+    <view class="block-title t-section">适合场景</view>
+    <view class="scenarios">
+      <view wx:for="{{scenarios}}" wx:key="*this" class="scene-pill">{{item}}</view>
+    </view>
+
+    <!-- 配方 -->
+    <view id="recipe" class="block-title t-section">配方</view>
+    <view class="recipe-card card">
+      <view wx:for="{{recipe}}" wx:key="name" class="recipe-row">
+        <text class="recipe-name t-body">{{item.name}}</text>
+        <text class="recipe-amt t-sub">{{item.amount}}</text>
+      </view>
+    </view>
+
+    <!-- 做法 -->
+    <view id="steps-section" class="block-title t-section">做法</view>
+    <view class="steps">
+      <view
+        wx:for="{{steps}}"
+        wx:key="index"
+        class="step {{mixState === 'mixing' && index === currentStep ? 'step--current' : ''}}"
+      >
+        <view class="step__no">{{index + 1}}</view>
+        <text class="step__text t-body">{{item}}</text>
+      </view>
+    </view>
+
+    <!-- 故事 -->
+    <view class="block-title t-section">起源</view>
+    <view class="story t-body">{{story}}</view>
+
+    <!-- 替代 -->
+    <view class="block-title t-section">也可以试试</view>
+    <view class="alt t-body">{{altText}}</view>
+
+    <view class="cta-spacer"></view>
+  </view>
+</page-shell>
+
+<!-- Sticky CTA（idle / mixing 两种态） -->
+<view class="sticky-cta safe-bottom" wx:if="{{mixState === 'idle' || mixState === 'mixing'}}">
+  <block wx:if="{{mixState === 'idle'}}">
+    <view class="btn-primary sticky-main" bindtap="onStart">开始调这杯</view>
+    <view class="btn-secondary sticky-sub" bindtap="onSwap">换一杯</view>
+  </block>
+  <!-- B7 · Mixing 态：上一步（首步隐藏）/ 下一步 / 退出 -->
+  <view wx:if="{{mixState === 'mixing'}}" class="mixing-bar">
+    <view wx:if="{{currentStep > 0}}" class="btn-ghost mix-step-prev" bindtap="onPrevStep">上一步</view>
+    <view class="btn-primary sticky-main" bindtap="onNextStep">{{nextLabel}}</view>
+    <view class="btn-ghost mix-step-exit" bindtap="onExitRequest">退出</view>
+  </view>
+</view>
+
+<!-- B7 · 退出制作二次确认 -->
+<view wx:if="{{showExit}}" class="exit-mask" bindtap="onExitCancel">
+  <view class="exit-sheet card" catchtap="onSheetNoop">
+    <view class="kicker">退出制作</view>
+    <view class="t-sub exit-text">确定退出吗？退出后这杯不会标记为已调，进度也不会保存。</view>
+    <view class="btn-secondary exit-cta" bindtap="onExitCancel">继续制作</view>
+    <view class="btn-primary exit-cta" bindtap="onExitConfirm">退出</view>
+  </view>
+</view>
+
+<!-- 准备这杯 Sheet -->
+<prep-sheet
+  visible="{{showPrep}}"
+  name="{{name}}"
+  recipe="{{recipe}}"
+  steps="{{steps}}"
+  prep-time="{{prepTime}}"
+  bind:start="onPrepStart"
+  bind:close="onPrepClose"
+></prep-sheet>
+
+<!-- 完成卡片（显式收藏，非自动；Status 与 Action 职责分离；文案按制作次数语义，见 favorites-make-semantics） -->
+<view wx:if="{{mixState === 'completed'}}" class="done-mask">
+  <view class="done-sheet card">
+    <view class="kicker">调好了</view>
+    <view class="t-h2">{{doneTitle}}</view>
+    <view class="t-sub done-sub">{{doneSub}}</view>
+
+    <view wx:if="{{doneShowStatus}}" class="done-status">✓ 已在你的酒柜</view>
+
+    <view wx:if="{{doneShowFav}}" class="btn-primary done-cta" bindtap="onFavFromDone">收藏到酒柜</view>
+    <view wx:if="{{doneShowComplete}}" class="btn-secondary done-cta" bindtap="onDoneComplete">完成</view>
+    <view wx:if="{{doneShowDiscover}}" class="btn-secondary done-cta" bindtap="onDoneDiscover">回到酒柜</view>
+    <view wx:if="{{doneShowDiscover}}" class="done-link" bindtap="onSwap">再看看别的</view>
+  </view>
+</view>

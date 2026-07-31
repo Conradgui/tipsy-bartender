@@ -1,0 +1,140 @@
+{
+  "identity": {
+    "id": "old-fashioned",
+    "name": "古典",
+    "enName": "Old Fashioned"
+  },
+  "classification": {
+    "primaryBaseSpirit": "whiskey",
+    "baseSpirits": [
+      "whiskey"
+    ],
+    "category": "经典鸡尾酒",
+    "glass": "rocks"
+  },
+  "recipe": {
+    "ingredients": [
+      {
+        "ingredientId": "whiskey",
+        "amount": {
+          "quantityType": "exact",
+          "value": 45,
+          "unit": "ml"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "sugar-cube",
+        "amount": {
+          "quantityType": "count",
+          "value": 1,
+          "unit": "cube"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "angostura-bitters",
+        "amount": {
+          "quantityType": "dash",
+          "value": 2,
+          "unit": "drop"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "water",
+        "amount": {
+          "quantityType": "exact",
+          "value": 1,
+          "unit": "tsp"
+        },
+        "optional": false
+      }
+    ],
+    "steps": [
+      "杯中放入糖块，滴上苦精与少量水，用捣棒轻轻捣碎搅化。",
+      "加威士忌与冰块，用吧勺搅拌约 20 秒至冰镇融合。",
+      "橙皮在杯口拧出油脂喷于酒面，放入杯中即可。"
+    ],
+    "estimatedMinutes": 4,
+    "difficulty": 2,
+    "requiredTools": [
+      "muddler",
+      "bar_spoon"
+    ]
+  },
+  "sensoryProfile": {
+    "alcoholIntensity": 4,
+    "sweetness": 3,
+    "sourness": 2,
+    "bitterness": 3,
+    "body": 4,
+    "refreshment": 2,
+    "annotationMeta": {
+      "methodVersion": "sensory-v1",
+      "rationale": "Spirit-forward 短饮，约 30% ABV（Difford 实测 29–32%）→ alcoholIntensity=4（浓烈）；糖块给中等甜(sweetness=3)；无 citrus 故 sourness=2（低）；安高天娜苦精带来中等苦(bitterness=3)；纯威士忌基底、无气泡/无酸、仅靠冰融轻微稀释，酒体饱满 → body=4（饱满）。高酒精低气泡 → refreshment=2（慢饮）。参考 IBA/Difford 配方与标准 OF 感官区间。",
+      "confidence": "medium"
+    }
+  },
+  "recommendationFeatures": {
+    "desiredStates": [
+      "quiet",
+      "relax"
+    ],
+    "scenes": [
+      "home",
+      "after_meal"
+    ],
+    "annotationMeta": {
+      "methodVersion": "reco-v1",
+      "rationale": "Old Fashioned 是经典的独酌/餐后慢饮酒，spirit-forward 且醇厚，契合「安静 / 放松」状态与「在家 / 餐后」场景；与运行时 moodTags[独处,放松]、scenarios[在家,餐后] 映射一致。",
+      "confidence": "medium"
+    }
+  },
+  "presentation": {
+    "liquid": "classic",
+    "colorHex": null,
+    "quickFacts": [
+      "约 4 分钟出杯",
+      "威士忌醇厚浓烈",
+      "适合慢饮细品"
+    ],
+    "servingTempC": 2,
+    "glassVolumeMl": null
+  },
+  "content": {
+    "summary": "一块大冰慢慢融，威士忌的甜与苦在杯里缓缓展开——极简到只靠基酒说话的一杯。",
+    "reasons": [
+      {
+        "text": "糖块与苦精把威士忌的圆润勾出来，喝的是基酒本身。",
+        "annotationRationale": "IBA 经典结构：威士忌 + 糖 + 苦精 + 水，build-in-glass。",
+        "confidence": "medium"
+      },
+      {
+        "text": "大冰球融化慢，越喝越柔，适合慢慢啜饮。",
+        "annotationRationale": "on the rocks + 大冰块，refreshment 低、酒精强度高。",
+        "confidence": "medium"
+      },
+      {
+        "text": "极简结构、步骤少，4 分钟就能调好。",
+        "annotationRationale": "estimatedMinutes=4，requiredTools = muddler + bar_spoon，无需雪克杯。",
+        "confidence": "medium"
+      }
+    ],
+    "story": "公认最古老的鸡尾酒结构之一，19 世纪晚期已现雏形，约 1880 年代得名「Old Fashioned」；源自更早的「Whiskey Cocktail」，是以威士忌为本、仅以糖与苦精提味的极简范式。",
+    "altText": "用黑麦威士忌会更辛香，适合冬天；想更清爽可改用威士忌高球的苏打水版本。",
+    "collectionIds": [
+      "classic_entry"
+    ],
+    "barNotes": "威士忌量 IBA 为 45ml、现代酒吧常用 60ml（本配方取 60ml，与运行时一致）；糖块可用糖浆替代（Difford 版 rich syrup 12.5ml），糖量 1 块≈可微调。苦精「few dashes」约 2–3 滴。经典装饰为橙皮（+樱桃），本配方仅取橙皮油喷。杯量无权威来源留空（null）；侍酒温度 2°C 为大冰块 on-the-rocks 估算值。"
+  },
+  "provenance": {
+    "recipeConfidence": "high",
+    "sources": [
+      "src-iba-old-fashioned",
+      "src-diffords-old-fashioned",
+      "src-wiki-old-fashioned"
+    ],
+    "reviewStatus": "approved"
+  }
+}

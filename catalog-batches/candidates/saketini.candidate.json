@@ -1,0 +1,131 @@
+{
+  "identity": {
+    "id": "saketini",
+    "name": "清酒马天尼",
+    "enName": "Saketini"
+  },
+  "classification": {
+    "primaryBaseSpirit": "gin",
+    "baseSpirits": [
+      "gin",
+      "sake"
+    ],
+    "category": "现代马天尼",
+    "glass": "coupe"
+  },
+  "recipe": {
+    "ingredients": [
+      {
+        "ingredientId": "gin",
+        "amount": {
+          "quantityType": "exact",
+          "value": 45,
+          "unit": "ml"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "sake",
+        "amount": {
+          "quantityType": "exact",
+          "value": 45,
+          "unit": "ml"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "dry-vermouth",
+        "amount": {
+          "quantityType": "exact",
+          "value": 10,
+          "unit": "ml"
+        },
+        "optional": false
+      }
+    ],
+    "steps": [
+      "搅拌杯加冰。",
+      "倒入金酒、清酒、干味美思，搅拌约 25–30 秒至冷却。",
+      "滤入冰镇马天尼杯（coupe），黄瓜片装饰。"
+    ],
+    "estimatedMinutes": 4,
+    "difficulty": 2,
+    "requiredTools": [
+      "bar_spoon",
+      "strainer"
+    ]
+  },
+  "sensoryProfile": {
+    "alcoholIntensity": 3,
+    "sweetness": 2,
+    "sourness": 1,
+    "bitterness": 2,
+    "body": 3,
+    "refreshment": 2,
+    "annotationMeta": {
+      "methodVersion": "sensory-v1",
+      "rationale": "金酒 botanicals + 清酒米香 + 干味美思微苦，整体干爽、清酒带来柔和圆润；ABV ~20–23%。来源 Difford's/Epicurious 一致为 stir & strain 马天尼变体。",
+      "confidence": "medium"
+    }
+  },
+  "recommendationFeatures": {
+    "desiredStates": [
+      "quiet",
+      "relax"
+    ],
+    "scenes": [
+      "home",
+      "after_meal"
+    ],
+    "annotationMeta": {
+      "methodVersion": "reco-v1",
+      "rationale": "干爽沉静、米香柔和，适合居家慢饮与餐后；清酒赋予东方雅致，非派对向。",
+      "confidence": "medium"
+    }
+  },
+  "presentation": {
+    "liquid": "sake",
+    "colorHex": null,
+    "quickFacts": [
+      "约 4 分钟",
+      "清酒 + 金酒",
+      "干爽雅致"
+    ],
+    "servingTempC": null,
+    "glassVolumeMl": null
+  },
+  "content": {
+    "summary": "清酒悄悄换掉了部分金酒，马天尼多了一层米的温柔——克制，但更有余味。",
+    "reasons": [
+      {
+        "text": "比马天尼柔。",
+        "annotationRationale": "清酒米香柔化金酒 botanicals，更易饮。",
+        "confidence": "medium"
+      },
+      {
+        "text": "搅拌就好。",
+        "annotationRationale": "无需雪克，进阶/新手均可。",
+        "confidence": "medium"
+      },
+      {
+        "text": "独处刚好。",
+        "annotationRationale": "干爽沉静，适配 quiet/after_meal。",
+        "confidence": "low"
+      }
+    ],
+    "story": "Saketini 是马天尼的清酒变体，最早见于 1988 年 Sardi's Bar Guide；以清酒替换部分味美思/基酒，向西方饮者介绍日本米酿的优雅。",
+    "altText": "用伏特加替换金酒即成伏特加版 Saketini。",
+    "collectionIds": [
+      "classic_entry"
+    ],
+    "barNotes": "基酒取 gin 派（Epicurious），primaryBaseSpirit=gin 贴合 martini 结构，baseSpirits 含 sake 以体现清酒贡献；本候选使 sake 覆盖 1→2（与 sake-sour 共同）。"
+  },
+  "provenance": {
+    "recipeConfidence": "medium",
+    "sources": [
+      "src-diffords-saketini",
+      "src-epicurious-saketini"
+    ],
+    "reviewStatus": "approved"
+  }
+}

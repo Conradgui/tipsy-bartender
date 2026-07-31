@@ -1,0 +1,19 @@
+{
+  "name": "mixologist-catalog-tools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Node-only catalog tooling for Phase C.1A (AJV validator, Canonical→Legacy adapter, parity tests). No dependency on, and not imported by, the WeChat mini-program runtime.",
+  "license": "UNLICENSED",
+  "scripts": {
+    "validate": "node scripts/validate-catalog.js data/catalog.v1.json",
+    "sync:catalog": "node scripts/sync-catalog.js",
+    "test:cri": "node scripts/run-cri-tests.js",
+    "test:partition": "node scripts/run-filter-partition-tests.js",
+    "refresh:taxonomy": "node scripts/refresh-taxonomy-coverage.js",
+    "test:behavior": "node scripts/smoke-behavior.js",
+    "analyze:behavior": "python3 scripts/analyze-behavior.py"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1"
+  }
+}

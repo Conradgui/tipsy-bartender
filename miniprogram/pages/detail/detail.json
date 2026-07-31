@@ -1,0 +1,9 @@
+{
+  "usingComponents": {
+    "page-shell": "/components/page-shell/page-shell",
+    "mini-drink-visual": "/components/mini-drink-visual/mini-drink-visual",
+    "match-badge": "/components/match-badge/match-badge",
+    "prep-sheet": "/components/prep-sheet/prep-sheet"
+  },
+  "navigationStyle": "custom"
+}

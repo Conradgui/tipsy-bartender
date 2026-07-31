@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "drinks": [
+    {
+      "identity": {
+        "id": "gold",
+        "name": "样板",
+        "enName": "Gold"
+      },
+      "classification": {
+        "primaryBaseSpirit": "gin",
+        "baseSpirits": [
+          "gin"
+        ],
+        "category": "经典鸡尾酒",
+        "glass": "highball"
+      },
+      "recipe": {
+        "ingredients": [
+          {
+            "ingredientId": "gin",
+            "amount": {
+              "quantityType": "exact",
+              "value": 45,
+              "unit": "ml"
+            },
+            "optional": false
+          }
+        ],
+        "steps": [
+          "倒"
+        ],
+        "estimatedMinutes": 3,
+        "difficulty": 1,
+        "requiredTools": [
+          "none"
+        ]
+      },
+      "sensoryProfile": {
+        "alcoholIntensity": 3,
+        "sweetness": 2,
+        "sourness": 2,
+        "bitterness": 2,
+        "body": 3,
+        "refreshment": 4,
+        "annotationMeta": {
+          "methodVersion": "sensory-v1",
+          "rationale": "x",
+          "confidence": "medium"
+        }
+      },
+      "recommendationFeatures": {
+        "desiredStates": [
+          "relax",
+          "happy"
+        ],
+        "scenes": [
+          "home",
+          "party"
+        ],
+        "annotationMeta": {
+          "methodVersion": "reco-v1",
+          "rationale": "y",
+          "confidence": "medium"
+        }
+      },
+      "presentation": {
+        "liquid": "citrus",
+        "quickFacts": [
+          "3 分钟"
+        ]
+      },
+      "content": {
+        "summary": "s",
+        "reasons": [
+          {
+            "text": "r"
+          }
+        ],
+        "story": "st",
+        "altText": "a",
+        "collectionIds": [
+          "classic_entry"
+        ]
+      },
+      "provenance": {
+        "recipeConfidence": "medium",
+        "sources": [
+          "test-key"
+        ],
+        "reviewStatus": "approved"
+      }
+    }
+  ]
+}

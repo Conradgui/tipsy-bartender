@@ -1,0 +1,16 @@
+<!-- 自定义 Tab Bar：4 等宽槽位，激活态为琥珀实心胶囊（设计系统 §1.4 / §12） -->
+<!-- hidden：Bottom Sheet 打开时由 ui-bus 隐藏，确保 TabBar 在遮罩之后 -->
+<view class="tabbar safe-bottom {{hidden ? 'tabbar--hidden' : ''}}">
+  <view
+    wx:for="{{list}}"
+    wx:key="index"
+    class="slot"
+    data-index="{{index}}"
+    data-path="{{item.pagePath}}"
+    bindtap="switchTab"
+  >
+    <view class="tab {{selected === index ? 'tab--active' : ''}}">
+      <text class="tab__label">{{item.text}}</text>
+    </view>
+  </view>
+</view>

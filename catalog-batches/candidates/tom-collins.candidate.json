@@ -1,0 +1,143 @@
+{
+  "identity": {
+    "id": "tom-collins",
+    "name": "汤姆柯林斯",
+    "enName": "Tom Collins"
+  },
+  "classification": {
+    "primaryBaseSpirit": "gin",
+    "baseSpirits": [
+      "gin"
+    ],
+    "category": "经典鸡尾酒",
+    "glass": "collins"
+  },
+  "recipe": {
+    "ingredients": [
+      {
+        "ingredientId": "gin",
+        "amount": {
+          "quantityType": "exact",
+          "value": 45,
+          "unit": "ml"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "lemon-juice",
+        "amount": {
+          "quantityType": "exact",
+          "value": 30,
+          "unit": "ml"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "simple-syrup",
+        "amount": {
+          "quantityType": "exact",
+          "value": 15,
+          "unit": "ml"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "soda-water",
+        "amount": {
+          "quantityType": "to_top_up",
+          "value": null,
+          "unit": null,
+          "text": "补满"
+        },
+        "optional": false
+      }
+    ],
+    "steps": [
+      "雪克杯中加入金酒、柠檬汁、糖浆与冰块，摇和约 10 秒。",
+      "滤入冰镇柯林斯杯（collins glass），杯中加满冰块。",
+      "补满冰镇苏打水，用吧勺轻搅几下。",
+      "柠檬片（可选红樱桃）装饰。"
+    ],
+    "estimatedMinutes": 4,
+    "difficulty": 1,
+    "requiredTools": [
+      "shaker",
+      "strainer"
+    ]
+  },
+  "sensoryProfile": {
+    "alcoholIntensity": 2,
+    "sweetness": 3,
+    "sourness": 4,
+    "bitterness": 2,
+    "body": 2,
+    "refreshment": 4,
+    "annotationMeta": {
+      "methodVersion": "sensory-v1",
+      "rationale": "长饮气泡结构，金酒占比低且被苏打稀释 → 酒感轻柔(2)；鲜柠檬主导 → 偏酸(4)；糖浆补甜使酸甜居中(甜3)；配方无苦精/苦料 → 苦2；碳酸+冰镇 → 清爽(4)；气泡长饮、低粘度、无蛋清/奶油 → body=2（轻盈）。数值由结构化配方推导。",
+      "confidence": "medium"
+    }
+  },
+  "recommendationFeatures": {
+    "desiredStates": [
+      "happy",
+      "lively"
+    ],
+    "scenes": [
+      "party",
+      "home"
+    ],
+    "annotationMeta": {
+      "methodVersion": "reco-v1",
+      "rationale": "气泡长饮、酸香开胃、社交属性强，契合开心/热闹；在家或聚会慢饮皆宜。",
+      "confidence": "medium"
+    }
+  },
+  "presentation": {
+    "liquid": "citrus",
+    "colorHex": null,
+    "quickFacts": [
+      "4 分钟",
+      "气泡清爽",
+      "柠檬酸香"
+    ],
+    "servingTempC": 4,
+    "glassVolumeMl": 300
+  },
+  "content": {
+    "summary": "像一杯会微醺的柠檬苏打，夏天喝很开胃。",
+    "reasons": [
+      {
+        "text": "柠檬的酸被汽水托成气泡感，入口清爽。",
+        "annotationRationale": "soda-water 碳酸 + lemon-juice 酸度(4)",
+        "confidence": "medium"
+      },
+      {
+        "text": "金酒藏在后面，度数友好，长杯慢饮不催。",
+        "annotationRationale": "alcoholIntensity 2，长饮稀释",
+        "confidence": "medium"
+      },
+      {
+        "text": "雪克杯一摇、补满苏打，4 分钟搞定。",
+        "annotationRationale": "estimatedMinutes 4，步骤简单",
+        "confidence": "medium"
+      }
+    ],
+    "story": "源自 1874 年纽约的「Tom Collins 恶作剧」——有人谎称一位叫 Tom Collins 的人在邻近酒吧说你坏话，引得满城找人；调酒师杰瑞·托马斯在 1876 年把金酒+柠檬+糖浆+苏打这杯酒收入酒谱，借恶作剧之名让它成了经典柯林斯家族的标杆。",
+    "altText": "把金酒换成威士忌，就是一杯 Whiskey Collins；若用伦敦干金酒则更接近 John Collins（Tom 历史原版用 Old Tom 金酒）。",
+    "collectionIds": [
+      "light_buzz"
+    ],
+    "barNotes": "历史原版用微甜的 Old Tom 金酒；现代改用伦敦干金酒后常略增糖浆补偿甜度。糖量可按口味微调。Tom/John Collins 命名各家混用，核心结构共识。"
+  },
+  "provenance": {
+    "recipeConfidence": "high",
+    "sources": [
+      "src-iba-tom-collins",
+      "src-diffords-tom-collins",
+      "src-barsforkings-tom-collins",
+      "src-baike-tom-collins"
+    ],
+    "reviewStatus": "approved"
+  }
+}

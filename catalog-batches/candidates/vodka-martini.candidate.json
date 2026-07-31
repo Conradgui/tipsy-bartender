@@ -1,0 +1,121 @@
+{
+  "identity": {
+    "id": "vodka-martini",
+    "name": "伏特加马天尼",
+    "enName": "Vodka Martini"
+  },
+  "classification": {
+    "primaryBaseSpirit": "vodka",
+    "baseSpirits": [
+      "vodka"
+    ],
+    "category": "经典马天尼",
+    "glass": "coupe"
+  },
+  "recipe": {
+    "ingredients": [
+      {
+        "ingredientId": "vodka",
+        "amount": {
+          "quantityType": "exact",
+          "value": 60,
+          "unit": "ml"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "dry-vermouth",
+        "amount": {
+          "quantityType": "exact",
+          "value": 15,
+          "unit": "ml"
+        },
+        "optional": false
+      }
+    ],
+    "steps": [
+      "搅拌杯加冰。",
+      "倒入伏特加、干味美思，搅拌约 30 秒至极冷。",
+      "滤入冰镇马天尼杯（coupe），柠檬皮拧香装饰（或橄榄）。"
+    ],
+    "estimatedMinutes": 3,
+    "difficulty": 2,
+    "requiredTools": [
+      "bar_spoon",
+      "strainer"
+    ]
+  },
+  "sensoryProfile": {
+    "alcoholIntensity": 4,
+    "sweetness": 1,
+    "sourness": 1,
+    "bitterness": 2,
+    "body": 3,
+    "refreshment": 1,
+    "annotationMeta": {
+      "methodVersion": "sensory-v1",
+      "rationale": "伏特加 + 极少干味美思，几乎无糖无酸、spirit-forward、极干；ABV ~28% 全批最高。来源 Difford's(Kangaroo)/Dan Murphy's 一致为 stir & strain。",
+      "confidence": "medium"
+    }
+  },
+  "recommendationFeatures": {
+    "desiredStates": [
+      "quiet",
+      "relax"
+    ],
+    "scenes": [
+      "home",
+      "after_meal"
+    ],
+    "annotationMeta": {
+      "methodVersion": "reco-v1",
+      "rationale": "极干、酒精感强、冷静克制，适合居家慢饮与餐后；非社交/户外向。",
+      "confidence": "medium"
+    }
+  },
+  "presentation": {
+    "liquid": "clear",
+    "colorHex": null,
+    "quickFacts": [
+      "约 3 分钟",
+      "极干强酒",
+      "伏特加基底"
+    ],
+    "servingTempC": null,
+    "glassVolumeMl": null
+  },
+  "content": {
+    "summary": "两样东西、一勺搅拌——伏特加马天尼把「少即是多」做到了底。",
+    "reasons": [
+      {
+        "text": "干净利落。",
+        "annotationRationale": "仅伏特加 + 微量味美思，极干。",
+        "confidence": "medium"
+      },
+      {
+        "text": "搅拌就成。",
+        "annotationRationale": "无需雪克，新手友好。",
+        "confidence": "medium"
+      },
+      {
+        "text": "慢慢喝。",
+        "annotationRationale": "ABV 高，适合 quiet/after_meal 小酌。",
+        "confidence": "low"
+      }
+    ],
+    "story": "Vodka Martini 在 1940 年代随伏特加入美而兴起，IBA 登记名为 Kangaroo；因 James Bond「shaken, not stirred」成为全球最知名的马天尼变体之一。",
+    "altText": "想更干可仅用味美思涮杯（rinse）后倒掉。",
+    "collectionIds": [
+      "classic_entry"
+    ],
+    "barNotes": "IBA 名 Kangaroo，民间通用 Vodka Martini；本候选 id 用 vodka-martini 以利识别。ABV ~28% 为全批最高，与 Negroni/Manhattan 共 3 杯强酒(4)。"
+  },
+  "provenance": {
+    "recipeConfidence": "medium",
+    "sources": [
+      "src-diffords-kangaroo",
+      "src-danmurphys-vodka-martini"
+    ],
+    "reviewStatus": "approved"
+  }
+}

@@ -1,0 +1,21 @@
+<page-shell tab="{{false}}">
+  <view class="page">
+    <view class="exp-header">
+      <view class="t-h2">{{title}}</view>
+      <view class="t-sub">本地生成 · 可复制分享 · 仅含本机数据</view>
+    </view>
+
+    <view class="exp-meta t-meta" wx:if="{{len}}">共 {{len}} 字符</view>
+
+    <scroll-view class="exp-area" scroll-y="{{true}}">
+      <text class="exp-text" user-select="{{true}}" space="nbsp">{{json}}</text>
+    </scroll-view>
+
+    <view class="exp-actions">
+      <button class="btn-primary exp-copy" bindtap="onCopy">复制全部</button>
+      <view class="exp-back t-sub" bindtap="onBack">返回酒柜</view>
+    </view>
+
+    <view class="t-place exp-tip">也可长按上方文本手动选择复制。导出后请按《埋点数据梳理与使用指南》归档分析。</view>
+  </view>
+</page-shell>

@@ -1,0 +1,140 @@
+{
+  "identity": {
+    "id": "margarita",
+    "name": "玛格丽特",
+    "enName": "Margarita"
+  },
+  "classification": {
+    "primaryBaseSpirit": "tequila",
+    "baseSpirits": [
+      "tequila"
+    ],
+    "category": "经典酸酒",
+    "glass": "coupe"
+  },
+  "recipe": {
+    "ingredients": [
+      {
+        "ingredientId": "tequila",
+        "amount": {
+          "quantityType": "exact",
+          "value": 50,
+          "unit": "ml"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "triple-sec",
+        "amount": {
+          "quantityType": "exact",
+          "value": 20,
+          "unit": "ml"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "lime-juice",
+        "amount": {
+          "quantityType": "exact",
+          "value": 15,
+          "unit": "ml"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "agave-syrup",
+        "amount": {
+          "quantityType": "exact",
+          "value": 5,
+          "unit": "ml"
+        },
+        "optional": true
+      }
+    ],
+    "steps": [
+      "杯口外圈用青柠润湿后蘸盐（盐边，仅外圈，不落入酒中）。",
+      "龙舌兰、白橙皮酒、青柠汁、龙舌兰糖浆加冰摇和 8–10 秒。",
+      "滤入冰镇鸡尾酒杯（coupe），青柠角装饰。"
+    ],
+    "estimatedMinutes": 4,
+    "difficulty": 2,
+    "requiredTools": [
+      "shaker",
+      "strainer"
+    ]
+  },
+  "sensoryProfile": {
+    "alcoholIntensity": 3,
+    "sweetness": 3,
+    "sourness": 4,
+    "bitterness": 2,
+    "body": 3,
+    "refreshment": 3,
+    "annotationMeta": {
+      "methodVersion": "sensory-v1",
+      "rationale": "龙舌兰基酒(40% ABV)为主、青柠带来明显酸感、白橙皮酒补甜，盐边增咸不计入苦；整体柑橘明亮、酸甜平衡。IBA/CocktailFYI/Difford's 一致描述为 Tequila Sour，结构化推导获双源佐证。",
+      "confidence": "medium"
+    }
+  },
+  "recommendationFeatures": {
+    "desiredStates": [
+      "happy",
+      "lively"
+    ],
+    "scenes": [
+      "party",
+      "outdoor"
+    ],
+    "annotationMeta": {
+      "methodVersion": "reco-v1",
+      "rationale": "柑橘明亮、带盐边的小刺激，适合聚会与户外轻松氛围；IBA 当代经典，社交属性强。",
+      "confidence": "medium"
+    }
+  },
+  "presentation": {
+    "liquid": "citrus",
+    "colorHex": null,
+    "quickFacts": [
+      "约 4 分钟",
+      "龙舌兰 + 青柠",
+      "盐边微咸"
+    ],
+    "servingTempC": null,
+    "glassVolumeMl": null
+  },
+  "content": {
+    "summary": "龙舌兰被青柠一提，盐边在唇边轻轻一闪——明亮、直接、有点俏皮。",
+    "reasons": [
+      {
+        "text": "酸甜咸三层很顺。",
+        "annotationRationale": "青柠酸 + 白橙皮酒甜 + 盐边咸，平衡经典。",
+        "confidence": "medium"
+      },
+      {
+        "text": "摇一杯就有气氛。",
+        "annotationRationale": "IBA 当代经典，聚会/户外场景契合。",
+        "confidence": "medium"
+      },
+      {
+        "text": "材料好找。",
+        "annotationRationale": "龙舌兰、青柠、白橙皮酒均为常见基酒/利口酒。",
+        "confidence": "low"
+      }
+    ],
+    "story": "Margarita 之名取自西班牙文「雏菊(Daisy)」，属酸酒家族；盐边是其标志，平衡龙舌兰的烈与青柠的酸，是美国墨西哥餐厅文化里的常客。",
+    "altText": "不想加盐边就直饮，更清爽。",
+    "collectionIds": [
+      "classic_entry"
+    ],
+    "barNotes": "盐边属杯口处理(prep)，未计入 ingredients；Difford's 另加 agave syrup 与可选苦味，本候选以 IBA 为基础、agave-syrup 标 optional。杯型 IBA 标 cocktail glass，按产品映射 coupe。"
+  },
+  "provenance": {
+    "recipeConfidence": "high",
+    "sources": [
+      "src-iba-margarita",
+      "src-diffords-margarita",
+      "src-cocktailfyi-margarita"
+    ],
+    "reviewStatus": "approved"
+  }
+}

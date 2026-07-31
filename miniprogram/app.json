@@ -1,0 +1,36 @@
+{
+  "pages": [
+    "pages/discover/discover",
+    "pages/detail/detail",
+    "pages/filter/filter",
+    "pages/library/library",
+    "pages/favorites/favorites",
+    "pages/export/export",
+    "pages/shopping/shopping"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "调酒灵感",
+    "navigationBarBackgroundColor": "#14181A",
+    "backgroundColor": "#14181A",
+    "backgroundColorTop": "#14181A",
+    "backgroundColorBottom": "#14181A"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#9AA6A2",
+    "selectedColor": "#E8A94B",
+    "backgroundColor": "#1E2528",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/discover/discover", "text": "发现" },
+      { "pagePath": "pages/filter/filter", "text": "筛选" },
+      { "pagePath": "pages/library/library", "text": "资料库" },
+      { "pagePath": "pages/favorites/favorites", "text": "酒柜" }
+    ]
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

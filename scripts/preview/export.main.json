@@ -1,0 +1,6 @@
+{
+  "title": "行为数据导出",
+  "json": "{\n  \"sessionId\": \"nav_abc123\",\n  \"events\": [\n    { \"type\": \"recommendation_impression\", \"drinkId\": \"whiskey-sour\", \"source\": \"discover\" },\n    { \"type\": \"favorite_add\", \"drinkId\": \"negroni\" },\n    { \"type\": \"make_complete\", \"drinkId\": \"whiskey-sour\", \"correlationId\": \"mix_xyz\" }\n  ],\n  \"note\": \"仅含本机数据，导出后请按《埋点数据梳理与使用指南》归档分析。\"\n}",
+  "len": 312,
+  "styleVars": "--page-top:88px;--status-bar-height:44px;"
+}

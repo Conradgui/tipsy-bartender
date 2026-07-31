@@ -1,0 +1,59 @@
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(84rpx + env(safe-area-inset-bottom));
+  /* 本地兜底 token：自定义 tabBar 在 <page> 之外，无法继承 page{} 变量，必须在此自声明 */
+  --sub: #AEB4B0;
+  --amber-fill: #D98B2B;
+  --on-amber: #1E2724;
+  /* 毛玻璃：半透深灰 + 背景模糊（对齐竞品底栏） */
+  background: rgba(28, 32, 36, 0.72);
+  -webkit-backdrop-filter: blur(24rpx) saturate(140%);
+  backdrop-filter: blur(24rpx) saturate(140%);
+  border-top: 1rpx solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 -1rpx 0 rgba(255, 255, 255, 0.06) inset;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0 8rpx;
+  z-index: 100;
+}
+/* Bottom Sheet 打开时隐藏（在遮罩之后、不可交互、不占 Sheet 空间） */
+.tabbar--hidden {
+  display: none;
+}
+
+.slot {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 84rpx;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 120rpx;
+  height: 56rpx;
+  padding: 0 28rpx;
+  border-radius: 999rpx;
+}
+
+.tab--active {
+  background: var(--amber-fill);
+}
+
+.tab__label {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--sub);
+  line-height: 1;
+}
+
+.tab--active .tab__label {
+  color: var(--on-amber);
+}

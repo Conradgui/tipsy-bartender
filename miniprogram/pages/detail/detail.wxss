@@ -1,0 +1,431 @@
+/* 顶栏由 page-shell 统一提供；详情页仅在 nav-extra 放推荐徽标与收藏 */
+
+.fav-top {
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38rpx;
+  color: var(--sub);
+  background: var(--white);
+  border-radius: 999rpx;
+  border: 1rpx solid var(--border);
+}
+.fav-top--on {
+  color: var(--amber-ink);
+  border-color: var(--amber-ink);
+}
+
+/* 程序化 Hero */
+.hero {
+  position: relative;
+  height: 42vh;
+  max-height: 420rpx;
+  min-height: 300rpx;
+  margin: 0 -31rpx 8rpx;
+  background: radial-gradient(120% 90% at 50% 20%, var(--amber-tint) 0%, var(--amber-tint-2) 50%, rgba(243,240,234,0) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.hero__glow {
+  position: absolute;
+  width: 460rpx;
+  height: 460rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.7), rgba(255,255,255,0) 70%);
+  top: -80rpx;
+}
+.hero__glass {
+  position: relative;
+  background: linear-gradient(160deg, var(--c1), var(--c2));
+  border: 2rpx solid rgba(255,255,255,0.22);
+  box-shadow: inset 0 6rpx 20rpx rgba(255,255,255,0.25);
+  overflow: hidden;
+  animation: hero-float 5s ease-in-out infinite;
+}
+@keyframes hero-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12rpx); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__glass { animation: none; }
+}
+.hero__glass::after {
+  content: '';
+  position: absolute;
+  left: 12%;
+  top: 8%;
+  width: 18%;
+  height: 80%;
+  background: rgba(255,255,255,0.4);
+  border-radius: 999rpx;
+}
+.hero__glass--highball { width: 200rpx; height: 300rpx; border-radius: 18rpx 18rpx 26rpx 26rpx; }
+.hero__glass--rocks { width: 280rpx; height: 210rpx; border-radius: 14rpx 14rpx 22rpx 22rpx; }
+.hero__glass--coupe { width: 320rpx; height: 170rpx; border-radius: 50% 50% 40% 40% / 80% 80% 30% 30%; }
+.hero__glass--collins { width: 200rpx; height: 320rpx; border-radius: 18rpx 18rpx 26rpx 26rpx; }
+.hero__glass--mug { width: 250rpx; height: 240rpx; border-radius: 18rpx 18rpx 26rpx 26rpx; }
+
+.hero-kicker {
+  margin-top: 16rpx;
+}
+.detail-name {
+  margin: 12rpx 0 8rpx;
+}
+.enname {
+  margin-bottom: 18rpx;
+}
+
+/* A3：Drink Name + Heart 同行；Category + Match 第二行，均在安全内容区 */
+.hero-head {
+  margin: 8rpx 0 4rpx;
+}
+.hero-head__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+.hero-head__title .detail-name {
+  margin: 0;
+  flex: 1;
+}
+.hero-head__meta {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-top: 12rpx;
+}
+/* BF4 · 用户可见「已调 N 次」（与分类胶囊同区，不挤占 3 条 Quick Facts） */
+.made-pill {
+  display: inline-block;
+  background: var(--amber-tint);
+  color: var(--amber-ink);
+  font-size: 22rpx;
+  font-weight: 600;
+  padding: 6rpx 18rpx;
+  border-radius: 999rpx;
+}
+
+/* 分类胶囊 / Quick Facts */
+.cat-pill {
+  display: inline-block;
+  background: var(--teal-tint);
+  color: var(--teal);
+  font-size: 22rpx;
+  font-weight: 600;
+  padding: 6rpx 18rpx;
+  border-radius: 999rpx;
+  margin-bottom: 20rpx;
+}
+.quickfacts {
+  color: var(--sub);
+  letter-spacing: 0.3rpx;
+  margin-bottom: 23rpx;
+}
+
+/* AI 摘要卡 */
+.summary-card {
+  background: var(--cream);
+  border-radius: 28rpx;
+  padding: 31rpx;
+  margin-bottom: 23rpx;
+}
+.summary-text {
+  color: var(--ink);
+  line-height: 1.6;
+}
+/* 下滑提示 */
+.scroll-hint {
+  margin-bottom: 46rpx;
+  color: var(--place);
+}
+
+/* 区块标题 */
+.block-title {
+  margin: 31rpx 0 23rpx;
+}
+
+/* 理由 */
+.reason {
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+  margin-bottom: 16rpx;
+}
+.reason__check {
+  color: var(--teal);
+  font-weight: 700;
+  font-size: 30rpx;
+  line-height: 1.6;
+}
+.reason__text {
+  flex: 1;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+/* 风味横条 */
+.flavor-row {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  margin-bottom: 20rpx;
+}
+.flavor-name {
+  width: 64rpx;
+  flex-shrink: 0;
+}
+.flavor-track {
+  flex: 1;
+  height: 16rpx;
+  background: var(--border);
+  border-radius: 999rpx;
+  overflow: hidden;
+}
+.flavor-fill {
+  height: 100%;
+  background: var(--teal);
+  border-radius: 999rpx;
+}
+.flavor-val {
+  width: 48rpx;
+  text-align: right;
+  flex-shrink: 0;
+  color: var(--place);
+}
+
+/* 场景 */
+.scenarios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+.scene-pill {
+  background: var(--teal-tint);
+  color: var(--teal);
+  font-size: 26rpx;
+  font-weight: 500;
+  padding: 12rpx 24rpx;
+  border-radius: 999rpx;
+}
+
+/* 配方 */
+.recipe-card {
+  padding: 8rpx 31rpx;
+}
+.recipe-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 23rpx 0;
+  border-bottom: 1rpx solid var(--border);
+}
+.recipe-row:last-child {
+  border-bottom: none;
+}
+.recipe-amt {
+  color: var(--sub);
+}
+
+/* 步骤 */
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 20rpx;
+  margin-bottom: 20rpx;
+}
+.step__no {
+  width: 48rpx;
+  height: 48rpx;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--teal-tint);
+  color: var(--teal);
+  font-weight: 600;
+  font-size: 26rpx;
+  border-radius: 999rpx;
+}
+.step__text {
+  flex: 1;
+  color: var(--ink);
+  line-height: 1.6;
+}
+.step--current {
+  background: var(--teal-tint);
+  border-radius: 20rpx;
+  padding: 16rpx;
+  margin: -16rpx 0 4rpx;
+}
+.step--current .step__no {
+  background: var(--teal-deep);
+  color: #FFFFFF;
+}
+
+.story, .alt {
+  color: var(--sub);
+  line-height: 1.7;
+}
+.alt {
+  margin-bottom: 8rpx;
+}
+
+/* Sticky CTA */
+.sticky-cta {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 16rpx 31rpx;
+  background: var(--white);
+  border-top: 1rpx solid var(--border);
+  z-index: 100;
+}
+.sticky-main {
+  flex: 1;
+  height: 88rpx;
+}
+.sticky-sub {
+  width: 200rpx;
+  height: 88rpx;
+}
+.cta-spacer {
+  height: calc(120rpx + env(safe-area-inset-bottom));
+}
+
+/* 完成卡片（制作流程末态，显式收藏） */
+.done-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 39, 36, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 48rpx;
+  z-index: 300;
+}
+.done-sheet {
+  width: 100%;
+  background: var(--white);
+  border-radius: 44rpx;
+  padding: 48rpx 40rpx 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  box-shadow: var(--shadow-pop);
+  animation: pop-in 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.92) translateY(12rpx); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.done-sub {
+  margin: 8rpx 0 38rpx;
+}
+.done-cta {
+  width: 100%;
+  height: 92rpx;
+  margin-top: 16rpx;
+}
+/* 完成卡：Status 与 Action 分离，Status 不可点击 */
+.done-status {
+  width: 100%;
+  padding: 24rpx 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--teal-tint);
+  color: var(--teal);
+  font-size: 28rpx;
+  font-weight: 600;
+  border-radius: var(--radius-inner);
+  margin-top: 16rpx;
+}
+.done-link {
+  width: 100%;
+  padding: 24rpx 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sub);
+  font-size: 28rpx;
+  font-weight: 600;
+  margin-top: 8rpx;
+}
+.done-link:active {
+  color: var(--ink);
+  opacity: 0.8;
+}
+
+/* B7 · Mixing 态底栏（上一步 / 下一步 / 退出） */
+.mixing-bar {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+.btn-ghost {
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  background: var(--white);
+  color: var(--sub);
+  border: 1rpx solid var(--border);
+}
+.mix-step-prev,
+.mix-step-exit {
+  width: 168rpx;
+  flex-shrink: 0;
+}
+.mix-step-exit {
+  color: var(--amber-ink);
+  border-color: var(--amber-tint-2);
+}
+.mix-step-exit:active {
+  background: var(--amber-tint);
+}
+
+/* B7 · 退出制作二次确认 */
+.exit-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 39, 36, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 48rpx;
+  z-index: 300;
+}
+.exit-sheet {
+  width: 100%;
+  background: var(--white);
+  border-radius: 44rpx;
+  padding: 48rpx 40rpx 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  box-shadow: var(--shadow-pop);
+  animation: pop-in 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.exit-text {
+  margin: 8rpx 0 38rpx;
+  color: var(--sub);
+  line-height: 1.6;
+}
+.exit-cta {
+  width: 100%;
+  height: 92rpx;
+  margin-top: 16rpx;
+}

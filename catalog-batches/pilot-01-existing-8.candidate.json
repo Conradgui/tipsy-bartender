@@ -1,0 +1,1106 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "2026-07-13.3",
+  "drinks": [
+    {
+      "identity": {
+        "id": "whiskey-sour",
+        "name": "威士忌酸酒",
+        "enName": "Whiskey Sour"
+      },
+      "classification": {
+        "primaryBaseSpirit": "whiskey",
+        "baseSpirits": [
+          "whiskey"
+        ],
+        "category": "经典鸡尾酒",
+        "glass": "rocks"
+      },
+      "recipe": {
+        "ingredients": [
+          {
+            "ingredientId": "whiskey",
+            "amount": {
+              "quantityType": "exact",
+              "value": 45,
+              "unit": "ml"
+            },
+            "optional": false
+          },
+          {
+            "ingredientId": "lemon-juice",
+            "amount": {
+              "quantityType": "exact",
+              "value": 25,
+              "unit": "ml"
+            },
+            "optional": false
+          },
+          {
+            "ingredientId": "simple-syrup",
+            "amount": {
+              "quantityType": "exact",
+              "value": 15,
+              "unit": "ml"
+            },
+            "optional": false
+          },
+          {
+            "ingredientId": "egg-white",
+            "amount": {
+              "quantityType": "count",
+              "value": 1,
+              "unit": "piece"
+            },
+            "optional": false
+          },
+          {
+            "ingredientId": "angostura-bitters",
+            "amount": {
+              "quantityType": "dash",
+              "value": 2,
+              "unit": "drop"
+            },
+            "optional": false
+          }
+        ],
+        "steps": [
+          "将所有材料（威士忌、柠檬汁、糖浆、蛋清、苦精）倒入雪克杯，先干摇（不加冰）15 秒打出泡沫。",
+          "加冰摇和约 10 秒，用细滤网双重过滤（fine strain）倒入冰镇岩石杯。",
+          "在泡沫上滴几滴安高天娜苦精作装饰，放一瓣柠檬或樱桃即可。"
+        ],
+        "estimatedMinutes": 5,
+        "difficulty": 2,
+        "requiredTools": [
+          "shaker",
+          "strainer",
+          "fine_strainer"
+        ]
+      },
+      "sensoryProfile": {
+        "alcoholIntensity": 3,
+        "sweetness": 3,
+        "sourness": 4,
+        "bitterness": 2,
+        "body": 3,
+        "refreshment": 4,
+        "annotationMeta": {
+          "methodVersion": "sensory-v1",
+          "rationale": "经典 Sour 结构（威士忌+柠檬+糖浆），酸感为定义性特征故 sourness=4 偏高；15ml 糖浆给中等甜；蛋清泡沫与威士忌基底构成中等酒体(body=3)；苦精带来低-中苦。参考 IBA/Difford 配方与标准 sour 感官区间。",
+          "confidence": "medium"
+        }
+      },
+      "recommendationFeatures": {
+        "desiredStates": [
+          "relax",
+          "quiet"
+        ],
+        "scenes": [
+          "home",
+          "after_meal"
+        ],
+        "annotationMeta": {
+          "methodVersion": "reco-v1",
+          "rationale": "威士忌酸酒是经典的餐后/独酌慢饮酒，柑橘酸感放松而不刺激，适合「放松 / 安静」状态与「在家 / 餐后」场景（IBA 归类为餐前/经典 sour，本目录无 before_meal，故归 after_meal）。",
+          "confidence": "medium"
+        }
+      },
+      "presentation": {
+        "liquid": "classic",
+        "colorHex": null,
+        "quickFacts": [
+          "约 5 分钟出杯",
+          "蛋清干摇绵密泡沫",
+          "威士忌柠檬经典酸甜"
+        ],
+        "servingTempC": 4,
+        "glassVolumeMl": null
+      },
+      "content": {
+        "summary": "威士忌的醇厚被柠檬的酸感托住，酸甜利落又带绵密泡沫——经典酸酒，永不出错的一杯。",
+        "reasons": [
+          {
+            "text": "威士忌的醇厚被柠檬酸感托住，喝起来利落不黏。",
+            "annotationRationale": "IBA/Difford 经典结构：威士忌 + 柠檬汁 + 糖浆。",
+            "confidence": "medium"
+          },
+          {
+            "text": "蛋清干摇带来绵密泡沫，入口柔、收尾干净。",
+            "annotationRationale": "蛋清在配方中为常规加入项，提供口感与视觉泡沫。",
+            "confidence": "medium"
+          },
+          {
+            "text": "5 分钟调好，工具简单（雪克杯 + 滤网）。",
+            "annotationRationale": "estimatedMinutes=5，requiredTools = shaker/strainer/fine_strainer。",
+            "confidence": "medium"
+          }
+        ],
+        "story": "公认最早的印刷配方见于 1862 年 Jerry Thomas 的《调酒师指南》，是「酸酒（Sour）」家族结构标准化的代表之一；后由 IBA 收入官方鸡尾名录。",
+        "altText": "想更清爽？把威士忌换成金酒就是金酸酒（Gin Sour），再加苏打水便是金菲兹（Gin Fizz）。",
+        "collectionIds": [
+          "classic_entry"
+        ],
+        "barNotes": "糖量可在 15–20ml 间微调（IBA 用 20ml，本配方 15ml 偏酸）；蛋清为可选，省略即无泡版。Difford 版会加 3 滴安高天娜苦精作泡沫装饰。杯量无权威来源故留空（null）；侍酒温度 4°C 为岩石杯冰镇出杯的估算值。运行时原文「1862 年出现在旧金山的酒谱里」的旧金山出处未获权威来源证实，已改为 Jerry Thomas 1862 年版《调酒师指南》。"
+      },
+      "provenance": {
+        "recipeConfidence": "high",
+        "sources": [
+          "src-iba-whiskey-sour",
+          "src-diffords-whiskey-sour"
+        ],
+        "reviewStatus": "approved"
+      }
+    },
+    {
+      "identity": {
+        "id": "gin-tonic",
+        "name": "金汤力",
+        "enName": "Gin Tonic"
+      },
+      "classification": {
+        "primaryBaseSpirit": "gin",
+        "baseSpirits": [
+          "gin"
+        ],
+        "category": "经典鸡尾酒",
+        "glass": "highball"
+      },
+      "recipe": {
+        "ingredients": [
+          {
+            "ingredientId": "gin",
+            "amount": {
+              "quantityType": "exact",
+              "value": 50,
+              "unit": "ml"
+            },
+            "optional": false
+          },
+          {
+            "ingredientId": "tonic-water",
+            "amount": {
+              "quantityType": "exact",
+              "value": 100,
+              "unit": "ml"
+            },
+            "optional": false
+          },
+          {
+            "ingredientId": "lime",
+            "amount": {
+              "quantityType": "count",
+              "value": 1,
+              "unit": "wedge"
+            },
+            "optional": false
+          }
+        ],
+        "steps": [
+          "高杯装满冰，倒入金酒。",
+          "补满汤力水，轻轻提拉混合。",
+          "青柠角挤汁后丢进杯里。"
+        ],
+        "estimatedMinutes": 3,
+        "difficulty": 1,
+        "requiredTools": []
+      },
+      "sensoryProfile": {
+        "alcoholIntensity": 2,
+        "sweetness": 2,
+        "sourness": 2,
+        "bitterness": 3,
+        "body": 2,
+        "refreshment": 4,
+        "annotationMeta": {
+          "methodVersion": "sensory-v1",
+          "rationale": "经典 1:2 金汤力（金酒约 40% ABV + 汤力水补满），成品 ABV 约 10–11%（Difford 11.01%），属低酒精长饮 → alcoholIntensity=2（轻柔）；汤力水带微甜与明显奎宁苦 → sweetness=2、bitterness=3；青柠角一挤带来轻度酸感 → sourness=2；高杯气泡长饮、酒体轻薄 → body=2、refreshment=4。",
+          "confidence": "medium"
+        }
+      },
+      "recommendationFeatures": {
+        "desiredStates": [
+          "lively",
+          "happy"
+        ],
+        "scenes": [
+          "party",
+          "after_meal"
+        ],
+        "annotationMeta": {
+          "methodVersion": "reco-v1",
+          "rationale": "气泡清爽、易饮、社交属性强，适合聚会（lively/party）与餐前/餐后轻松小酌（after_meal）；低酒精负担带来愉悦不醉的开心感（happy）。",
+          "confidence": "medium"
+        }
+      },
+      "presentation": {
+        "liquid": "citrus",
+        "colorHex": null,
+        "quickFacts": [
+          "金酒50ml·汤力水1:2",
+          "3分钟免工具",
+          "清爽微苦气泡"
+        ],
+        "servingTempC": null,
+        "glassVolumeMl": null
+      },
+      "content": {
+        "summary": "气泡在舌尖跳，柑橘香慢慢散开——很适合今晚的轻松场子。",
+        "reasons": [
+          {
+            "text": "金酒的杜松子香和汤力水天然合拍。",
+            "annotationRationale": "G&T 经典搭配，杜松子与奎宁互补。",
+            "confidence": "medium"
+          },
+          {
+            "text": "高杯加冰，喝起来通透不压胃。",
+            "annotationRationale": "低酒精长饮，冰镇气泡清爽。",
+            "confidence": "medium"
+          },
+          {
+            "text": "材料三样，调错的概率极低。",
+            "annotationRationale": "仅金酒+汤力水+青柠，构建即饮无技术要求。",
+            "confidence": "medium"
+          }
+        ],
+        "story": "起源于 19 世纪英属印度的防疫药水：士兵把每日配给的金酒与抗疟奎宁汤力水混合，让苦药变得可口，后来成了全球最畅销的高球之一。",
+        "altText": "想更果香？加几片黄瓜，就是一杯清爽夏日金汤力。",
+        "collectionIds": [
+          "classic_entry"
+        ],
+        "barNotes": "经典比例为金酒:汤力水 ≈ 1:2（IBA/Difford），现代酒吧常调到 1:3 更轻盈；可变量在汤力水量与装饰（青柠/柠檬/黄瓜/胡椒）。用伦敦干金酒风味最标准。"
+      },
+      "provenance": {
+        "recipeConfidence": "high",
+        "sources": [
+          "src-diffords-gin-tonic",
+          "src-oxford-gin-tonic",
+          "src-cocktailfyi-gin-tonic"
+        ],
+        "reviewStatus": "approved"
+      }
+    },
+    {
+      "identity": {
+        "id": "mojito",
+        "name": "莫吉托",
+        "enName": "Mojito"
+      },
+      "classification": {
+        "primaryBaseSpirit": "rum",
+        "baseSpirits": [
+          "rum"
+        ],
+        "category": "经典鸡尾酒",
+        "glass": "highball"
+      },
+      "recipe": {
+        "ingredients": [
+          {
+            "ingredientId": "rum",
+            "amount": {
+              "quantityType": "exact",
+              "value": 45,
+              "unit": "ml"
+            },
+            "optional": false
+          },
+          {
+            "ingredientId": "lime",
+            "amount": {
+              "quantityType": "count",
+              "value": 0.5,
+              "unit": "piece"
+            },
+            "optional": false
+          },
+          {
+            "ingredientId": "mint-leaf",
+            "amount": {
+              "quantityType": "count",
+              "value": 8,
+              "unit": "leaf"
+            },
+            "optional": false
+          },
+          {
+            "ingredientId": "simple-syrup",
+            "amount": {
+              "quantityType": "exact",
+              "value": 20,
+              "unit": "ml"
+            },
+            "optional": false
+          },
+          {
+            "ingredientId": "soda-water",
+            "amount": {
+              "quantityType": "to_top_up",
+              "value": null,
+              "unit": null,
+              "text": "补满"
+            },
+            "optional": false
+          }
+        ],
+        "steps": [
+          "青柠和薄荷加糖浆轻压出香（勿捣碎，仅释出精油）。",
+          "加冰倒朗姆，补满苏打水。",
+          "轻搅，薄荷枝装饰。"
+        ],
+        "estimatedMinutes": 5,
+        "difficulty": 2,
+        "requiredTools": [
+          "muddler"
+        ]
+      },
+      "sensoryProfile": {
+        "alcoholIntensity": 2,
+        "sweetness": 3,
+        "sourness": 3,
+        "bitterness": 2,
+        "body": 2,
+        "refreshment": 4,
+        "annotationMeta": {
+          "methodVersion": "sensory-v1",
+          "rationale": "IBA 经典配方约 10% ABV 属轻柔（烈=弱→2）；糖浆+青柠构成中甜中酸；薄荷几乎无苦（弱→2）；长杯加苏打稀释、酒体偏轻（2）；气泡+薄荷清爽度高（4）。",
+          "confidence": "medium"
+        }
+      },
+      "recommendationFeatures": {
+        "desiredStates": [
+          "happy",
+          "lively"
+        ],
+        "scenes": [
+          "party",
+          "home"
+        ],
+        "annotationMeta": {
+          "methodVersion": "reco-v1",
+          "rationale": "低酒精、清爽气泡、薄荷凉感与社交属性，契合开心/热闹状态与聚会/居家场景；与运行时 moodTags(开心/社交)及 scenarios(聚会/在家)一致。",
+          "confidence": "medium"
+        }
+      },
+      "presentation": {
+        "liquid": "grass",
+        "colorHex": null,
+        "quickFacts": [
+          "古巴国民 highball",
+          "清爽气泡型",
+          "约 10% ABV"
+        ],
+        "servingTempC": null,
+        "glassVolumeMl": null
+      },
+      "content": {
+        "summary": "薄荷和青柠在气泡里打转，第一口就降温了。",
+        "reasons": [
+          {
+            "text": "薄荷的凉感让整杯酒很「呼吸」。",
+            "annotationRationale": "薄荷叶轻压释出精油，带来标志性清凉感。",
+            "confidence": "medium"
+          },
+          {
+            "text": "青柠平衡了朗姆的甜，不腻。",
+            "annotationRationale": "青柠酸度中和糖浆甜，形成酸甜均衡。",
+            "confidence": "medium"
+          },
+          {
+            "text": "视觉清爽，适合拍照也适合慢慢喝。",
+            "annotationRationale": "长杯气泡+绿意呈现，适饮节奏舒缓。",
+            "confidence": "medium"
+          }
+        ],
+        "story": "诞生于古巴哈瓦那，是当地国民级 highball；1930 年代 Sloppy Joe's 酒吧酒谱首次以 Mojito 之名记载，海明威在 La Bodeguita del Medio 的偏爱让它声名远播。",
+        "altText": "不要酒精？去掉朗姆，就是一杯 Virgin Mojito。",
+        "collectionIds": [
+          "light_buzz"
+        ],
+        "barNotes": "糖量/糖浆可按口味微调；部分酒吧加 1 滴安高天娜苦精提味，但非经典原版（La Bodeguita del Medio 风格）。"
+      },
+      "provenance": {
+        "recipeConfidence": "high",
+        "sources": [
+          "src-iba-mojito",
+          "src-diffords-mojito",
+          "src-wiki-mojito"
+        ],
+        "reviewStatus": "approved"
+      }
+    },
+    {
+      "identity": {
+        "id": "cosmopolitan",
+        "name": "大都会",
+        "enName": "Cosmopolitan"
+      },
+      "classification": {
+        "primaryBaseSpirit": "vodka",
+        "baseSpirits": [
+          "vodka"
+        ],
+        "category": "经典鸡尾酒",
+        "glass": "coupe"
+      },
+      "recipe": {
+        "ingredients": [
+          {
+            "ingredientId": "citrus-vodka",
+            "amount": {
+              "quantityType": "exact",
+              "value": 45,
+              "unit": "ml"
+            },
+            "optional": false
+          },
+          {
+            "ingredientId": "cranberry-juice",
+            "amount": {
+              "quantityType": "exact",
+              "value": 30,
+              "unit": "ml"
+            },
+            "optional": false
+          },
+          {
+            "ingredientId": "lime-juice",
+            "amount": {
+              "quantityType": "exact",
+              "value": 15,
+              "unit": "ml"
+            },
+            "optional": false
+          },
+          {
+            "ingredientId": "cointreau",
+            "amount": {
+              "quantityType": "exact",
+              "value": 15,
+              "unit": "ml"
+            },
+            "optional": false
+          }
+        ],
+        "steps": [
+          "雪克杯加冰，倒入全部材料。",
+          "摇和 10 秒至杯壁结霜。",
+          "滤入冰镇马天尼杯（coupe）。",
+          "橙皮卷一下，挤出精油后装饰（或以青柠片装饰）。"
+        ],
+        "estimatedMinutes": 4,
+        "difficulty": 2,
+        "requiredTools": [
+          "shaker",
+          "strainer"
+        ]
+      },
+      "sensoryProfile": {
+        "alcoholIntensity": 3,
+        "sweetness": 3,
+        "sourness": 3,
+        "bitterness": 2,
+        "body": 3,
+        "refreshment": 3,
+        "annotationMeta": {
+          "methodVersion": "sensory-v1",
+          "rationale": "配方结构推导——伏特加+君度决定酒精强度适中(3)；蔓越莓甜+君度甜→甜(3)；青柠汁→酸(3)；橙皮微苦→苦(2)；果汁摇和→中等酒体(3)；冷藏果饮无气泡→清爽(3)。各维度有双源佐证；body 为编辑推断。",
+          "confidence": "medium"
+        }
+      },
+      "recommendationFeatures": {
+        "desiredStates": [
+          "lively",
+          "happy"
+        ],
+        "scenes": [
+          "party",
+          "home"
+        ],
+        "annotationMeta": {
+          "methodVersion": "reco-v1",
+          "rationale": "Cosmopolitan 是社交/派对符号（《欲望都市》意象），颜色与甜味适合开心、热闹场合；家庭调酒也常见，故含 home。",
+          "confidence": "medium"
+        }
+      },
+      "presentation": {
+        "liquid": "berry",
+        "colorHex": null,
+        "quickFacts": [
+          "4 分钟",
+          "莓果酸甜",
+          "优雅"
+        ],
+        "servingTempC": null,
+        "glassVolumeMl": null
+      },
+      "content": {
+        "summary": "粉色的酒，酸得很克制，尾韵一点点橙香。",
+        "reasons": [
+          {
+            "text": "蔓越莓和青柠让酸感干净不冲。",
+            "annotationRationale": "cranberry+lime 结构推导",
+            "confidence": "medium"
+          },
+          {
+            "text": "君度带来橙皮香，层次比想象丰富。",
+            "annotationRationale": "Cointreau 橙皮风味",
+            "confidence": "medium"
+          },
+          {
+            "text": "马天尼杯一端的优雅，适合认真喝一杯。",
+            "annotationRationale": "coupe 直饮呈现",
+            "confidence": "medium"
+          }
+        ],
+        "story": "1970 年代起有多地前身，1990 年代由调酒师 Dale DeGroff 在纽约推广出公认标准配方，并因《欲望都市》成为都市鸡尾酒的符号；现为 IBA「当代经典」之一。",
+        "altText": "想更酸？把蔓越莓汁减半，青柠汁加倍。",
+        "collectionIds": [
+          "light_buzz"
+        ],
+        "barNotes": "经典配方用柑橘风味伏特加（citrus vodka），可用普通伏特加替代；现代做法常 fine strain 使口感更顺。注意：本配方以青柠汁（lime-juice）为准，区别于常见误用的柠檬汁（lemon）。建议后续在 ingredient-catalog 新增 citrus-vodka（柑橘伏特加, spirit）以更精确表达经典基酒。 | 用户裁决：canonical 用柑橘伏特加（IBA 经典）；生活易用替代＝普通伏特加 45ml + 青柠汁 15ml（等价）。"
+      },
+      "provenance": {
+        "recipeConfidence": "medium",
+        "sources": [
+          "src-iba-cosmopolitan",
+          "src-diffords-cosmopolitan"
+        ],
+        "reviewStatus": "approved"
+      }
+    },
+    {
+      "identity": {
+        "id": "old-fashioned",
+        "name": "古典",
+        "enName": "Old Fashioned"
+      },
+      "classification": {
+        "primaryBaseSpirit": "whiskey",
+        "baseSpirits": [
+          "whiskey"
+        ],
+        "category": "经典鸡尾酒",
+        "glass": "rocks"
+      },
+      "recipe": {
+        "ingredients": [
+          {
+            "ingredientId": "whiskey",
+            "amount": {
+              "quantityType": "exact",
+              "value": 45,
+              "unit": "ml"
+            },
+            "optional": false
+          },
+          {
+            "ingredientId": "sugar-cube",
+            "amount": {
+              "quantityType": "count",
+              "value": 1,
+              "unit": "cube"
+            },
+            "optional": false
+          },
+          {
+            "ingredientId": "angostura-bitters",
+            "amount": {
+              "quantityType": "dash",
+              "value": 2,
+              "unit": "drop"
+            },
+            "optional": false
+          },
+          {
+            "ingredientId": "water",
+            "amount": {
+              "quantityType": "exact",
+              "value": 1,
+              "unit": "tsp"
+            },
+            "optional": false
+          }
+        ],
+        "steps": [
+          "杯中放入糖块，滴上苦精与少量水，用捣棒轻轻捣碎搅化。",
+          "加威士忌与冰块，用吧勺搅拌约 20 秒至冰镇融合。",
+          "橙皮在杯口拧出油脂喷于酒面，放入杯中即可。"
+        ],
+        "estimatedMinutes": 4,
+        "difficulty": 2,
+        "requiredTools": [
+          "muddler",
+          "bar_spoon"
+        ]
+      },
+      "sensoryProfile": {
+        "alcoholIntensity": 4,
+        "sweetness": 3,
+        "sourness": 2,
+        "bitterness": 3,
+        "body": 4,
+        "refreshment": 2,
+        "annotationMeta": {
+          "methodVersion": "sensory-v1",
+          "rationale": "Spirit-forward 短饮，约 30% ABV（Difford 实测 29–32%）→ alcoholIntensity=4（浓烈）；糖块给中等甜(sweetness=3)；无 citrus 故 sourness=2（低）；安高天娜苦精带来中等苦(bitterness=3)；纯威士忌基底、无气泡/无酸、仅靠冰融轻微稀释，酒体饱满 → body=4（饱满）。高酒精低气泡 → refreshment=2（慢饮）。参考 IBA/Difford 配方与标准 OF 感官区间。",
+          "confidence": "medium"
+        }
+      },
+      "recommendationFeatures": {
+        "desiredStates": [
+          "quiet",
+          "relax"
+        ],
+        "scenes": [
+          "home",
+          "after_meal"
+        ],
+        "annotationMeta": {
+          "methodVersion": "reco-v1",
+          "rationale": "Old Fashioned 是经典的独酌/餐后慢饮酒，spirit-forward 且醇厚，契合「安静 / 放松」状态与「在家 / 餐后」场景；与运行时 moodTags[独处,放松]、scenarios[在家,餐后] 映射一致。",
+          "confidence": "medium"
+        }
+      },
+      "presentation": {
+        "liquid": "classic",
+        "colorHex": null,
+        "quickFacts": [
+          "约 4 分钟出杯",
+          "威士忌醇厚浓烈",
+          "适合慢饮细品"
+        ],
+        "servingTempC": 2,
+        "glassVolumeMl": null
+      },
+      "content": {
+        "summary": "一块大冰慢慢融，威士忌的甜与苦在杯里缓缓展开——极简到只靠基酒说话的一杯。",
+        "reasons": [
+          {
+            "text": "糖块与苦精把威士忌的圆润勾出来，喝的是基酒本身。",
+            "annotationRationale": "IBA 经典结构：威士忌 + 糖 + 苦精 + 水，build-in-glass。",
+            "confidence": "medium"
+          },
+          {
+            "text": "大冰球融化慢，越喝越柔，适合慢慢啜饮。",
+            "annotationRationale": "on the rocks + 大冰块，refreshment 低、酒精强度高。",
+            "confidence": "medium"
+          },
+          {
+            "text": "极简结构、步骤少，4 分钟就能调好。",
+            "annotationRationale": "estimatedMinutes=4，requiredTools = muddler + bar_spoon，无需雪克杯。",
+            "confidence": "medium"
+          }
+        ],
+        "story": "公认最古老的鸡尾酒结构之一，19 世纪晚期已现雏形，约 1880 年代得名「Old Fashioned」；源自更早的「Whiskey Cocktail」，是以威士忌为本、仅以糖与苦精提味的极简范式。",
+        "altText": "用黑麦威士忌会更辛香，适合冬天；想更清爽可改用威士忌高球的苏打水版本。",
+        "collectionIds": [
+          "classic_entry"
+        ],
+        "barNotes": "威士忌量 IBA 为 45ml、现代酒吧常用 60ml（本配方取 60ml，与运行时一致）；糖块可用糖浆替代（Difford 版 rich syrup 12.5ml），糖量 1 块≈可微调。苦精「few dashes」约 2–3 滴。经典装饰为橙皮（+樱桃），本配方仅取橙皮油喷。杯量无权威来源留空（null）；侍酒温度 2°C 为大冰块 on-the-rocks 估算值。"
+      },
+      "provenance": {
+        "recipeConfidence": "high",
+        "sources": [
+          "src-iba-old-fashioned",
+          "src-diffords-old-fashioned",
+          "src-wiki-old-fashioned"
+        ],
+        "reviewStatus": "approved"
+      }
+    },
+    {
+      "identity": {
+        "id": "tom-collins",
+        "name": "汤姆柯林斯",
+        "enName": "Tom Collins"
+      },
+      "classification": {
+        "primaryBaseSpirit": "gin",
+        "baseSpirits": [
+          "gin"
+        ],
+        "category": "经典鸡尾酒",
+        "glass": "collins"
+      },
+      "recipe": {
+        "ingredients": [
+          {
+            "ingredientId": "gin",
+            "amount": {
+              "quantityType": "exact",
+              "value": 45,
+              "unit": "ml"
+            },
+            "optional": false
+          },
+          {
+            "ingredientId": "lemon-juice",
+            "amount": {
+              "quantityType": "exact",
+              "value": 30,
+              "unit": "ml"
+            },
+            "optional": false
+          },
+          {
+            "ingredientId": "simple-syrup",
+            "amount": {
+              "quantityType": "exact",
+              "value": 15,
+              "unit": "ml"
+            },
+            "optional": false
+          },
+          {
+            "ingredientId": "soda-water",
+            "amount": {
+              "quantityType": "to_top_up",
+              "value": null,
+              "unit": null,
+              "text": "补满"
+            },
+            "optional": false
+          }
+        ],
+        "steps": [
+          "雪克杯中加入金酒、柠檬汁、糖浆与冰块，摇和约 10 秒。",
+          "滤入冰镇柯林斯杯（collins glass），杯中加满冰块。",
+          "补满冰镇苏打水，用吧勺轻搅几下。",
+          "柠檬片（可选红樱桃）装饰。"
+        ],
+        "estimatedMinutes": 4,
+        "difficulty": 1,
+        "requiredTools": [
+          "shaker",
+          "strainer"
+        ]
+      },
+      "sensoryProfile": {
+        "alcoholIntensity": 2,
+        "sweetness": 3,
+        "sourness": 4,
+        "bitterness": 2,
+        "body": 2,
+        "refreshment": 4,
+        "annotationMeta": {
+          "methodVersion": "sensory-v1",
+          "rationale": "长饮气泡结构，金酒占比低且被苏打稀释 → 酒感轻柔(2)；鲜柠檬主导 → 偏酸(4)；糖浆补甜使酸甜居中(甜3)；配方无苦精/苦料 → 苦2；碳酸+冰镇 → 清爽(4)；气泡长饮、低粘度、无蛋清/奶油 → body=2（轻盈）。数值由结构化配方推导。",
+          "confidence": "medium"
+        }
+      },
+      "recommendationFeatures": {
+        "desiredStates": [
+          "happy",
+          "lively"
+        ],
+        "scenes": [
+          "party",
+          "home"
+        ],
+        "annotationMeta": {
+          "methodVersion": "reco-v1",
+          "rationale": "气泡长饮、酸香开胃、社交属性强，契合开心/热闹；在家或聚会慢饮皆宜。",
+          "confidence": "medium"
+        }
+      },
+      "presentation": {
+        "liquid": "citrus",
+        "colorHex": null,
+        "quickFacts": [
+          "4 分钟",
+          "气泡清爽",
+          "柠檬酸香"
+        ],
+        "servingTempC": 4,
+        "glassVolumeMl": 300
+      },
+      "content": {
+        "summary": "像一杯会微醺的柠檬苏打，夏天喝很开胃。",
+        "reasons": [
+          {
+            "text": "柠檬的酸被汽水托成气泡感，入口清爽。",
+            "annotationRationale": "soda-water 碳酸 + lemon-juice 酸度(4)",
+            "confidence": "medium"
+          },
+          {
+            "text": "金酒藏在后面，度数友好，长杯慢饮不催。",
+            "annotationRationale": "alcoholIntensity 2，长饮稀释",
+            "confidence": "medium"
+          },
+          {
+            "text": "雪克杯一摇、补满苏打，4 分钟搞定。",
+            "annotationRationale": "estimatedMinutes 4，步骤简单",
+            "confidence": "medium"
+          }
+        ],
+        "story": "源自 1874 年纽约的「Tom Collins 恶作剧」——有人谎称一位叫 Tom Collins 的人在邻近酒吧说你坏话，引得满城找人；调酒师杰瑞·托马斯在 1876 年把金酒+柠檬+糖浆+苏打这杯酒收入酒谱，借恶作剧之名让它成了经典柯林斯家族的标杆。",
+        "altText": "把金酒换成威士忌，就是一杯 Whiskey Collins；若用伦敦干金酒则更接近 John Collins（Tom 历史原版用 Old Tom 金酒）。",
+        "collectionIds": [
+          "light_buzz"
+        ],
+        "barNotes": "历史原版用微甜的 Old Tom 金酒；现代改用伦敦干金酒后常略增糖浆补偿甜度。糖量可按口味微调。Tom/John Collins 命名各家混用，核心结构共识。"
+      },
+      "provenance": {
+        "recipeConfidence": "high",
+        "sources": [
+          "src-iba-tom-collins",
+          "src-diffords-tom-collins",
+          "src-barsforkings-tom-collins",
+          "src-baike-tom-collins"
+        ],
+        "reviewStatus": "approved"
+      }
+    },
+    {
+      "identity": {
+        "id": "whiskey-highball",
+        "name": "威士忌高球",
+        "enName": "Whisky Highball"
+      },
+      "classification": {
+        "primaryBaseSpirit": "whiskey",
+        "baseSpirits": [
+          "whiskey"
+        ],
+        "category": "经典鸡尾酒",
+        "glass": "highball"
+      },
+      "recipe": {
+        "ingredients": [
+          {
+            "ingredientId": "whiskey",
+            "amount": {
+              "quantityType": "exact",
+              "value": 45,
+              "unit": "ml"
+            },
+            "optional": false
+          },
+          {
+            "ingredientId": "soda-water",
+            "amount": {
+              "quantityType": "to_top_up",
+              "value": null,
+              "unit": null,
+              "text": "补满"
+            },
+            "optional": false
+          }
+        ],
+        "steps": [
+          "高杯加满冰，倒入威士忌。",
+          "沿杯壁缓缓补满冰镇苏打水，尽量保留气泡。",
+          "用吧勺极轻地提拉一次混合（避免过度搅拌流失气泡）。",
+          "可选：在液面挤柠檬皮释香作装饰。"
+        ],
+        "estimatedMinutes": 2,
+        "difficulty": 1,
+        "requiredTools": []
+      },
+      "sensoryProfile": {
+        "alcoholIntensity": 3,
+        "sweetness": 2,
+        "sourness": 2,
+        "bitterness": 2,
+        "body": 2,
+        "refreshment": 5,
+        "annotationMeta": {
+          "methodVersion": "sensory-v1",
+          "rationale": "基于配方结构（威士忌 45ml + 苏打补满、直调长饮、碳酸稀释）+ recitail 给定 ABV≈12% 推断六维；清爽度为该品类原型。",
+          "confidence": "medium"
+        }
+      },
+      "recommendationFeatures": {
+        "desiredStates": [
+          "relax"
+        ],
+        "scenes": [
+          "home",
+          "outdoor"
+        ],
+        "annotationMeta": {
+          "methodVersion": "reco-v1",
+          "rationale": "高球易饮、低负担、下班/居家放松场景突出；户外长饮清爽，契合 home/outdoor；状态主打 relax（legacy「微醺」非 canonical desiredState，按 taxonomy 归并 relax）。",
+          "confidence": "medium"
+        }
+      },
+      "presentation": {
+        "liquid": "classic",
+        "colorHex": null,
+        "quickFacts": [
+          "约 12% 酒精度",
+          "2 分钟",
+          "气泡长饮"
+        ],
+        "servingTempC": null,
+        "glassVolumeMl": 240
+      },
+      "content": {
+        "summary": "威士忌与气泡水在杯里相遇，清爽、利落、零负担——最诚实的一杯。",
+        "reasons": [
+          {
+            "text": "气泡放大了威士忌的谷物香，喝起来通透不压胃。",
+            "annotationRationale": "苏打碳酸提升香气挥发，直调不掩盖基酒",
+            "confidence": "medium"
+          },
+          {
+            "text": "两样材料，永远调得出来。",
+            "annotationRationale": "仅 whiskey + soda-water，便利店可得",
+            "confidence": "medium"
+          },
+          {
+            "text": "低负担，适合想喝点但不想醉。",
+            "annotationRationale": "ABV≈12% 适中，长饮慢啜",
+            "confidence": "medium"
+          }
+        ],
+        "story": "概念起于 19 世纪碳酸水普及后的「威士忌加苏打」，确切起源已不可考；真正把它作成一门艺术的，是日本酒吧对冰、注流与气泡的极致讲究，使其成为国民喝法。",
+        "altText": "用生姜汽水就是姜味高球，更暖。",
+        "collectionIds": [
+          "classic_entry",
+          "convstore_5"
+        ],
+        "barNotes": "比例可依口味在 1:2–1:3 间调整；装饰柠檬皮或橙皮皆可；关键在于冰要足、苏打要冰、沿杯壁缓注以保气泡。"
+      },
+      "provenance": {
+        "recipeConfidence": "high",
+        "sources": [
+          "src-diffords-highball",
+          "src-chivas-whisky-highball",
+          "src-recitail-whisky-highball"
+        ],
+        "reviewStatus": "approved"
+      }
+    },
+    {
+      "identity": {
+        "id": "sake-sour",
+        "name": "清酒酸酒",
+        "enName": "Sake Sour"
+      },
+      "classification": {
+        "primaryBaseSpirit": "sake",
+        "baseSpirits": [
+          "sake"
+        ],
+        "category": "便利店调酒",
+        "glass": "rocks"
+      },
+      "recipe": {
+        "ingredients": [
+          {
+            "ingredientId": "sake",
+            "amount": {
+              "quantityType": "exact",
+              "value": 60,
+              "unit": "ml"
+            },
+            "optional": false
+          },
+          {
+            "ingredientId": "lemon-juice",
+            "amount": {
+              "quantityType": "exact",
+              "value": 20,
+              "unit": "ml"
+            },
+            "optional": false
+          },
+          {
+            "ingredientId": "simple-syrup",
+            "amount": {
+              "quantityType": "exact",
+              "value": 10,
+              "unit": "ml"
+            },
+            "optional": false
+          }
+        ],
+        "steps": [
+          "材料加冰摇和 8 秒。",
+          "滤入岩石杯加冰。"
+        ],
+        "estimatedMinutes": 3,
+        "difficulty": 1,
+        "requiredTools": [
+          "shaker",
+          "strainer"
+        ]
+      },
+      "sensoryProfile": {
+        "alcoholIntensity": 2,
+        "sweetness": 3,
+        "sourness": 3,
+        "bitterness": 2,
+        "body": 2,
+        "refreshment": 3,
+        "annotationMeta": {
+          "methodVersion": "sensory-v1",
+          "rationale": "清酒基酒(14–16% ABV)用量小、整杯≈10% ABV 属轻柔；酸甜来自柠檬汁与糖浆均衡(中)；无苦精故苦度低；静置无气泡故清爽度中；无蛋清、无气泡、米酿轻盈 → body=2（轻盈）。来源(Difford / Jigger&Joy / CocktailFlavors)一致描述为轻盈、柑橘前调、低酒精 aperitivo，结构化推导获双源佐证，故 confidence 由 needsReview 升为 medium。",
+          "confidence": "medium"
+        }
+      },
+      "recommendationFeatures": {
+        "desiredStates": [
+          "relax",
+          "quiet"
+        ],
+        "scenes": [
+          "home",
+          "outdoor"
+        ],
+        "annotationMeta": {
+          "methodVersion": "reco-v1",
+          "rationale": "低酒精、米香柔和，适合放松/独处；在家易调、户外便携，符合清酒酸酒轻饮定位；来源支持其作为 aperitivo / 低酒精休闲饮。",
+          "confidence": "medium"
+        }
+      },
+      "presentation": {
+        "liquid": "tea",
+        "colorHex": null,
+        "quickFacts": [
+          "约 3 分钟",
+          "清酒米香",
+          "酸甜柔和"
+        ],
+        "servingTempC": null,
+        "glassVolumeMl": null
+      },
+      "content": {
+        "summary": "清酒的米香被柠檬轻轻一提，尾韵干净得像叹了口气。",
+        "reasons": [
+          {
+            "text": "清酒本身柔和，加酸更立体。",
+            "annotationRationale": "清酒低酒精、米香柔和，柠檬汁提升酸感层次。",
+            "confidence": "medium"
+          },
+          {
+            "text": "便利店就能凑齐材料。",
+            "annotationRationale": "清酒、柠檬汁、糖浆均为便利店可得，契合 convstore_5 定位。",
+            "confidence": "medium"
+          },
+          {
+            "text": "口感圆润，不挑场合。",
+            "annotationRationale": "无蛋清、无气泡，酒体轻、易饮。",
+            "confidence": "low"
+          }
+        ],
+        "story": "清酒友好的酸酒化，是近年亚洲酒吧的常客；以经典酸酒结构（基酒 + 柑橘酸 + 糖浆 + 可选蛋清）承载清酒，向西方饮者介绍这种米酿。",
+        "altText": "换成气泡清酒更轻盈。",
+        "collectionIds": [
+          "convstore_5"
+        ],
+        "barNotes": "可选增强：加 1 个蛋清做干摇(dry shake)可得绵密泡沫，更接近 Difford's / Jigger&Joy 等专业配方；杯型多数来源用岩石杯，Difford's 用 Coupe，按产品定位保留 rocks。"
+      },
+      "provenance": {
+        "recipeConfidence": "medium",
+        "sources": [
+          "src-diffords-sake-sour",
+          "src-jiggerjoy-sake-sour",
+          "src-cocktailflavors-sake-sour"
+        ],
+        "reviewStatus": "approved"
+      }
+    }
+  ]
+}

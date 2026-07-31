@@ -1,0 +1,130 @@
+{
+  "identity": {
+    "id": "negroni",
+    "name": "内格罗尼",
+    "enName": "Negroni"
+  },
+  "classification": {
+    "primaryBaseSpirit": "gin",
+    "baseSpirits": [
+      "gin"
+    ],
+    "category": "经典开胃",
+    "glass": "rocks"
+  },
+  "recipe": {
+    "ingredients": [
+      {
+        "ingredientId": "gin",
+        "amount": {
+          "quantityType": "exact",
+          "value": 30,
+          "unit": "ml"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "campari",
+        "amount": {
+          "quantityType": "exact",
+          "value": 30,
+          "unit": "ml"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "sweet-vermouth",
+        "amount": {
+          "quantityType": "exact",
+          "value": 30,
+          "unit": "ml"
+        },
+        "optional": false
+      }
+    ],
+    "steps": [
+      "搅拌杯加冰。",
+      "倒入金酒、金巴利、红味美思，搅拌约 20–30 秒至充分冷却。",
+      "滤入加冰岩石杯，橙皮装饰（拧香于液面）。"
+    ],
+    "estimatedMinutes": 4,
+    "difficulty": 2,
+    "requiredTools": [
+      "bar_spoon",
+      "strainer"
+    ]
+  },
+  "sensoryProfile": {
+    "alcoholIntensity": 4,
+    "sweetness": 2,
+    "sourness": 2,
+    "bitterness": 5,
+    "body": 4,
+    "refreshment": 2,
+    "annotationMeta": {
+      "methodVersion": "sensory-v1",
+      "rationale": "等份金酒+金巴利+红味美思，金巴利主导苦香、味美思补甜，整体 spirit-forward、苦度最高。ABV ~21%，属浓烈。IBA 官方配方。",
+      "confidence": "high"
+    }
+  },
+  "recommendationFeatures": {
+    "desiredStates": [
+      "relax",
+      "quiet"
+    ],
+    "scenes": [
+      "home",
+      "party"
+    ],
+    "annotationMeta": {
+      "methodVersion": "reco-v1",
+      "rationale": "苦甜平衡、酒精感强，适合居家与派对开胃（经典 aperitivo 定位，餐前而非餐后）。",
+      "confidence": "high"
+    }
+  },
+  "presentation": {
+    "liquid": "bitter",
+    "colorHex": null,
+    "quickFacts": [
+      "约 4 分钟",
+      "等份三段",
+      "苦香主导"
+    ],
+    "servingTempC": null,
+    "glassVolumeMl": null
+  },
+  "content": {
+    "summary": "金酒、金巴利、味美思各一等份——苦得坦荡，是成年人的开胃序曲。",
+    "reasons": [
+      {
+        "text": "苦得有层次。",
+        "annotationRationale": "金巴利苦香 + 味美思甜润，结构均衡。",
+        "confidence": "high"
+      },
+      {
+        "text": "搅拌就行。",
+        "annotationRationale": "无需雪克，搅拌杯即可，进阶友好。",
+        "confidence": "medium"
+      },
+      {
+        "text": "派对开胃正好。",
+        "annotationRationale": "经典 aperitivo 餐前开胃定位。",
+        "confidence": "medium"
+      }
+    ],
+    "story": "Negroni 源于 1919 年佛罗伦萨的 Caffè Casoni，传说伯爵 Camillo Negroni 要求把 Americano 里的苏打水换成金酒——于是有了这杯等份经典。",
+    "altText": "怕苦可减半金巴利，或做成 Negroni Sbagliato（以起泡酒替换金酒，而非加苏打）。",
+    "collectionIds": [
+      "classic_entry"
+    ],
+    "barNotes": "IBA 官方等份配方；装饰橙皮 vs 橙片无实质差异。本候选补充原 8 杯缺失的强酒(4–5)与 after_meal 场景。"
+  },
+  "provenance": {
+    "recipeConfidence": "high",
+    "sources": [
+      "src-iba-negroni",
+      "src-cocktailfyi-negroni"
+    ],
+    "reviewStatus": "approved"
+  }
+}

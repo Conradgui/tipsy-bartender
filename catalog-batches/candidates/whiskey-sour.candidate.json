@@ -1,0 +1,149 @@
+{
+  "identity": {
+    "id": "whiskey-sour",
+    "name": "威士忌酸酒",
+    "enName": "Whiskey Sour"
+  },
+  "classification": {
+    "primaryBaseSpirit": "whiskey",
+    "baseSpirits": [
+      "whiskey"
+    ],
+    "category": "经典鸡尾酒",
+    "glass": "rocks"
+  },
+  "recipe": {
+    "ingredients": [
+      {
+        "ingredientId": "whiskey",
+        "amount": {
+          "quantityType": "exact",
+          "value": 45,
+          "unit": "ml"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "lemon-juice",
+        "amount": {
+          "quantityType": "exact",
+          "value": 25,
+          "unit": "ml"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "simple-syrup",
+        "amount": {
+          "quantityType": "exact",
+          "value": 15,
+          "unit": "ml"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "egg-white",
+        "amount": {
+          "quantityType": "count",
+          "value": 1,
+          "unit": "piece"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "angostura-bitters",
+        "amount": {
+          "quantityType": "dash",
+          "value": 2,
+          "unit": "drop"
+        },
+        "optional": false
+      }
+    ],
+    "steps": [
+      "将所有材料（威士忌、柠檬汁、糖浆、蛋清、苦精）倒入雪克杯，先干摇（不加冰）15 秒打出泡沫。",
+      "加冰摇和约 10 秒，用细滤网双重过滤（fine strain）倒入冰镇岩石杯。",
+      "在泡沫上滴几滴安高天娜苦精作装饰，放一瓣柠檬或樱桃即可。"
+    ],
+    "estimatedMinutes": 5,
+    "difficulty": 2,
+    "requiredTools": [
+      "shaker",
+      "strainer",
+      "fine_strainer"
+    ]
+  },
+  "sensoryProfile": {
+    "alcoholIntensity": 3,
+    "sweetness": 3,
+    "sourness": 4,
+    "bitterness": 2,
+    "body": 3,
+    "refreshment": 4,
+    "annotationMeta": {
+      "methodVersion": "sensory-v1",
+      "rationale": "经典 Sour 结构（威士忌+柠檬+糖浆），酸感为定义性特征故 sourness=4 偏高；15ml 糖浆给中等甜；蛋清泡沫与威士忌基底构成中等酒体(body=3)；苦精带来低-中苦。参考 IBA/Difford 配方与标准 sour 感官区间。",
+      "confidence": "medium"
+    }
+  },
+  "recommendationFeatures": {
+    "desiredStates": [
+      "relax",
+      "quiet"
+    ],
+    "scenes": [
+      "home",
+      "after_meal"
+    ],
+    "annotationMeta": {
+      "methodVersion": "reco-v1",
+      "rationale": "威士忌酸酒是经典的餐后/独酌慢饮酒，柑橘酸感放松而不刺激，适合「放松 / 安静」状态与「在家 / 餐后」场景（IBA 归类为餐前/经典 sour，本目录无 before_meal，故归 after_meal）。",
+      "confidence": "medium"
+    }
+  },
+  "presentation": {
+    "liquid": "classic",
+    "colorHex": null,
+    "quickFacts": [
+      "约 5 分钟出杯",
+      "蛋清干摇绵密泡沫",
+      "威士忌柠檬经典酸甜"
+    ],
+    "servingTempC": 4,
+    "glassVolumeMl": null
+  },
+  "content": {
+    "summary": "威士忌的醇厚被柠檬的酸感托住，酸甜利落又带绵密泡沫——经典酸酒，永不出错的一杯。",
+    "reasons": [
+      {
+        "text": "威士忌的醇厚被柠檬酸感托住，喝起来利落不黏。",
+        "annotationRationale": "IBA/Difford 经典结构：威士忌 + 柠檬汁 + 糖浆。",
+        "confidence": "medium"
+      },
+      {
+        "text": "蛋清干摇带来绵密泡沫，入口柔、收尾干净。",
+        "annotationRationale": "蛋清在配方中为常规加入项，提供口感与视觉泡沫。",
+        "confidence": "medium"
+      },
+      {
+        "text": "5 分钟调好，工具简单（雪克杯 + 滤网）。",
+        "annotationRationale": "estimatedMinutes=5，requiredTools = shaker/strainer/fine_strainer。",
+        "confidence": "medium"
+      }
+    ],
+    "story": "公认最早的印刷配方见于 1862 年 Jerry Thomas 的《调酒师指南》，是「酸酒（Sour）」家族结构标准化的代表之一；后由 IBA 收入官方鸡尾名录。",
+    "altText": "想更清爽？把威士忌换成金酒就是金酸酒（Gin Sour），再加苏打水便是金菲兹（Gin Fizz）。",
+    "collectionIds": [
+      "classic_entry"
+    ],
+    "barNotes": "糖量可在 15–20ml 间微调（IBA 用 20ml，本配方 15ml 偏酸）；蛋清为可选，省略即无泡版。Difford 版会加 3 滴安高天娜苦精作泡沫装饰。杯量无权威来源故留空（null）；侍酒温度 4°C 为岩石杯冰镇出杯的估算值。运行时原文「1862 年出现在旧金山的酒谱里」的旧金山出处未获权威来源证实，已改为 Jerry Thomas 1862 年版《调酒师指南》。"
+  },
+  "provenance": {
+    "recipeConfidence": "high",
+    "sources": [
+      "src-iba-whiskey-sour",
+      "src-diffords-whiskey-sour"
+    ],
+    "reviewStatus": "approved"
+  }
+}

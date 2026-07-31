@@ -1,0 +1,10 @@
+<!-- 程序化小杯图（设计系统 §2.1）：零位图，纯 CSS 杯型轮廓 + 酒液渐变 -->
+<view class="mdv mdv--{{glass}}">
+  <view class="mdv__glass">
+    <view class="mdv__liquid" style="background: linear-gradient(160deg, {{c1}}, {{c2}});"></view>
+    <view class="mdv__ice" wx:if="{{glass === 'rocks'}}"></view>
+    <view class="mdv__shine"></view>
+  </view>
+  <view class="mdv__stem"></view>
+  <view class="mdv__foot"></view>
+</view>

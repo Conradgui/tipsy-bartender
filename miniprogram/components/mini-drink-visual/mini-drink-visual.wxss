@@ -1,0 +1,125 @@
+/* Mini Drink Visual · 程序化杯型（设计系统 §2.1）
+   纯 CSS 杯型轮廓 + 酒液渐变，零位图。尺寸按网格图标（约 36–60rpx）。 */
+
+.mdv {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* 杯体：半透玻璃感 + 浅描边 */
+.mdv__glass {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 1.5rpx solid var(--cup-stroke);
+  background: rgba(255, 255, 255, 0.38);
+  box-shadow: inset 0 0 0 1rpx rgba(255, 255, 255, 0.35);
+}
+
+/* 酒液层：底部填充，跟随杯型圆角裁剪 */
+.mdv__liquid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: inherit;
+}
+
+/* 垂直高光条，模拟玻璃反光 */
+.mdv__shine {
+  position: absolute;
+  top: 7%;
+  left: 13%;
+  width: 14%;
+  height: 82%;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.04));
+  border-radius: 999rpx;
+  pointer-events: none;
+}
+
+/* 冰块（仅 rocks） */
+.mdv__ice {
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  width: 17rpx;
+  height: 17rpx;
+  transform: translate(-50%, -50%) rotate(13deg);
+  background: rgba(255, 255, 255, 0.5);
+  border: 1rpx solid rgba(255, 255, 255, 0.7);
+  border-radius: 4rpx;
+}
+
+/* 杯柄 / 杯底（默认隐藏，仅有柄杯型显示） */
+.mdv__stem {
+  display: none;
+  width: 5rpx;
+  height: 15rpx;
+  background: var(--cup-stroke);
+}
+.mdv__foot {
+  display: none;
+  width: 26rpx;
+  height: 5rpx;
+  margin-top: -1rpx;
+  border-radius: 999rpx;
+  background: var(--cup-stroke);
+}
+
+/* ---------- 杯型定义 ---------- */
+
+/* Highball：高窄直筒，酒液约 8 分 */
+.mdv--highball .mdv__glass {
+  width: 36rpx;
+  height: 60rpx;
+  border-radius: 7rpx 7rpx 12rpx 12rpx;
+}
+.mdv--highball .mdv__liquid { height: 82%; }
+
+/* Collins：更高更窄 */
+.mdv--collins .mdv__glass {
+  width: 31rpx;
+  height: 70rpx;
+  border-radius: 7rpx 7rpx 12rpx 12rpx;
+}
+.mdv--collins .mdv__liquid { height: 86%; }
+
+/* Rocks：矮宽 + 大冰块，酒液约半杯 */
+.mdv--rocks .mdv__glass {
+  width: 50rpx;
+  height: 42rpx;
+  border-radius: 8rpx 8rpx 14rpx 14rpx;
+}
+.mdv--rocks .mdv__liquid { height: 52%; }
+
+/* Coupe：浅碟碗 + 细柄 + 杯底 */
+.mdv--coupe .mdv__stem,
+.mdv--coupe .mdv__foot { display: block; }
+.mdv--coupe .mdv__glass {
+  width: 58rpx;
+  height: 30rpx;
+  border-radius: 50% 50% 13rpx 13rpx / 92% 92% 28% 28%;
+}
+.mdv--coupe .mdv__liquid { height: 44%; }
+
+/* Mug：圆杯 + 把手 */
+.mdv--mug .mdv__glass {
+  width: 46rpx;
+  height: 52rpx;
+  border-radius: 8rpx 15rpx 15rpx 8rpx;
+}
+.mdv--mug .mdv__liquid { height: 80%; }
+.mdv--mug .mdv__glass::after {
+  content: '';
+  position: absolute;
+  right: -9rpx;
+  top: 11rpx;
+  width: 11rpx;
+  height: 26rpx;
+  border: 3rpx solid var(--cup-stroke);
+  border-left: none;
+  border-radius: 0 999rpx 999rpx 0;
+}

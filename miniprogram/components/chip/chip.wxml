@@ -1,0 +1,7 @@
+<view
+  class="chip {{selected ? 'chip--on' : ''}} {{disabled ? 'chip--disabled' : ''}}"
+  hover-class="{{disabled ? '' : 'chip--hover'}}"
+  bindtap="onTap"
+>
+  <text class="chip__label">{{label}}</text>
+</view>

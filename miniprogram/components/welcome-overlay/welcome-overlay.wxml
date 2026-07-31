@@ -1,0 +1,9 @@
+<!-- 首次启动引导（AI Visible Once）：仅出现一次，不宣称自由 NL、不伪装 LLM -->
+<view wx:if="{{visible}}" class="overlay">
+  <view class="sheet">
+    <view class="title serif">{{title}}</view>
+    <view class="body t-body">{{body}}</view>
+    <button class="btn-primary start" bindtap="onStart">{{cta}}</button>
+    <view class="disclaimer">理性饮酒 · 本程序内容仅供 18 岁以上用户参考</view>
+  </view>
+</view>

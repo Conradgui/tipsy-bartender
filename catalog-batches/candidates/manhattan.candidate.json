@@ -1,0 +1,130 @@
+{
+  "identity": {
+    "id": "manhattan",
+    "name": "曼哈顿",
+    "enName": "Manhattan"
+  },
+  "classification": {
+    "primaryBaseSpirit": "whiskey",
+    "baseSpirits": [
+      "whiskey"
+    ],
+    "category": "经典搅拌",
+    "glass": "coupe"
+  },
+  "recipe": {
+    "ingredients": [
+      {
+        "ingredientId": "whiskey",
+        "amount": {
+          "quantityType": "exact",
+          "value": 50,
+          "unit": "ml"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "sweet-vermouth",
+        "amount": {
+          "quantityType": "exact",
+          "value": 20,
+          "unit": "ml"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "angostura-bitters",
+        "amount": {
+          "quantityType": "dash",
+          "value": 1,
+          "unit": "drop"
+        },
+        "optional": false
+      }
+    ],
+    "steps": [
+      "搅拌杯加冰。",
+      "倒入威士忌、红味美思、苦精，搅拌约 25–30 秒至冷却。",
+      "滤入冰镇鸡尾酒杯（coupe），樱桃 + 橙皮装饰。"
+    ],
+    "estimatedMinutes": 4,
+    "difficulty": 2,
+    "requiredTools": [
+      "bar_spoon",
+      "strainer"
+    ]
+  },
+  "sensoryProfile": {
+    "alcoholIntensity": 4,
+    "sweetness": 3,
+    "sourness": 1,
+    "bitterness": 2,
+    "body": 4,
+    "refreshment": 1,
+    "annotationMeta": {
+      "methodVersion": "sensory-v1",
+      "rationale": "威士忌主导、红味美思补甜、苦精提香，整体醇厚偏甜、几乎无酸；spirit-forward，稀释后仍属高酒精强度。IBA 官方配方。",
+      "confidence": "high"
+    }
+  },
+  "recommendationFeatures": {
+    "desiredStates": [
+      "relax",
+      "quiet"
+    ],
+    "scenes": [
+      "home",
+      "after_meal"
+    ],
+    "annotationMeta": {
+      "methodVersion": "reco-v1",
+      "rationale": "醇厚甜润、酒精感强，适合居家慢饮与餐后；经典「绅士之饮」定位。",
+      "confidence": "high"
+    }
+  },
+  "presentation": {
+    "liquid": "amber",
+    "colorHex": null,
+    "quickFacts": [
+      "约 4 分钟",
+      "威士忌基底",
+      "醇厚甜润"
+    ],
+    "servingTempC": null,
+    "glassVolumeMl": null
+  },
+  "content": {
+    "summary": "威士忌与红味美思在冰里慢慢抱团，出来是一杯沉稳的甜。",
+    "reasons": [
+      {
+        "text": "醇厚不刺激。",
+        "annotationRationale": "味美思柔化威士忌，苦精提香。",
+        "confidence": "high"
+      },
+      {
+        "text": "搅拌即成。",
+        "annotationRationale": "无需雪克，进阶友好。",
+        "confidence": "medium"
+      },
+      {
+        "text": "餐后小酌正好。",
+        "annotationRationale": "经典餐后/放松定位。",
+        "confidence": "medium"
+      }
+    ],
+    "story": "Manhattan 据传源于 1870 年代纽约曼哈顿俱乐部，为庆祝 Winston Churchill 的母亲 Jennie Jerome 一场活动而生；以威士忌 + 红味美思 + 苦精成为美式经典。",
+    "altText": "用干味美思替换红味美思即成 Dry Manhattan。",
+    "collectionIds": [
+      "classic_entry"
+    ],
+    "barNotes": "IBA 用 Rye Whiskey；ingredient-catalog 仅有通用 whiskey，沿用控制批 old-fashioned 的口径（威士忌统一），不新增 rye 以控规模。杯型 IBA 标 chilled cocktail glass，映射 coupe。"
+  },
+  "provenance": {
+    "recipeConfidence": "high",
+    "sources": [
+      "src-iba-manhattan",
+      "src-cocktailfyi-manhattan"
+    ],
+    "reviewStatus": "approved"
+  }
+}

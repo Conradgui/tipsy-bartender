@@ -1,0 +1,60 @@
+.group {
+  margin-top: 46rpx;
+}
+.group__label {
+  margin-bottom: 23rpx;
+  font-weight: 600;
+  color: var(--ink);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.more {
+  margin-top: 46rpx;
+}
+.more__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--white);
+  border: 1rpx solid var(--border);
+  border-radius: 28rpx;
+  padding: 31rpx;
+  transition: background 0.12s ease, transform 0.12s ease;
+}
+.more__row:active {
+  background: var(--cream);
+  transform: scale(var(--press-scale));
+}
+.more__arrow {
+  font-size: 36rpx;
+  color: var(--place);
+}
+
+.cta-fixed {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--tabbar-height) + env(safe-area-inset-bottom));
+  padding: 16rpx 31rpx;
+  background: var(--cream);
+  z-index: 100;
+}
+.cta-btn {
+  width: 100%;
+  height: 92rpx;
+}
+.cta-spacer {
+  height: calc(120rpx + env(safe-area-inset-bottom));
+}
+
+/* B8：清除全部入口 */
+.clear-link {
+  margin-top: 26rpx;
+  text-align: center;
+  font-size: 26rpx;
+  color: var(--amber-ink);
+}

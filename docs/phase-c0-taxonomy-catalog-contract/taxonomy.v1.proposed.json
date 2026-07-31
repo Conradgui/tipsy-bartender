@@ -1,0 +1,224 @@
+{
+  "$meta": {
+    "doc": "Proposed Canonical Taxonomy — Phase C.0-R (Contract Correction)",
+    "status": "PROPOSED / REVISED — NOT applied to runtime. Design/contract only.",
+    "version": "v1.proposed.r2",
+    "revision": "C.0-R applies: Hard/Soft re-boundary (scene → Soft), cardinality lock (all filter dims single_select except productionConstraints multi_AND), desiredState canonical relax/happy/lively/quiet, alcoholIntensity 轻柔/适中/浓烈 (drop 平衡), sake active + tequila inactive_hidden, per-dimension coverage gate.",
+    "r2_final_patch": "R2 锁定 P-1~P-5：body 迁移置 null+needsReview(不进 Soft Match)；difficulty 初值仅作 Research Card 候选；convenience 允许 Runtime Adapter 暂用 collection==convstore_5 作 legacy_collection_proxy(非 canonical 事实)；strong(浓烈) 保留公开 Soft 并标 low_coverage；首里程碑 30 杯(达 30 须 Coverage Audit 再定 40/50)。baseSpirit 增 primaryBaseSpirit(∈baseSpirits，Filter 匹配任一 baseSpirits 值)；collection 改 content.collectionIds[] 可扩展数组。",
+    "catalog_milestone_r2": "首里程碑 = 30 杯；达 30 后必须做 Coverage Audit，再决定是否扩至 40 或 50；不得仅因数量达 30 自动通过。",
+    "source_of_truth_current": "miniprogram/utils/drinks.ts (DRINKS) — read-only reference for coverage",
+    "source_of_truth_future": "catalog.v1.json (envelope) validated by drinks.schema.v1; UI enums generated via Adapter, never Chinese-label-as-key",
+    "catalog_size_now": 8,
+    "catalog_size_target": "30–50",
+    "coverage_change_note": "All coverage counts computed from the 8 live drinks in drinks.ts on 2026-07-12 under the REVISED taxonomy. Will shift after expansion.",
+    "design_decisions_locked": [
+      "Decision A: layered filter = Hard Constraints + Soft Preferences + Behavioral Signals (NOT pure AND across ALL dims; Hard dims AND each other; Behavioral NOT implemented in C.1)",
+      "Decision B: modular Canonical Contract (catalog envelope + Drink sections); UI fields via Adapter",
+      "Decision C: two-layer AI research flow; never write un-reviewed AI search results directly to code",
+      "C.0-R: canonical IDs authoritative; Chinese UI labels are Adapter output only"
+    ]
+  },
+
+  "layer_boundary": {
+    "hard_constraints": {
+      "definition": "排除型：不满足则整杯被排除。不同 Hard 维度之间 AND。",
+      "members": ["baseSpirit", "estimatedMinutes", "requiredTools", "ingredientAvailability", "explicitDifficulty"],
+      "note": "estimatedMinutes/requiredTools/ingredientAvailability/explicitDifficulty 必须来自结构化字段（recipe.*），不得从 quickFacts 反推。"
+    },
+    "soft_preferences": {
+      "definition": "匹配则优先、不匹配不剔除（Match Tier 降级，见 README §E/§M）。",
+      "members": ["desiredState", "alcoholIntensity", "flavorPreference", "scene"],
+      "scene_note": "C.0-R：scene 从 Hard 降为 Soft，不再作为默认硬排除。"
+    },
+    "behavioral_signals": {
+      "definition": "系统提供、非用户选择；Phase D 才实现 Re-ranking。Phase C.1 一律不实现。",
+      "members": ["favorite", "makeComplete", "repeatMake", "swapAway", "recentExposure", "diversity"]
+    }
+  },
+
+  "cardinality_lock_mvp": {
+    "desiredState": "single_select",
+    "baseSpirit": "single_select",
+    "alcoholIntensity": "single_select",
+    "flavorPreference": "single_select",
+    "scene": "single_select",
+    "productionConstraints": "multi_select_AND",
+    "rules": [
+      "禁止把 baseSpirit 恢复为 multi_or。",
+      "productionConstraints 用户同时选择的条件必须全部满足（AND）。",
+      "不同 Hard Dimension 之间使用 AND。"
+    ]
+  },
+
+  "coverage_gate": {
+    "policy": "按维度区分，禁止用统一 ≥3 规则机械处理所有维度。",
+    "baseSpirit": "coverage >= 1 可显示（否则 inactive_hidden，不呈现为可点击项）。",
+    "home_quick_state": "首页快捷状态需更高覆盖（建议 max(5, 15% of catalog)）；n=8 暂作渐进式软入口，扩展后回归门槛。",
+    "soft_preference": "按目录比例评估（相对覆盖率而非绝对阈值）；扩展后每公开软值建议 >= 目录 10%。",
+    "production_constraint": "结构化事实驱动；全命中(100%)→inactive_redundant；无结构化数据支撑→suspended_unsupported。",
+    "dual_condition_combo": "组合筛选建议保底 >= 2 杯。",
+    "milestone_r2": "P-5：首里程碑 = 30 杯；达 30 后必须做 Coverage Audit，再决定是否扩至 40 或 50；不得仅因数量达 30 自动通过。"
+  },
+
+  "dimensions": {
+    "desiredState": {
+      "displayName": "心情 / 想要的状态",
+      "layer": "soft",
+      "cardinality": "single_select",
+      "entry": "hero_qps(mood) + discover_quick_state",
+      "canonical_field_future": "recommendationFeatures.desiredStates[] (canonical IDs)",
+      "runtime_field_current": "drink.moodTags[] (legacy Chinese labels, tolerated by Adapter)",
+      "same_dimension_two_depths": "Hero QPS 与 Discover 快捷状态共用同一维度，是软偏好的两种曝光深度，非重复入口。",
+      "history_policy": "历史 behaviorStore 事件不迁移；Adapter 容忍旧标签（社交/独处/治愈/微醺）。",
+      "values": [
+        { "id": "relax",  "label": "放松", "legacy": ["放松", "治愈"], "coverage": 4, "coveragePct": 50.0, "uiEligible": "public", "status": "ok" },
+        { "id": "happy",  "label": "开心", "legacy": ["开心"],        "coverage": 4, "coveragePct": 50.0, "uiEligible": "public", "status": "ok" },
+        { "id": "lively", "label": "热闹", "legacy": ["社交"],        "coverage": 4, "coveragePct": 50.0, "uiEligible": "public", "status": "ok" },
+        { "id": "quiet",  "label": "安静", "legacy": ["独处"],        "coverage": 3, "coveragePct": 37.5, "uiEligible": "public", "status": "ok" }
+      ],
+      "removed_values": [
+        { "id": "heal",  "reason": "不再作为公开 canonical value；legacy 标签『治愈』映射进 relax。" },
+        { "id": "tipsy", "reason": "不属于 desired_state（是酒精结果而非状态诉求）；『微醺』legacy 不进 desiredState，whiskey-highball 仍由 relax(放松) 覆盖。" },
+        { "id": "social", "reason": "legacy 映射到 lively(热闹)。" },
+        { "id": "alone",  "reason": "legacy 映射到 quiet(安静)。" }
+      ]
+    },
+
+    "alcoholIntensity": {
+      "displayName": "酒感",
+      "layer": "soft",
+      "cardinality": "single_select",
+      "entry": "hero_qps(feel) + filter",
+      "canonical_field_future": "sensoryProfile.alcoholIntensity (1–5 numeric)",
+      "runtime_field_current": "drink.flavor.烈 (弱/中/强)",
+      "ui_adapter_rule": "1–2 → 轻柔(light) · 3 → 适中(medium) · 4–5 → 浓烈(strong)；当前 3 级映射 弱→2 / 中→3 / 强→4。",
+      "copy_fix": "禁止使用『平衡』作为酒感文案（避免与酸甜维度『酸甜均衡』重名）。",
+      "values": [
+        { "id": "light",  "label": "轻柔", "legacyLevel": "弱", "numericBand": "1-2", "coverage": 3, "coveragePct": 37.5, "uiEligible": "public", "status": "ok" },
+        { "id": "medium", "label": "适中", "legacyLevel": "中", "numericBand": "3",   "coverage": 4, "coveragePct": 50.0, "uiEligible": "public", "status": "ok" },
+        { "id": "strong", "label": "浓烈", "legacyLevel": "强", "numericBand": "4-5", "coverage": 1, "coveragePct": 12.5, "uiEligible": "public", "status": "low_coverage_ratio_ok", "note": "P-4：保留公开 Soft Preference（软值不匹配不剔除，仅影响 Match Tier）。标 low_coverage，Expansion Batch 中优先补覆盖。" }
+      ]
+    },
+
+    "flavorPreference": {
+      "displayName": "风味偏好（酸甜）",
+      "layer": "soft",
+      "cardinality": "single_select",
+      "entry": "filter (合并入主筛选)",
+      "canonical_field_future": "sensoryProfile.sourness + sensoryProfile.sweetness (1–5 numeric)",
+      "runtime_field_current": "drink.flavor.酸 + drink.flavor.甜",
+      "ui_adapter_rule": "偏酸: sourness>=3 且 sourness>=sweetness · 偏甜: sweetness>=3 且 sweetness>sourness · 酸甜均衡: sourness==3 且 sweetness==3。（保持与当前 acidPref 语义一致；软层不互斥剔除）",
+      "copy_fix": "使用『酸甜均衡』，不使用裸『平衡』。",
+      "values": [
+        { "id": "sour",     "label": "偏酸",   "legacy": ["偏酸"], "coverage": 5, "coveragePct": 62.5, "uiEligible": "public", "status": "ok" },
+        { "id": "balanced", "label": "酸甜均衡", "legacy": ["平衡"], "coverage": 4, "coveragePct": 50.0, "uiEligible": "public", "status": "ok" },
+        { "id": "sweet",    "label": "偏甜",   "legacy": ["偏甜"], "coverage": 6, "coveragePct": 75.0, "uiEligible": "public", "status": "ok" }
+      ]
+    },
+
+    "scene": {
+      "displayName": "场景",
+      "layer": "soft",
+      "cardinality": "single_select",
+      "entry": "filter (合并入主筛选，不再独立 more-conditions Hard)",
+      "canonical_field_future": "recommendationFeatures.scenes[] (canonical IDs)",
+      "runtime_field_current": "drink.scenarios[]",
+      "boundary_fix": "C.0-R：scene 不得继续作为默认 Hard Constraint；改为 Soft（不匹配降级不剔除）。",
+      "overlap_note": "lively(热闹) 与 party(聚会) 命中相同 4 杯，属维度重叠，靠 framing+文案区隔（状态 vs 场所），不删标签。",
+      "values": [
+        { "id": "home",       "label": "在家", "legacy": ["在家"], "coverage": 7, "coveragePct": 87.5, "uiEligible": "public", "status": "ok" },
+        { "id": "party",      "label": "聚会", "legacy": ["聚会"], "coverage": 4, "coveragePct": 50.0, "uiEligible": "public", "status": "ok" },
+        { "id": "outdoor",    "label": "户外", "legacy": ["户外"], "coverage": 2, "coveragePct": 25.0, "uiEligible": "public", "status": "ok" },
+        { "id": "after_meal", "label": "餐后", "legacy": ["餐后"], "coverage": 3, "coveragePct": 37.5, "uiEligible": "public", "status": "ok" }
+      ]
+    },
+
+    "baseSpirit": {
+      "displayName": "基酒",
+      "layer": "hard",
+      "cardinality": "single_select",
+      "entry": "filter_bases + library_base_chips",
+      "canonical_field_future": "classification.baseSpirits[] (canonical IDs; 支持复合基酒) + classification.primaryBaseSpirit (∈baseSpirits，显示/单值匹配用)。Filter 选择基酒时匹配 baseSpirits 中任一值；MVP Runtime Adapter 显示 primaryBaseSpirit。",
+      "runtime_field_current": "drink.baseSpirit",
+      "coverage_gate": "coverage >= 1 可显示；0 命中 → inactive_hidden（不呈现可点击项）。",
+      "values": [
+        { "id": "gin",     "label": "金酒",  "legacy": ["金酒"],   "coverage": 2, "coveragePct": 25.0, "uiEligible": "public", "status": "active" },
+        { "id": "whiskey", "label": "威士忌", "legacy": ["威士忌"], "coverage": 3, "coveragePct": 37.5, "uiEligible": "public", "status": "active" },
+        { "id": "rum",     "label": "朗姆",  "legacy": ["朗姆"],   "coverage": 1, "coveragePct": 12.5, "uiEligible": "public", "status": "active" },
+        { "id": "vodka",   "label": "伏特加", "legacy": ["伏特加"], "coverage": 1, "coveragePct": 12.5, "uiEligible": "public", "status": "active" },
+        { "id": "sake",    "label": "清酒",  "legacy": ["清酒"],   "coverage": 1, "coveragePct": 12.5, "uiEligible": "public", "status": "active", "note": "C.0-R：修复孤儿（原不在 BASE_SPIRITS，数据却存在）→ 激活。" },
+        { "id": "tequila", "label": "龙舌兰", "legacy": ["龙舌兰"], "coverage": 0, "coveragePct": 0.0,  "uiEligible": "inactive_hidden", "status": "inactive_hidden", "note": "保留在 Registry；覆盖 0 → 不在 Filter UI 显示；未来有真实酒品后激活。" }
+      ]
+    },
+
+    "productionConstraints": {
+      "displayName": "制作约束",
+      "layer": "hard",
+      "cardinality": "multi_select_AND",
+      "entry": "filter_conds (合并 more-conditions)",
+      "canonical_source_rule": "必须来自结构化字段：recipe.estimatedMinutes / recipe.requiredTools / recipe.ingredients(→ingredientAvailability) / recipe.difficulty。禁止从 quickFacts 反推。",
+      "values": [
+        {
+          "id": "quick_5min", "label": "5 分钟内",
+          "canonicalRule": "recipe.estimatedMinutes <= 5",
+          "coverage": 8, "coveragePct": 100.0,
+          "uiEligible": "inactive_redundant",
+          "status": "inactive_redundant",
+          "note": "C.0-R：保持真实定义 <=5，不擅改为 <=3；当前 8 杯全命中 → inactive_redundant；扩充目录后按覆盖恢复。"
+        },
+        {
+          "id": "beginner", "label": "新手友好",
+          "canonicalRule": "recipe.difficulty == 1 (explicitDifficulty)",
+          "coverage": "TBD (需结构化 difficulty，当前仅 whiskey-sour quickFacts 标注)",
+          "uiEligible": "pending_structured_difficulty",
+          "status": "pending_structured_difficulty",
+          "note": "迁移后由 recipe.difficulty 计算，不再从 quickFacts『新手友好』字符串推。"
+        },
+        {
+          "id": "convenience", "label": "便利店材料",
+          "canonicalRule": "ingredientAvailability == 'convenience_store' (由 recipe.ingredients × ingredient-catalog 计算)",
+          "coverage": 2, "coveragePct": 25.0,
+          "uiEligible": "public",
+          "status": "active",
+          "note": "P-3：Runtime Adapter 可暂用 collection==convstore_5 作 legacy_collection_proxy 近似判定；须标记 source=legacy_collection_proxy，不写成 Canonical ingredientAvailability 事实，不作为最终 Schema 数据；ingredient-catalog 完成后删除该 fallback，改由 recipe.ingredients × ingredient-catalog 计算。"
+        },
+        {
+          "id": "no_tools", "label": "无需专业工具",
+          "canonicalRule": "recipe.requiredTools ⊆ {basic}",
+          "coverage": "unknown (无结构化 tools 数据)",
+          "uiEligible": "suspended_unsupported",
+          "status": "suspended_unsupported",
+          "note": "C.0-R：因缺结构化 requiredTools → suspended_unsupported；暂不显示；不永久删除概念；requiredTools 完整后重算。"
+        }
+      ]
+    },
+
+    "collection": {
+      "displayName": "精选集",
+      "layer": "content",
+      "cardinality": "single_select",
+      "entry": "discover_collections + library_collection_filter",
+      "canonical_field_future": "content.collectionIds[] (canonical ID 数组)",
+      "runtime_field_current": "drink.collection",
+      "note": "策展分组，非筛选维度。Canonical 字段改为 content.collectionIds[]（数组），现有 8 杯单一值，未来一杯可属于多个策展集合。",
+      "values": [
+        { "id": "classic_entry", "label": "经典入门",   "legacy": ["经典入门"],   "coverage": 3, "coveragePct": 37.5, "uiEligible": "content", "status": "ok" },
+        { "id": "light_buzz",    "label": "微醺不醉",   "legacy": ["微醺不醉"],   "coverage": 3, "coveragePct": 37.5, "uiEligible": "content", "status": "ok" },
+        { "id": "convstore_5",   "label": "便利店5分钟", "legacy": ["便利店5分钟"], "coverage": 2, "coveragePct": 25.0, "uiEligible": "content", "status": "ok" }
+      ]
+    }
+  },
+
+  "behavioral_signals_registry": {
+    "note": "仅定义特征契约；Phase C.1 不实现 Re-ranking。Phase D 才用于个性化排序。",
+    "signals": [
+      { "id": "favorite",       "source": "favorites key" },
+      { "id": "makeComplete",   "source": "behaviorStore make_complete" },
+      { "id": "repeatMake",     "source": "behaviorStore make_complete >= 2" },
+      { "id": "swapAway",       "source": "behaviorStore recommendation_swap (stat: swapAwayCount)" },
+      { "id": "recentExposure", "source": "session impression timestamps" },
+      { "id": "diversity",      "source": "session base/flavor spread" }
+    ],
+    "event_gap": "契约提及 swapAway 事件，代码仅 recommendation_swap（递增 swapAwayCount）。是否引入独立 swap_away 事件属 Phase D 开放决策。"
+  }
+}

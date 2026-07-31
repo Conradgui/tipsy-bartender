@@ -1,0 +1,22 @@
+<!-- 准备这杯 Sheet -->
+<view wx:if="{{visible}}" class="mask" bindtap="onClose">
+  <view class="sheet" catchtap="noop">
+    <view class="sheet__grabber"></view>
+    <view class="kicker">准备一下</view>
+    <view class="t-h2">{{name}}</view>
+    <view class="prep-time t-sub">⏱ {{prepTime}} · 共 {{steps.length}} 步</view>
+
+    <view class="grp__label t-sub">你需要准备</view>
+    <view class="ing-list">
+      <view wx:for="{{recipe}}" wx:key="name" class="ing-row">
+        <text class="ing-name t-body">{{item.name}}</text>
+        <text class="ing-amt t-sub">{{item.amount}}</text>
+      </view>
+    </view>
+
+    <view class="sheet__actions">
+      <view class="btn-primary sheet__apply" bindtap="onStart">开始制作</view>
+      <view class="btn-secondary sheet__reset" bindtap="onClose">稍后再说</view>
+    </view>
+  </view>
+</view>

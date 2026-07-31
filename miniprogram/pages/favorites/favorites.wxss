@@ -1,0 +1,143 @@
+/* 酒���页主容器：flex 弹性列，自动适配屏幕高度 */
+.page {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* 空态：自然流，内容在顶部；内容不足一屏时不滚动，溢出才滚动 */
+.empty {
+  margin-top: 120rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.empty__main {
+  margin-bottom: 16rpx;
+}
+.empty__sub {
+  line-height: 1.7;
+  margin-bottom: 46rpx;
+  max-width: 80%;
+}
+.empty-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--white);
+  border: 1rpx solid var(--amber-ink);
+  border-radius: 999rpx;
+  padding: 23rpx 46rpx;
+}
+.empty-cta__text {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--amber-ink);
+  line-height: 1;
+}
+
+/* 洞察卡 */
+.insight {
+  padding: 38rpx 31rpx;
+  margin: 31rpx 0 46rpx;
+}
+.insight__body {
+  color: var(--ink);
+  line-height: 1.7;
+  margin-top: 16rpx;
+}
+
+.section-label {
+  margin-bottom: 23rpx;
+}
+
+/* 买点分析入口 */
+.fav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+.fav-row .section-label {
+  margin-bottom: 0;
+}
+.fav-tools {
+  margin: 0 0 31rpx;
+  flex-shrink: 0;
+}
+.fav-tools__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  background: var(--white);
+  border: 1rpx solid var(--amber-ink);
+  border-radius: 999rpx;
+  padding: 14rpx 24rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--amber-ink);
+}
+.fav-tools__btn:active {
+  background: var(--neutral-tint);
+}
+.fav-tools__icon {
+  font-size: 30rpx;
+}
+
+/* 2×2 网格 */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+.fav-card {
+  position: relative;
+  width: calc((100% - 16rpx) / 2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 38rpx 20rpx;
+}
+.fav-card__heart {
+  position: absolute;
+  top: 16rpx;
+  right: 16rpx;
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  color: var(--amber-ink);
+  background: var(--white);
+  border: 1rpx solid var(--border);
+  border-radius: 999rpx;
+}
+.fav-card__name {
+  margin-top: 18rpx;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: center;
+}
+/* BF4 · 用户可见「已调 N 次」 */
+.fav-card__made {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+  color: var(--amber-ink);
+  text-align: center;
+}
+
+/* A6：Page Header Layer —— 极淡暖色渐变 + 细分隔线，区分页面身份与具体内容 */
+.fav-header {
+  margin: 0 -31rpx 31rpx;
+  padding: 31rpx 31rpx 24rpx;
+  background: linear-gradient(180deg, rgba(217, 139, 43, 0.07) 0%, rgba(243, 240, 234, 0) 100%);
+  border-bottom: 1rpx solid var(--border);
+}
+
+/* 底部避让：固定小高度，不抢空间，避免空态底部大片空白 */
+.tabbar-spacer {
+  flex-shrink: 0;
+  height: 40rpx;
+}

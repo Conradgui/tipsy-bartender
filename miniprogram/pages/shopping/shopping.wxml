@@ -1,0 +1,37 @@
+<page-shell tab="{{false}}">
+  <view class="page">
+    <view class="shop-header">
+      <view class="shop-header__top">
+        <view class="shop-back" bindtap="onBack">
+          <text class="shop-back__arrow">←</text>
+          <text class="shop-back__label">返回</text>
+        </view>
+        <view class="t-h2 shop-title">采购清单</view>
+      </view>
+      <view class="t-sub">从收藏的 {{drinksCount}} 杯，汇总出 {{ingredientsCount}} 种配料</view>
+    </view>
+
+    <block wx:if="{{!empty}}">
+      <view wx:for="{{items}}" wx:key="name" class="shop-item card">
+        <view class="shop-item__head">
+          <view class="shop-item__name t-body">{{item.name}}</view>
+          <view class="shop-item__count t-meta">{{item.usedByCount}} 杯用到</view>
+        </view>
+        <view wx:for="{{item.specs}}" wx:for-item="s" wx:key="drinkName" class="shop-item__spec t-sub">
+          · {{s.amount}}（{{s.drinkName}}）
+        </view>
+      </view>
+
+      <view class="shop-actions">
+        <view class="btn-primary" bindtap="onCopy">复制清单</view>
+      </view>
+    </block>
+
+    <view wx:else class="empty">
+      <view class="empty__main t-h2">还没有收藏</view>
+      <view class="empty__sub t-sub">先去酒柜收藏几杯，再来生成采购清单。</view>
+    </view>
+
+    <view class="tabbar-spacer"></view>
+  </view>
+</page-shell>

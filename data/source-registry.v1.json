@@ -1,0 +1,653 @@
+{
+  "$meta": {
+    "doc": "Source Registry — populated during Catalog Research Pilot 01 (Existing 8 Control Batch), 2026-07-13; extended for Coverage-Gap Expansion Batch 01, 2026-07-16.",
+    "status": "PILOT-01 + EXPANSION-01 — 43 sources registered (23 control + 20 expansion). Per source-policy §7, these are research-grade references; a drink reaches reviewStatus=approved only after human/AI review of the Candidate JSON.",
+    "purpose": "Maps source keys → {title, url, type, reliability}. Candidate provenance.sources reference these keys. type ∈ {official, professional, community, book}; reliability ∈ {high, medium, low} reflecting source-policy §2 tiers.",
+    "policy_ref": "See source-policy.md §2 (tiers), §3 (confidence), §7 (execution authority).",
+    "note": "URLs captured from the research session (WebFetch/WebSearch). A few community-source article URLs should be re-verified on next edit; reliability already reflects that. IBA URLs follow iba-world.com/iba-cocktail/<slug>/ (or iba-world.com/<slug>/ for Margarita/Moscow-Mule/Mai-Tai)."
+  },
+  "sources": {
+    "src-iba-whiskey-sour": {
+      "title": "IBA — Whiskey Sour",
+      "url": "https://iba-world.com/iba-cocktail/whiskey-sour/",
+      "type": "official",
+      "reliability": "high"
+    },
+    "src-diffords-whiskey-sour": {
+      "title": "Difford's Guide — Whiskey Sour (Difford's recipe)",
+      "url": "https://www.diffordsguide.com/cocktails/recipe/2083/whiskey-sour-diffords-recipe",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-diffords-gin-tonic": {
+      "title": "Difford's Guide — Gin & Tonic",
+      "url": "https://www.diffordsguide.com/cocktails/recipe/835/gin-and-tonic",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-oxford-gin-tonic": {
+      "title": "The Oxford Companion to Spirits & Distilled Liquors — Gin and Tonic",
+      "url": "https://spiritsanddistilling.com/dictionary/id/acref-9780199311132-e-330/",
+      "type": "book",
+      "reliability": "high"
+    },
+    "src-cocktailfyi-gin-tonic": {
+      "title": "CocktailFYI — Gin Tonic",
+      "url": "https://cocktailfyi.com/zh-hans/cocktail/gin-tonic",
+      "type": "community",
+      "reliability": "low"
+    },
+    "src-iba-mojito": {
+      "title": "IBA — Mojito",
+      "url": "https://iba-world.com/recipes/mojito/",
+      "type": "official",
+      "reliability": "high"
+    },
+    "src-diffords-mojito": {
+      "title": "Difford's Guide — Mojito",
+      "url": "https://www.diffordsguide.com/cocktails/recipe/2431/mojito",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-wiki-mojito": {
+      "title": "Wikipedia (mirror) — Mojito",
+      "url": "https://wikipedia.classicistranieri.com/articles/m/o/j/Mojito.html",
+      "type": "community",
+      "reliability": "medium"
+    },
+    "src-iba-cosmopolitan": {
+      "title": "IBA — Cosmopolitan",
+      "url": "https://iba-world.com/cocktails/cosmopolitan/",
+      "type": "official",
+      "reliability": "high"
+    },
+    "src-diffords-cosmopolitan": {
+      "title": "Difford's Guide — Cosmopolitan Cocktail (Dale DeGroff)",
+      "url": "https://www.diffordsguide.com/cocktails/recipe/473/cosmopolitan-cocktail-dale-degroffs-recipe",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-iba-old-fashioned": {
+      "title": "IBA — Old Fashioned",
+      "url": "https://iba-world.com/iba-cocktail/old-fashioned/",
+      "type": "official",
+      "reliability": "high"
+    },
+    "src-diffords-old-fashioned": {
+      "title": "Difford's Guide — Old Fashioned",
+      "url": "https://www.diffordsguide.com/en-au/cocktails/recipe/4782/old-fashioned",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-wiki-old-fashioned": {
+      "title": "Wikipedia — Old Fashioned (cocktail)",
+      "url": "https://en.wikipedia.org/wiki/Old_fashioned_(cocktail)",
+      "type": "community",
+      "reliability": "medium"
+    },
+    "src-iba-tom-collins": {
+      "title": "IBA — Tom Collins",
+      "url": "https://iba-world.com/iba-cocktail/tom-collins/",
+      "type": "official",
+      "reliability": "high"
+    },
+    "src-diffords-tom-collins": {
+      "title": "Difford's Guide — Tom Collins",
+      "url": "https://www.diffordsguide.com/cocktails/recipe/1972/tom-collins",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-barsforkings-tom-collins": {
+      "title": "BarsForKings — Tom Collins (editorial, 30-city picks)",
+      "url": "https://barsforkings.com/cocktails/tom-collins",
+      "type": "professional",
+      "reliability": "medium"
+    },
+    "src-baike-tom-collins": {
+      "title": "百度百科 — 汤姆可林",
+      "url": "https://baike.baidu.com/item/%E6%B1%A4%E5%A7%86%E5%8F%AF%E6%9E%97",
+      "type": "community",
+      "reliability": "medium"
+    },
+    "src-diffords-highball": {
+      "title": "Difford's Guide — How to make a highball (history & ratio)",
+      "url": "https://www.diffordsguide.com/encyclopedia/1094/cocktails/highball-cocktails-the-perfect-highball-and-the-drinks-history",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-chivas-whisky-highball": {
+      "title": "Chivas Regal — Classic Whisky Highball (brand official)",
+      "url": "https://www.chivas.com/en-us/cocktails/classic-whisky-highball/",
+      "type": "official",
+      "reliability": "high"
+    },
+    "src-recitail-whisky-highball": {
+      "title": "recitail — Whisky Highball Cocktail (ABV/recipe/taste)",
+      "url": "https://www.recitail.com/en/cocktails/whisky-highball",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-diffords-sake-sour": {
+      "title": "Difford's Guide — Sake Sour (Illusion)",
+      "url": "https://www.diffordsguide.com/cocktails/recipe/13234/illusion",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-jiggerjoy-sake-sour": {
+      "title": "Jigger & Joy — Sake Sour",
+      "url": "https://jiggerandjoy.com/drinks/sake-sour",
+      "type": "professional",
+      "reliability": "medium"
+    },
+    "src-cocktailflavors-sake-sour": {
+      "title": "CocktailFlavors — Sake Sour",
+      "url": "https://cocktailflavors.com/sake-sour-cocktail-recipe/",
+      "type": "community",
+      "reliability": "medium"
+    },
+    "src-iba-margarita": {
+      "title": "IBA — Margarita",
+      "url": "https://iba-world.com/margarita/",
+      "type": "official",
+      "reliability": "high"
+    },
+    "src-diffords-margarita": {
+      "title": "Difford's Guide — Margarita (straight-up)",
+      "url": "https://www.diffordsguide.com/en-nl/cocktails/recipe/1254/margarita-straight-up",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-cocktailfyi-margarita": {
+      "title": "CocktailFYI — Margarita",
+      "url": "https://cocktailfyi.com/zh-hans/cocktail/margarita",
+      "type": "community",
+      "reliability": "low"
+    },
+    "src-diffords-paloma": {
+      "title": "Difford's Guide — Paloma",
+      "url": "https://www.diffordsguide.com/cocktails/recipe/1456/paloma",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-diffords-paloma-simple": {
+      "title": "Difford's Guide — Paloma (simple)",
+      "url": "https://www.diffordsguide.com/cocktails/recipe/3299/paloma-simple",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-wiki-paloma": {
+      "title": "Wikipedia — Paloma (cocktail)",
+      "url": "https://en.wikipedia.org/wiki/Paloma_(cocktail)",
+      "type": "community",
+      "reliability": "medium"
+    },
+    "src-iba-negroni": {
+      "title": "IBA — Negroni",
+      "url": "https://iba-world.com/iba-cocktail/negroni/",
+      "type": "official",
+      "reliability": "high"
+    },
+    "src-cocktailfyi-negroni": {
+      "title": "CocktailFYI — Negroni",
+      "url": "https://cocktailfyi.com/zh-hans/cocktail/negroni",
+      "type": "community",
+      "reliability": "low"
+    },
+    "src-iba-manhattan": {
+      "title": "IBA — Manhattan",
+      "url": "https://iba-world.com/iba-cocktail/manhattan/",
+      "type": "official",
+      "reliability": "high"
+    },
+    "src-cocktailfyi-manhattan": {
+      "title": "CocktailFYI — Manhattan",
+      "url": "https://cocktailfyi.com/zh-hans/cocktail/manhattan",
+      "type": "community",
+      "reliability": "low"
+    },
+    "src-iba-daiquiri": {
+      "title": "IBA — Daiquiri",
+      "url": "https://iba-world.com/iba-cocktail/daiquiri/",
+      "type": "official",
+      "reliability": "high"
+    },
+    "src-cocktailicons-daiquiri": {
+      "title": "Cocktail Icons — Daiquiri",
+      "url": "https://www.cocktailicons.com/home/series-1/daiquiri",
+      "type": "professional",
+      "reliability": "medium"
+    },
+    "src-iba-moscow-mule": {
+      "title": "IBA — Moscow Mule",
+      "url": "https://iba-world.com/moscow-mule/",
+      "type": "official",
+      "reliability": "high"
+    },
+    "src-diffords-moscow-mule": {
+      "title": "Difford's Guide — Moscow Mule (Difford's recipe)",
+      "url": "https://www.diffordsguide.com/en-nl/cocktails/recipe/3402/moscow-mule-diffords-recipe",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-iba-mai-tai": {
+      "title": "IBA — Mai Tai",
+      "url": "https://iba-world.com/mai-tai/",
+      "type": "official",
+      "reliability": "high"
+    },
+    "src-diffords-mai-tai": {
+      "title": "Difford's Guide — Mai Tai (Trader Vic's)",
+      "url": "https://www.diffordsguide.com/en-nl/cocktails/recipe/1219/mai-tai-trader-vics-cocktail",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-diffords-saketini": {
+      "title": "Difford's Guide — Saketini",
+      "url": "https://www.diffordsguide.com/en-au/cocktails/recipe/5155/saketini",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-epicurious-saketini": {
+      "title": "Epicurious — Saketini",
+      "url": "https://www.epicurious.com/recipes/food/views/saketini-sake-martini",
+      "type": "professional",
+      "reliability": "medium"
+    },
+    "src-diffords-kangaroo": {
+      "title": "Difford's Guide — Kangaroo (Vodka Martini)",
+      "url": "https://www.diffordsguide.com/pt-br/cocktails/recipe/2461/kangaroo",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-danmurphys-vodka-martini": {
+      "title": "Dan Murphy's — Vodka Martini cocktail recipe",
+      "url": "https://www.danmurphys.com.au/dans-daily/cocktails/vodka-martini-cocktail-recipe",
+      "type": "professional",
+      "reliability": "medium"
+    },
+    "src-iba-sidecar": {
+      "title": "IBA — Sidecar",
+      "url": "https://iba-world.com/iba-cocktail/sidecar/",
+      "type": "official",
+      "reliability": "high"
+    },
+    "src-wiki-sidecar": {
+      "title": "Wikipedia — Sidecar (cocktail)",
+      "url": "https://en.wikipedia.org/wiki/Sidecar_(cocktail)",
+      "type": "community",
+      "reliability": "medium"
+    },
+    "src-iba-brandy-alexander": {
+      "title": "IBA — Brandy Alexander",
+      "url": "https://iba-world.com/iba-cocktail/brandy-alexander/",
+      "type": "official",
+      "reliability": "high"
+    },
+    "src-wiki-brandy-alexander": {
+      "title": "Wikipedia — Brandy Alexander",
+      "url": "https://en.wikipedia.org/wiki/Brandy_Alexander",
+      "type": "community",
+      "reliability": "medium"
+    },
+    "src-iba-vieux-carre": {
+      "title": "IBA — Vieux Carré",
+      "url": "https://iba-world.com/iba-cocktail/vieux-carre/",
+      "type": "official",
+      "reliability": "high"
+    },
+    "src-wiki-vieux-carre": {
+      "title": "Wikipedia — Vieux Carré (cocktail)",
+      "url": "https://en.wikipedia.org/wiki/Vieux_Carr%C3%A9_(cocktail)",
+      "type": "community",
+      "reliability": "medium"
+    },
+    "src-iba-aviation": {
+      "title": "IBA — Aviation",
+      "url": "https://iba-world.com/iba-cocktail/aviation/",
+      "type": "official",
+      "reliability": "high"
+    },
+    "src-wiki-aviation": {
+      "title": "Wikipedia — Aviation (cocktail)",
+      "url": "https://en.wikipedia.org/wiki/Aviation_(cocktail)",
+      "type": "community",
+      "reliability": "medium"
+    },
+    "src-iba-french-75": {
+      "title": "IBA — French 75",
+      "url": "https://iba-world.com/iba-cocktail/french-75/",
+      "type": "official",
+      "reliability": "high"
+    },
+    "src-wiki-french-75": {
+      "title": "Wikipedia — French 75",
+      "url": "https://en.wikipedia.org/wiki/French_75",
+      "type": "community",
+      "reliability": "medium"
+    },
+    "src-iba-boulevardier": {
+      "title": "IBA — Boulevardier",
+      "url": "https://iba-world.com/iba-cocktail/boulevardier/",
+      "type": "official",
+      "reliability": "high"
+    },
+    "src-wiki-boulevardier": {
+      "title": "Wikipedia — Boulevardier (cocktail)",
+      "url": "https://en.wikipedia.org/wiki/Boulevardier_(cocktail)",
+      "type": "community",
+      "reliability": "medium"
+    },
+    "src-iba-mint-julep": {
+      "title": "IBA — Mint Julep",
+      "url": "https://iba-world.com/iba-cocktail/mint-julep/",
+      "type": "official",
+      "reliability": "high"
+    },
+    "src-wiki-mint-julep": {
+      "title": "Wikipedia — Mint Julep",
+      "url": "https://en.wikipedia.org/wiki/Mint_julep",
+      "type": "community",
+      "reliability": "medium"
+    },
+    "src-iba-dark-n-stormy": {
+      "title": "IBA — Dark 'n' Stormy",
+      "url": "https://iba-world.com/iba-cocktail/dark-n-stormy/",
+      "type": "official",
+      "reliability": "high"
+    },
+    "src-wiki-dark-n-stormy": {
+      "title": "Wikipedia — Dark 'n' Stormy",
+      "url": "https://en.wikipedia.org/wiki/Dark_n%27_Stormy",
+      "type": "community",
+      "reliability": "medium"
+    },
+    "src-iba-pina-colada": {
+      "title": "IBA — Piña Colada",
+      "url": "https://iba-world.com/iba-cocktail/pina-colada/",
+      "type": "official",
+      "reliability": "high"
+    },
+    "src-wiki-pina-colada": {
+      "title": "Wikipedia — Piña Colada",
+      "url": "https://en.wikipedia.org/wiki/Pi%C3%B1a_colada",
+      "type": "community",
+      "reliability": "medium"
+    },
+    "src-iba-espresso-martini": {
+      "title": "IBA — Espresso Martini",
+      "url": "https://iba-world.com/iba-cocktail/espresso-martini/",
+      "type": "official",
+      "reliability": "high"
+    },
+    "src-wiki-espresso-martini": {
+      "title": "Wikipedia — Espresso Martini",
+      "url": "https://en.wikipedia.org/wiki/Espresso_martini",
+      "type": "community",
+      "reliability": "medium"
+    },
+    "src-iba-bloody-mary": {
+      "title": "IBA — Bloody Mary",
+      "url": "https://iba-world.com/iba-cocktail/bloody-mary/",
+      "type": "official",
+      "reliability": "high"
+    },
+    "src-wiki-bloody-mary": {
+      "title": "Wikipedia — Bloody Mary (cocktail)",
+      "url": "https://en.wikipedia.org/wiki/Bloody_Mary_(cocktail)",
+      "type": "community",
+      "reliability": "medium"
+    },
+    "src-iba-tequila-sunrise": {
+      "title": "IBA — Tequila Sunrise",
+      "url": "https://iba-world.com/iba-cocktail/tequila-sunrise/",
+      "type": "official",
+      "reliability": "high"
+    },
+    "src-wiki-tequila-sunrise": {
+      "title": "Wikipedia — Tequila Sunrise",
+      "url": "https://en.wikipedia.org/wiki/Tequila_Sunrise",
+      "type": "community",
+      "reliability": "medium"
+    },
+    "src-iba-screwdriver": {
+      "title": "IBA — Screwdriver",
+      "url": "https://iba-world.com/iba-cocktail/screwdriver/",
+      "type": "official",
+      "reliability": "high"
+    },
+    "src-wiki-screwdriver": {
+      "title": "Wikipedia — Screwdriver (cocktail)",
+      "url": "https://en.wikipedia.org/wiki/Screwdriver_(cocktail)",
+      "type": "community",
+      "reliability": "medium"
+    },
+    "src-iba-gimlet": {
+      "title": "IBA — Gimlet",
+      "url": "https://iba-world.com/iba-cocktail/gimlet/",
+      "type": "official",
+      "reliability": "high"
+    },
+    "src-diffords-gimlet": {
+      "title": "Difford's Guide — Gimlet",
+      "url": "https://www.diffordsguide.com/cocktails/recipe/1540/gimlet",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-diffords-last-word": {
+      "title": "Difford's Guide — Last Word",
+      "url": "https://www.diffordsguide.com/cocktails/recipe/2011/last-word",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-punch-last-word": {
+      "title": "Punch — The Last Word",
+      "url": "https://punchdrink.com/recipes/the-last-word/",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-iba-martini": {
+      "title": "IBA — Martini (gin)",
+      "url": "https://iba-world.com/iba-cocktail/martini/",
+      "type": "official",
+      "reliability": "high"
+    },
+    "src-diffords-martini": {
+      "title": "Difford's Guide — Gin Martini",
+      "url": "https://www.diffordsguide.com/cocktails/recipe/2463/gin-martini",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-iba-sazerac": {
+      "title": "IBA — Sazerac",
+      "url": "https://iba-world.com/iba-cocktail/sazerac/",
+      "type": "official",
+      "reliability": "high"
+    },
+    "src-diffords-sazerac": {
+      "title": "Difford's Guide — Sazerac",
+      "url": "https://www.diffordsguide.com/cocktails/recipe/1991/sazerac",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-iba-rob-roy": {
+      "title": "IBA — Rob Roy",
+      "url": "https://iba-world.com/iba-cocktail/rob-roy/",
+      "type": "official",
+      "reliability": "high"
+    },
+    "src-diffords-rob-roy": {
+      "title": "Difford's Guide — Rob Roy",
+      "url": "https://www.diffordsguide.com/cocktails/recipe/1347/rob-roy",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-iba-irish-coffee": {
+      "title": "IBA — Irish Coffee",
+      "url": "https://iba-world.com/iba-cocktail/irish-coffee/",
+      "type": "official",
+      "reliability": "high"
+    },
+    "src-diffords-irish-coffee": {
+      "title": "Difford's Guide — Irish Coffee",
+      "url": "https://www.diffordsguide.com/cocktails/recipe/1251/irish-coffee",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-diffords-jungle-bird": {
+      "title": "Difford's Guide — Jungle Bird",
+      "url": "https://www.diffordsguide.com/cocktails/recipe/1306/jungle-bird",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-punch-jungle-bird": {
+      "title": "Punch — Jungle Bird",
+      "url": "https://punchdrink.com/recipes/jungle-bird/",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-diffords-zombie": {
+      "title": "Difford's Guide — Zombie",
+      "url": "https://www.diffordsguide.com/cocktails/recipe/1218/zombie",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-punch-zombie": {
+      "title": "Punch — Zombie",
+      "url": "https://punchdrink.com/recipes/zombie/",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-diffords-hurricane": {
+      "title": "Difford's Guide — Hurricane",
+      "url": "https://www.diffordsguide.com/cocktails/recipe/1602/hurricane",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-diffords-painkiller": {
+      "title": "Difford's Guide — Painkiller",
+      "url": "https://www.diffordsguide.com/cocktails/recipe/1618/painkiller",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-punch-painkiller": {
+      "title": "Punch — Painkiller",
+      "url": "https://punchdrink.com/recipes/painkiller/",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-iba-hemingway-daiquiri": {
+      "title": "IBA — Hemingway Daiquiri",
+      "url": "https://iba-world.com/iba-cocktail/hemingway-daiquiri/",
+      "type": "official",
+      "reliability": "high"
+    },
+    "src-diffords-hemingway-daiquiri": {
+      "title": "Difford's Guide — Hemingway Daiquiri",
+      "url": "https://www.diffordsguide.com/cocktails/recipe/1330/hemingway-daiquiri",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-iba-white-russian": {
+      "title": "IBA — White Russian",
+      "url": "https://iba-world.com/iba-cocktail/white-russian/",
+      "type": "official",
+      "reliability": "high"
+    },
+    "src-diffords-white-russian": {
+      "title": "Difford's Guide — White Russian",
+      "url": "https://www.diffordsguide.com/cocktails/recipe/2462/white-russian",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-iba-black-russian": {
+      "title": "IBA — Black Russian",
+      "url": "https://iba-world.com/iba-cocktail/black-russian/",
+      "type": "official",
+      "reliability": "high"
+    },
+    "src-diffords-black-russian": {
+      "title": "Difford's Guide — Black Russian",
+      "url": "https://www.diffordsguide.com/cocktails/recipe/2460/black-russian",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-diffords-sea-breeze": {
+      "title": "Difford's Guide — Sea Breeze",
+      "url": "https://www.diffordsguide.com/cocktails/recipe/1482/sea-breeze",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-punch-sea-breeze": {
+      "title": "Punch — Sea Breeze",
+      "url": "https://punchdrink.com/recipes/sea-breeze/",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-diffords-tommy-margarita": {
+      "title": "Difford's Guide — Tommy's Margarita",
+      "url": "https://www.diffordsguide.com/cocktails/recipe/1329/tommys-margarita",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-diffords-batanga": {
+      "title": "Difford's Guide — Batanga",
+      "url": "https://www.diffordsguide.com/cocktails/recipe/1352/batanga",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-punch-batanga": {
+      "title": "Punch — Batanga",
+      "url": "https://punchdrink.com/recipes/batanga/",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-diffords-ranch-water": {
+      "title": "Difford's Guide — Ranch Water",
+      "url": "https://www.diffordsguide.com/cocktails/recipe/1387/ranch-water",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-punch-ranch-water": {
+      "title": "Punch — Ranch Water",
+      "url": "https://punchdrink.com/recipes/ranch-water/",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-diffords-brandy-crusta": {
+      "title": "Difford's Guide — Brandy Crusta",
+      "url": "https://www.diffordsguide.com/cocktails/recipe/1288/brandy-crusta",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-punch-brandy-crusta": {
+      "title": "Punch — Brandy Crusta",
+      "url": "https://punchdrink.com/recipes/brandy-crusta/",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-iba-stinger": {
+      "title": "IBA — Stinger",
+      "url": "https://iba-world.com/iba-cocktail/stinger/",
+      "type": "official",
+      "reliability": "high"
+    },
+    "src-diffords-stinger": {
+      "title": "Difford's Guide — Stinger",
+      "url": "https://www.diffordsguide.com/cocktails/recipe/2464/stinger",
+      "type": "professional",
+      "reliability": "high"
+    },
+    "src-iba-pisco-sour": {
+      "title": "IBA — Pisco Sour",
+      "url": "https://iba-world.com/iba-cocktail/pisco-sour/",
+      "type": "official",
+      "reliability": "high"
+    },
+    "src-diffords-pisco-sour": {
+      "title": "Difford's Guide — Pisco Sour",
+      "url": "https://www.diffordsguide.com/cocktails/recipe/1385/pisco-sour",
+      "type": "professional",
+      "reliability": "high"
+    }
+  }
+}

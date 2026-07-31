@@ -1,0 +1,343 @@
+/* 发现页主容器：flex 弹性列，自动适配不同屏幕高度 */
+.page {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.hero-head {
+  margin-bottom: 24rpx;
+}
+.greeting {
+  margin-bottom: 14rpx;
+}
+.subtitle {
+  letter-spacing: 0.3rpx;
+}
+
+/* Hero 输入卡 */
+.hero-card {
+  display: flex;
+  align-items: center;
+  background: var(--white);
+  border: 1rpx solid var(--border);
+  border-radius: 28rpx;
+  padding: 24rpx 26rpx;
+  margin-bottom: 22rpx;
+  box-shadow: var(--shadow-card);
+}
+.sparkle {
+  font-size: 32rpx;
+  margin-right: 16rpx;
+}
+.hero-ph {
+  flex: 1;
+  font-size: 30rpx;
+  color: var(--place);
+}
+.arrow {
+  font-size: 34rpx;
+  color: var(--amber-ink);
+  font-weight: 700;
+}
+
+/* 心情快捷 */
+.mood-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+.mood {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 15%;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+.mood:active {
+  transform: scale(var(--press-scale));
+}
+.mood__emoji {
+  font-size: 40rpx;
+  margin-bottom: 8rpx;
+}
+.mood__label {
+  font-size: 22rpx;
+  color: var(--sub);
+}
+/* B9：当前 Session 选中的心情高亮 */
+.mood--on .mood__emoji {
+  transform: scale(1.12);
+}
+.mood--on .mood__label {
+  color: var(--amber-ink);
+  font-weight: 600;
+}
+/* B4：思考态提示 */
+.rec-thinking {
+  font-size: 26rpx;
+  color: var(--place);
+  margin-bottom: 18rpx;
+}
+
+/* 区块标签 */
+.section-label {
+  margin-bottom: 20rpx;
+}
+
+/* 买点信号开关：按我的酒柜推荐 */
+.cabinet-toggle {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  background: var(--white);
+  border: 1rpx solid var(--border);
+  border-radius: 999rpx;
+  padding: 20rpx 28rpx;
+  margin-bottom: 28rpx;
+  box-shadow: var(--shadow-card);
+}
+.cabinet-toggle--on {
+  background: var(--amber-tint);
+  border-color: var(--amber-ink);
+}
+.cabinet-toggle__icon {
+  font-size: 30rpx;
+}
+.cabinet-toggle__label {
+  flex: 1;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--ink);
+}
+.cabinet-toggle--on .cabinet-toggle__label {
+  color: var(--amber-ink);
+}
+.cabinet-toggle__state {
+  font-size: 22rpx;
+  color: var(--sub);
+}
+.cabinet-toggle--on .cabinet-toggle__state {
+  color: var(--amber-ink);
+}
+
+/* 推荐卡 */
+.rec-card {
+  padding: 28rpx 26rpx;
+  margin-bottom: 28rpx;
+}
+.rec-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+.rec-name {
+  margin-bottom: 14rpx;
+}
+.cat-pill {
+  display: inline-block;
+  background: var(--teal-tint);
+  color: var(--teal);
+  font-size: 22rpx;
+  font-weight: 600;
+  padding: 6rpx 18rpx;
+  border-radius: 999rpx;
+  margin-bottom: 18rpx;
+}
+.rec-summary {
+  color: var(--sub);
+  line-height: 1.6;
+  margin-bottom: 20rpx;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+/* 算法可见：推荐理由块 */
+.rec-reasons {
+  background: var(--cream);
+  border-radius: 20rpx;
+  padding: 22rpx 27rpx;
+  margin-bottom: 26rpx;
+}
+.rec-reasons__label {
+  color: var(--amber-ink);
+  font-weight: 600;
+  margin-bottom: 12rpx;
+}
+.rec-reason {
+  font-size: 26rpx;
+  color: var(--ink);
+  line-height: 1.6;
+}
+.rec-actions {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+.rec-view {
+  flex: 1;
+  height: 84rpx;
+  padding: 0 38rpx;
+}
+/* 换一杯 = 次级文本按钮（非最大 Primary，A1） */
+.rec-swap {
+  height: 84rpx;
+  padding: 0 16rpx;
+  display: flex;
+  align-items: center;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--sub);
+}
+.rec-swap:active {
+  background: var(--cream);
+  border-radius: var(--radius-btn);
+}
+.fav-btn {
+  width: 84rpx;
+  height: 84rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--white);
+  border: 1rpx solid var(--border);
+  border-radius: 28rpx;
+  font-size: 38rpx;
+  color: var(--sub);
+}
+.fav-btn--on {
+  color: var(--amber-ink);
+  border-color: var(--amber-ink);
+}
+
+/* 探索区：3 个策展入口全部直接可见（A2），极窄设备 wrap 为 2+1 */
+.col-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+.col-card {
+  width: calc((100% - 32rpx) / 3);
+  background: var(--white);
+  border: 1rpx solid var(--border);
+  border-radius: 28rpx;
+  padding: 28rpx 22rpx;
+  box-shadow: var(--shadow-card);
+}
+.col-card:active {
+  background: var(--cream);
+}
+.col-card__title {
+  font-weight: 600;
+  color: var(--ink);
+}
+.col-card__count {
+  margin-top: 8rpx;
+  color: var(--amber-ink);
+}
+/* 极窄设备（<360px）：2 列，第三个自然换行为 2+1，禁止隐藏 */
+@media (max-width: 360px) {
+  .col-card {
+    width: calc((100% - 16rpx) / 2);
+  }
+}
+
+/* 弹性底栏避让区：flex 吸收余量，短屏时缩到最小 */
+.tabbar-spacer {
+  flex: 1;
+  min-height: 40rpx;
+}
+
+/* ── Hero B+ Quick Preference Sheet（底部弹层）── */
+.qp-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 39, 36, 0.42);
+  display: flex;
+  align-items: flex-end;
+  z-index: 50;
+}
+.qp-sheet {
+  width: 100%;
+  background: var(--white);
+  border-radius: 36rpx 36rpx 0 0;
+  padding: 20rpx 31rpx calc(46rpx + env(safe-area-inset-bottom));
+  box-shadow: 0 -8rpx 30rpx rgba(30, 39, 36, 0.12);
+}
+.qp-grab {
+  width: 72rpx;
+  height: 8rpx;
+  border-radius: 999rpx;
+  background: var(--neutral-line);
+  margin: 0 auto 28rpx;
+}
+.qp-title {
+  margin-bottom: 8rpx;
+}
+.qp-sub {
+  color: var(--place);
+  margin-bottom: 31rpx;
+}
+.qp-group {
+  margin-bottom: 31rpx;
+}
+.qp-label {
+  margin-bottom: 16rpx;
+  color: var(--sub);
+}
+.qp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+.qp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  background: var(--neutral-tint);
+  border: 1rpx solid var(--border);
+  border-radius: 999rpx;
+  padding: 16rpx 26rpx;
+  font-size: 26rpx;
+  color: var(--sub);
+}
+.qp-chip--feel {
+  padding: 18rpx 34rpx;
+}
+.qp-chip__emoji {
+  font-size: 30rpx;
+}
+.qp-chip--on {
+  background: var(--amber-tint);
+  border-color: var(--amber-ink);
+  color: var(--amber-ink);
+  font-weight: 600;
+}
+.qp-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18rpx;
+}
+.qp-skip {
+  height: 84rpx;
+  display: flex;
+  align-items: center;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--place);
+  padding: 0 12rpx;
+}
+.qp-confirm {
+  flex: 1;
+  height: 84rpx;
+  margin-left: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.qp-confirm--off {
+  opacity: 0.45;
+}

@@ -1,0 +1,130 @@
+{
+  "identity": {
+    "id": "sake-sour",
+    "name": "清酒酸酒",
+    "enName": "Sake Sour"
+  },
+  "classification": {
+    "primaryBaseSpirit": "sake",
+    "baseSpirits": [
+      "sake"
+    ],
+    "category": "便利店调酒",
+    "glass": "rocks"
+  },
+  "recipe": {
+    "ingredients": [
+      {
+        "ingredientId": "sake",
+        "amount": {
+          "quantityType": "exact",
+          "value": 60,
+          "unit": "ml"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "lemon-juice",
+        "amount": {
+          "quantityType": "exact",
+          "value": 20,
+          "unit": "ml"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "simple-syrup",
+        "amount": {
+          "quantityType": "exact",
+          "value": 10,
+          "unit": "ml"
+        },
+        "optional": false
+      }
+    ],
+    "steps": [
+      "材料加冰摇和 8 秒。",
+      "滤入岩石杯加冰。"
+    ],
+    "estimatedMinutes": 3,
+    "difficulty": 1,
+    "requiredTools": [
+      "shaker",
+      "strainer"
+    ]
+  },
+  "sensoryProfile": {
+    "alcoholIntensity": 2,
+    "sweetness": 3,
+    "sourness": 3,
+    "bitterness": 2,
+    "body": 2,
+    "refreshment": 3,
+    "annotationMeta": {
+      "methodVersion": "sensory-v1",
+      "rationale": "清酒基酒(14–16% ABV)用量小、整杯≈10% ABV 属轻柔；酸甜来自柠檬汁与糖浆均衡(中)；无苦精故苦度低；静置无气泡故清爽度中；无蛋清、无气泡、米酿轻盈 → body=2（轻盈）。来源(Difford / Jigger&Joy / CocktailFlavors)一致描述为轻盈、柑橘前调、低酒精 aperitivo，结构化推导获双源佐证，故 confidence 由 needsReview 升为 medium。",
+      "confidence": "medium"
+    }
+  },
+  "recommendationFeatures": {
+    "desiredStates": [
+      "relax",
+      "quiet"
+    ],
+    "scenes": [
+      "home",
+      "outdoor"
+    ],
+    "annotationMeta": {
+      "methodVersion": "reco-v1",
+      "rationale": "低酒精、米香柔和，适合放松/独处；在家易调、户外便携，符合清酒酸酒轻饮定位；来源支持其作为 aperitivo / 低酒精休闲饮。",
+      "confidence": "medium"
+    }
+  },
+  "presentation": {
+    "liquid": "tea",
+    "colorHex": null,
+    "quickFacts": [
+      "约 3 分钟",
+      "清酒米香",
+      "酸甜柔和"
+    ],
+    "servingTempC": null,
+    "glassVolumeMl": null
+  },
+  "content": {
+    "summary": "清酒的米香被柠檬轻轻一提，尾韵干净得像叹了口气。",
+    "reasons": [
+      {
+        "text": "清酒本身柔和，加酸更立体。",
+        "annotationRationale": "清酒低酒精、米香柔和，柠檬汁提升酸感层次。",
+        "confidence": "medium"
+      },
+      {
+        "text": "便利店就能凑齐材料。",
+        "annotationRationale": "清酒、柠檬汁、糖浆均为便利店可得，契合 convstore_5 定位。",
+        "confidence": "medium"
+      },
+      {
+        "text": "口感圆润，不挑场合。",
+        "annotationRationale": "无蛋清、无气泡，酒体轻、易饮。",
+        "confidence": "low"
+      }
+    ],
+    "story": "清酒友好的酸酒化，是近年亚洲酒吧的常客；以经典酸酒结构（基酒 + 柑橘酸 + 糖浆 + 可选蛋清）承载清酒，向西方饮者介绍这种米酿。",
+    "altText": "换成气泡清酒更轻盈。",
+    "collectionIds": [
+      "convstore_5"
+    ],
+    "barNotes": "可选增强：加 1 个蛋清做干摇(dry shake)可得绵密泡沫，更接近 Difford's / Jigger&Joy 等专业配方；杯型多数来源用岩石杯，Difford's 用 Coupe，按产品定位保留 rocks。"
+  },
+  "provenance": {
+    "recipeConfidence": "medium",
+    "sources": [
+      "src-diffords-sake-sour",
+      "src-jiggerjoy-sake-sour",
+      "src-cocktailflavors-sake-sour"
+    ],
+    "reviewStatus": "approved"
+  }
+}

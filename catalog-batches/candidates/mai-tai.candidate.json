@@ -1,0 +1,158 @@
+{
+  "identity": {
+    "id": "mai-tai",
+    "name": "迈泰",
+    "enName": "Mai Tai"
+  },
+  "classification": {
+    "primaryBaseSpirit": "rum",
+    "baseSpirits": [
+      "rum"
+    ],
+    "category": "经典 Tiki",
+    "glass": "rocks"
+  },
+  "recipe": {
+    "ingredients": [
+      {
+        "ingredientId": "rum",
+        "amount": {
+          "quantityType": "exact",
+          "value": 30,
+          "unit": "ml"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "dark-rum",
+        "amount": {
+          "quantityType": "exact",
+          "value": 30,
+          "unit": "ml"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "orange-curacao",
+        "amount": {
+          "quantityType": "exact",
+          "value": 15,
+          "unit": "ml"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "orgeat-syrup",
+        "amount": {
+          "quantityType": "exact",
+          "value": 15,
+          "unit": "ml"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "lime-juice",
+        "amount": {
+          "quantityType": "exact",
+          "value": 30,
+          "unit": "ml"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "simple-syrup",
+        "amount": {
+          "quantityType": "exact",
+          "value": 7.5,
+          "unit": "ml"
+        },
+        "optional": false
+      }
+    ],
+    "steps": [
+      "雪克壶加冰。",
+      "倒入全部材料，摇和 8–10 秒。",
+      "滤入铺满新鲜碎冰的岩石杯（double rocks），连碎冰一并倒入。",
+      "薄荷枝 + 青柠皮装饰。"
+    ],
+    "estimatedMinutes": 5,
+    "difficulty": 3,
+    "requiredTools": [
+      "shaker",
+      "strainer"
+    ]
+  },
+  "sensoryProfile": {
+    "alcoholIntensity": 3,
+    "sweetness": 3,
+    "sourness": 3,
+    "bitterness": 1,
+    "body": 3,
+    "refreshment": 3,
+    "annotationMeta": {
+      "methodVersion": "sensory-v1",
+      "rationale": "朗姆 + 橙库拉索 + 杏仁糖浆 + 青柠，热带果香、甜酸均衡、杏仁圆润；ABV ~20–24%。IBA/Trader Vic 1944 官方配方，结构较复杂。",
+      "confidence": "high"
+    }
+  },
+  "recommendationFeatures": {
+    "desiredStates": [
+      "happy",
+      "lively"
+    ],
+    "scenes": [
+      "party",
+      "outdoor"
+    ],
+    "annotationMeta": {
+      "methodVersion": "reco-v1",
+      "rationale": "热带果香、色彩明快，适合派对与户外；Tiki 经典，氛围感强。",
+      "confidence": "high"
+    }
+  },
+  "presentation": {
+    "liquid": "tropical",
+    "colorHex": null,
+    "quickFacts": [
+      "约 5 分钟",
+      "朗姆 + 杏仁",
+      "热带果香"
+    ],
+    "servingTempC": null,
+    "glassVolumeMl": null
+  },
+  "content": {
+    "summary": "朗姆、杏仁糖浆和青柠在碎冰里撞出一座小岛——迈泰是热带的代名词。",
+    "reasons": [
+      {
+        "text": "果香很浓。",
+        "annotationRationale": "橙库拉索 + 杏仁糖浆带来热带甜香。",
+        "confidence": "high"
+      },
+      {
+        "text": "有仪式感。",
+        "annotationRationale": "碎冰 + 薄荷装饰，Tiki 氛围。",
+        "confidence": "medium"
+      },
+      {
+        "text": "材料稍多。",
+        "annotationRationale": "5 样配料 + 摇和，难度 3（全批唯一）。",
+        "confidence": "medium"
+      }
+    ],
+    "story": "Mai Tai 由 Victor Bergeron（Trader Vic）1944 年于加州 Oakland 创制，取名大溪地语「好/卓越」；以朗姆、库拉索、杏仁糖浆、青柠奠定 Tiki 经典。",
+    "altText": "加少许黑朗姆漂浮更浓烈（夏威夷风）。",
+    "collectionIds": [
+      "classic_entry"
+    ],
+    "barNotes": "IBA 用白朗姆 + 农副朗姆双拼，ingredient-catalog 仅通用 rum，合并为 rum 60 ml（不新增 rhum-agricole 以控规模）。difficulty 3 仅此一杯，满足「覆盖 3 仅用于复杂技法」。"
+  },
+  "provenance": {
+    "recipeConfidence": "high",
+    "sources": [
+      "src-iba-mai-tai",
+      "src-diffords-mai-tai"
+    ],
+    "reviewStatus": "approved"
+  }
+}

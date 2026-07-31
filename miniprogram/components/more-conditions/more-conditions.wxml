@@ -1,0 +1,60 @@
+<!-- 更多条件 Bottom Sheet（A4 重构：Header → 可滚 Content → Sticky Footer → Safe Area） -->
+<view wx:if="{{visible}}" class="mask" bindtap="onClose">
+  <view class="sheet" catchtap="noop">
+    <view class="sheet__head">
+      <view class="t-section">更多条件</view>
+      <view class="sheet__close" bindtap="onClose">✕</view>
+    </view>
+
+    <scroll-view scroll-y class="sheet__body">
+      <view class="grp__label t-sub">场景</view>
+      <view class="chips">
+        <view
+          wx:for="{{sceneList}}"
+          wx:key="label"
+          class="mc-chip {{item.on ? 'mc-chip--on' : ''}}"
+          data-label="{{item.label}}"
+          bindtap="onSceneTap"
+        >{{item.label}}</view>
+      </view>
+
+      <view class="grp__label t-sub">酸甜偏好</view>
+      <view class="chips">
+        <view
+          wx:for="{{acidList}}"
+          wx:key="label"
+          class="mc-chip mc-chip--radio {{item.on ? 'mc-chip--on' : ''}}"
+          data-label="{{item.label}}"
+          bindtap="onAcidTap"
+        >{{item.label}}</view>
+      </view>
+
+      <view class="grp__label t-sub">苦味</view>
+      <view class="chips">
+        <view
+          wx:for="{{bitterList}}"
+          wx:key="label"
+          class="mc-chip mc-chip--radio {{item.on ? 'mc-chip--on' : ''}}"
+          data-label="{{item.label}}"
+          bindtap="onBitterTap"
+        >{{item.label}}</view>
+      </view>
+
+      <view class="grp__label t-sub">口感</view>
+      <view class="chips">
+        <view
+          wx:for="{{bodyList}}"
+          wx:key="label"
+          class="mc-chip mc-chip--radio {{item.on ? 'mc-chip--on' : ''}}"
+          data-label="{{item.label}}"
+          bindtap="onTapBody"
+        >{{item.label}}</view>
+      </view>
+    </scroll-view>
+
+    <view class="sheet__actions">
+      <view class="btn-secondary sheet__reset" bindtap="onReset">重置</view>
+      <view class="btn-primary sheet__apply" bindtap="onApply">应用 · 查看 {{applyCount}} 杯</view>
+    </view>
+  </view>
+</view>

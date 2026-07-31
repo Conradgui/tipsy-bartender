@@ -1,0 +1,318 @@
+{
+  "$meta": {
+    "doc": "Proposed Canonical Catalog Contract (JSON Schema draft-07) — Phase C.0-R2 Final Consistency Patch",
+    "status": "PROPOSED / FINAL CONSISTENCY PATCH — NOT applied to runtime. Design/contract only.",
+    "version": "v1.proposed.r2",
+    "revision": "C.0-R2 Final Consistency Patch：draft/approved 两级(if/then on provenance.reviewStatus)；confidence 唯一事实源(provenance.recipeConfidence + sensoryProfile.annotationMeta.confidence + recommendationFeatures.annotationMeta.confidence，删 provenance 内重复 sensory/recommendation)；移派生镜像(recommendationFeatures.constraints / flavorPreferenceDerived)；requiredTools 仅 [] 表无需工具(删 none 枚举)；classification 增 primaryBaseSpirit(∈baseSpirits)；glass 升 Runtime-ready Tier-1；content.collection → collectionIds[]；body/difficulty 在 draft 可 null(approved 须 1-5/1-3)。R2.1 机械一致性修正：approved 须三段 confidence 全 ∈{high,medium,low} 且非 needsReview；approved 须 desiredStates/scenes minItems=1 且各自 annotationMeta.rationale 非空；删除所有 canonical=false 表述(只认 reviewStatus=draft/review/approved)；source-policy 表同步 annotationMeta 命名并移除 .constraints；迁移审计 tools([none])→requiredTools([])。",
+    "positioning": "这是 Canonical Contract（面向未来 30–50 杯 + 推荐系统），不是 Legacy Runtime Compatibility Schema。当前运行时字段（moodTags/quickFacts/flavor 三级词/scenarios/单值 baseSpirit/自由文本 amount）由 Runtime Adapter 从 Canonical 生成，Canonical 不迁就当前页面结构。",
+    "single_source_of_truth_future": "catalog.v1.json (envelope) validated against this schema",
+    "adapter_note": "UI 中文枚举、quickFacts、flavor 三级词，全部为 Adapter 输出；Canonical 只存 canonical ID + 数值 + 结构化事实。",
+    "tier_policy": {
+      "tier1_required": "身份 / 分类(主基酒+基酒数组+杯型) / 结构化配方(含 estimatedMinutes/difficulty/requiredTools/ingredients/steps) / sensoryProfile / recommendationFeatures / content 基本项。直接支撑 Hard Constraint 或推荐的字段全部 Tier-1。",
+      "tier2_optional": "增强呈现与元数据（presentation 细节、次要客观事实、扩展 provenance），允许 null/needsReview。"
+    },
+    "r2_validation_checklist": "C.1A 必须正式实现的校验（JSON.parse 仅验证语法，≠ 符合本 Schema）：① AJV draft-07 结构校验；② duplicate drink id 检查；③ ingredientId 引用检查(指向 ingredient-catalog.v1.json)；④ sourceRef 引用检查(指向 source-registry.v1.json)；⑤ primaryBaseSpirit ∈ baseSpirits 包含检查；⑥ approved admission 检查(reviewStatus=approved 时 Tier-1 非空、body∈1..5、difficulty∈1..3、requiredTools 结构化、sources 非空)；⑦ 三段 confidence 准入(reviewStatus=approved 时 provenance.recipeConfidence + sensoryProfile.annotationMeta.confidence + recommendationFeatures.annotationMeta.confidence 均 ∈{high,medium,low}，均不得 needsReview)；⑧ approved recommendation 完整性(desiredStates minItems=1、scenes minItems=1、sensoryProfile.annotationMeta.rationale 与 recommendationFeatures.annotationMeta.rationale 均非空字符串)；⑨ taxonomy enum 检查(所有 canonical ID 属于 taxonomy.v1)；⑩ 派生字段一致性(constraints/flavorPreferenceDerived 不得作为持久字段写入；由 recipe+ingredient-catalog / sensoryProfile 动态派生)；⑪ collection reference(所有 collectionIds ∈ {classic_entry,light_buzz,convstore_5})；⑫ 无 'none' 枚举(requiredTools 仅 [] 表无需工具)；⑬ no unknown properties(Drink/各分区 additionalProperties:false)。"
+  },
+
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://mixologist.app/schemas/catalog.v1.proposed.json",
+  "title": "Catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "catalogVersion", "drinks"],
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1, "description": "契约版本（结构变更时递增）。" },
+    "catalogVersion": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}(\\.[0-9]+)?$", "description": "目录数据版本（如 2026-07-12 或 2026-07-12.2）。" },
+    "drinks": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/Drink" } }
+  },
+
+  "definitions": {
+
+    "Drink": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["identity", "classification", "recipe", "sensoryProfile", "recommendationFeatures", "presentation", "content", "provenance"],
+      "properties": {
+        "identity":               { "$ref": "#/definitions/Identity" },
+        "classification":         { "$ref": "#/definitions/Classification" },
+        "recipe":                 { "$ref": "#/definitions/Recipe" },
+        "sensoryProfile":         { "$ref": "#/definitions/SensoryProfile" },
+        "recommendationFeatures": { "$ref": "#/definitions/RecommendationFeatures" },
+        "presentation":           { "$ref": "#/definitions/Presentation" },
+        "content":                { "$ref": "#/definitions/Content" },
+        "provenance":             { "$ref": "#/definitions/Provenance" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": ["provenance"],
+            "properties": {
+              "provenance": {
+                "type": "object",
+                "required": ["reviewStatus"],
+                "properties": { "reviewStatus": { "const": "approved" } }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "sensoryProfile": {
+                "properties": {
+                  "body": { "type": "integer", "minimum": 1, "maximum": 5, "description": "approved 必须 1–5，不得 null。" },
+                  "annotationMeta": {
+                    "properties": {
+                      "confidence": { "enum": ["high", "medium", "low"], "description": "approved 不得 needsReview（三段 confidence 之一）。" },
+                      "rationale": { "type": "string", "minLength": 1, "description": "approved 须非空说明标注依据。" }
+                    }
+                  }
+                }
+              },
+              "recommendationFeatures": {
+                "properties": {
+                  "desiredStates": { "type": "array", "minItems": 1, "items": { "type": "string", "enum": ["relax", "happy", "lively", "quiet"] }, "description": "approved 至少 1 个推荐状态，不得空数组。" },
+                  "scenes": { "type": "array", "minItems": 1, "items": { "type": "string", "enum": ["home", "party", "outdoor", "after_meal"] }, "description": "approved 至少 1 个场景，不得空数组。" },
+                  "annotationMeta": {
+                    "properties": {
+                      "confidence": { "enum": ["high", "medium", "low"], "description": "approved 不得 needsReview（三段 confidence 之一）。" },
+                      "rationale": { "type": "string", "minLength": 1, "description": "approved 须非空说明标注依据。" }
+                    }
+                  }
+                }
+              },
+              "recipe": {
+                "properties": {
+                  "difficulty": { "type": "integer", "enum": [1, 2, 3], "description": "approved 必须 1/2/3，不得 null。" }
+                }
+              },
+              "provenance": {
+                "properties": {
+                  "recipeConfidence": { "enum": ["high", "medium", "low"], "description": "approved 不得 needsReview（三段 confidence 之一）。" },
+                  "sources": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "approved 必须非空。" }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+
+    "Identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "enName"],
+      "properties": {
+        "id":     { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$", "description": "Tier-1 · canonical 稳定 ID（kebab-case），与任何 UI 文案解耦。" },
+        "name":   { "type": "string", "minLength": 1, "description": "Tier-1 · 中文名。" },
+        "enName": { "type": "string", "minLength": 1, "description": "Tier-1 · 英文名。" }
+      }
+    },
+
+    "Classification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primaryBaseSpirit", "baseSpirits", "category", "glass"],
+      "properties": {
+        "primaryBaseSpirit": {
+          "type": "string",
+          "enum": ["gin", "whiskey", "rum", "vodka", "tequila", "sake"],
+          "description": "Tier-1 · 主基酒（显示/单值匹配用）。必须 ∈ baseSpirits（C.1A Validator 包含检查）。MVP Runtime Adapter 显示此值。"
+        },
+        "baseSpirits": {
+          "type": "array", "minItems": 1,
+          "items": { "type": "string", "enum": ["gin", "whiskey", "rum", "vodka", "tequila", "sake"] },
+          "description": "Tier-1 · 基酒（canonical ID 数组，支持复合基酒）。Filter 匹配 baseSpirits 中任一值。"
+        },
+        "category": { "type": "string", "minLength": 1, "description": "Tier-1 · 分类（自由文本，如 classic / conbini）。" },
+        "glass":    {
+          "type": "string",
+          "enum": ["highball", "rocks", "coupe", "collins"],
+          "description": "Tier-1 · Runtime-ready 杯型 → Mini Drink Visual。Adapter 必须据此确定性渲染，缺失时不得产生 undefined 或崩溃（见 Presentation.liquid fallback）。"
+        }
+      }
+    },
+
+    "Recipe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ingredients", "steps", "estimatedMinutes", "difficulty", "requiredTools"],
+      "description": "Tier-1 整体 · 结构化配方，是 Hard Constraint (estimatedMinutes/requiredTools/ingredientAvailability/explicitDifficulty) 的唯一权威来源。",
+      "properties": {
+        "ingredients": {
+          "type": "array", "minItems": 1,
+          "items": { "$ref": "#/definitions/Ingredient" },
+          "description": "Tier-1 · 结构化配料，驱动 ingredientAvailability。"
+        },
+        "steps": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "Tier-1 · 步骤。" },
+        "estimatedMinutes": { "type": "integer", "minimum": 0, "description": "Tier-1 · 预计制作分钟，驱动 quick_5min (<=5)。" },
+        "difficulty": {
+          "type": ["integer", "null"],
+          "minimum": 1, "maximum": 3,
+          "description": "Tier-1 · explicitDifficulty（1=新手 / 2=进阶 / 3=高阶），驱动 beginner 约束。draft/review 可 null；approved 须 1/2/3（由 if/then 强制）。beginner Hard Constraint 仅在 approved difficulty 上生效。"
+        },
+        "requiredTools": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["shaker", "strainer", "muddler", "bar_spoon", "jigger", "hawthorne", "fine_strainer"] },
+          "description": "Tier-1 · 结构化工具集。空数组 [] = 无需任何工具。禁止遗留 'none' 枚举（不得同时存在空数组与 none 两种表示）。no_tools 判定 = requiredTools 为空数组。"
+        }
+      }
+    },
+
+    "Ingredient": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ingredientId", "amount", "optional"],
+      "properties": {
+        "ingredientId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$", "description": "Tier-1 · 引用 ingredient-catalog.v1.json 的 canonical ID（如 lime-juice）。" },
+        "amount": { "$ref": "#/definitions/Amount" },
+        "optional": { "type": "boolean", "description": "Tier-1 · 是否可选配料。" }
+      }
+    },
+
+    "Amount": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["quantityType"],
+      "description": "结构化用量。精确量用 value+unit；『补满/适量/半个』等用 quantityType + text fallback，不得伪造精确数值。",
+      "properties": {
+        "quantityType": { "type": "string", "enum": ["exact", "to_top_up", "to_taste", "count", "dash", "text"], "description": "exact=精确; to_top_up=补满; to_taste=适量; count=个/角/块; dash=滴/抖; text=其它自由文本。" },
+        "value": { "type": ["number", "null"], "minimum": 0, "description": "quantityType=exact/count/dash 时的数值；否则可为 null。" },
+        "unit": { "type": ["string", "null"], "enum": ["ml", "cl", "oz", "piece", "wedge", "cube", "leaf", "drop", "tsp", "tbsp", null], "description": "value 的单位；无则 null。" },
+        "text": { "type": ["string", "null"], "description": "quantityType=text/to_top_up/to_taste 的原始描述（如『苏打水补满』），不得当精确值使用。" }
+      }
+    },
+
+    "SensoryProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["alcoholIntensity", "sweetness", "sourness", "bitterness", "body", "refreshment", "annotationMeta"],
+      "description": "Tier-1 · 结构化编辑性标注（1–5 数值）。UI 词经 Adapter 生成。区间: 1=极低 5=极高。当前 3 级迁移映射 弱→2 / 中→3 / 强→4。confidence 唯一事实源 = annotationMeta.confidence（=sensoryConfidence）。",
+      "properties": {
+        "alcoholIntensity": { "type": "integer", "minimum": 1, "maximum": 5, "description": "→ 1-2 轻柔 / 3 适中 / 4-5 浓烈。" },
+        "sweetness":        { "type": "integer", "minimum": 1, "maximum": 5 },
+        "sourness":         { "type": "integer", "minimum": 1, "maximum": 5 },
+        "bitterness":       { "type": "integer", "minimum": 1, "maximum": 5 },
+        "body": {
+          "type": ["integer", "null"],
+          "minimum": 1, "maximum": 5,
+          "description": "酒体（原 flavor 无对应，扩展维度）。draft 迁移可 null (=needsReview，不参与任何 Soft Match)；approved 须 1–5（由 if/then 强制）。"
+        },
+        "refreshment":      { "type": "integer", "minimum": 1, "maximum": 5, "description": "清爽度。" },
+        "annotationMeta": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["methodVersion", "rationale", "confidence"],
+          "description": "结构化编辑性标注元数据（唯一 confidence 事实源 = sensoryConfidence）。",
+          "properties": {
+            "methodVersion": { "type": "string", "description": "标注方法版本（如 sensory-v1）。" },
+            "rationale": { "type": ["string", "null"], "description": "标注依据简述。" },
+            "confidence": { "type": "string", "enum": ["high", "medium", "low", "needsReview"], "description": "= sensoryConfidence。" }
+          }
+        }
+      }
+    },
+
+    "RecommendationFeatures": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["desiredStates", "scenes", "annotationMeta"],
+      "description": "Tier-1 · 结构化编辑性标注：软偏好（desiredStates/scenes）。confidence 唯一事实源 = annotationMeta.confidence（=recommendationConfidence）。派生镜像 recommendationFeatures.constraints 与 flavorPreferenceDerived 已移除——它们分别由 recipe+ingredient-catalog 与 sensoryProfile 动态派生，不得作为 Canonical 持久字段（Validator 可校验、Adapter 可输出，但非第二事实源）。",
+      "properties": {
+        "desiredStates": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["relax", "happy", "lively", "quiet"] },
+          "description": "canonical desiredState ID（Soft）。"
+        },
+        "scenes": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["home", "party", "outdoor", "after_meal"] },
+          "description": "canonical scene ID（Soft，C.0-R 降为软偏好）。"
+        },
+        "annotationMeta": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["methodVersion", "rationale", "confidence"],
+          "description": "结构化编辑性标注元数据（唯一 confidence 事实源 = recommendationConfidence）。",
+          "properties": {
+            "methodVersion": { "type": "string", "description": "标注方法版本（如 reco-v1）。" },
+            "rationale": { "type": ["string", "null"], "description": "为什么打这些状态/场景的依据。" },
+            "confidence": { "type": "string", "enum": ["high", "medium", "low", "needsReview"], "description": "= recommendationConfidence。" }
+          }
+        }
+      }
+    },
+
+    "Presentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Tier-2 · 呈现增强（Adapter 也可从其它字段生成 quickFacts）。",
+      "properties": {
+        "liquid": {
+          "type": ["string", "null"],
+          "description": "LIQUID key，驱动 Hero 渐变。可选；缺失时 Adapter 必须定义确定性 fallback（如依 glass 或默认渐变）渲染，不得产生 undefined 或渲染崩溃。"
+        },
+        "colorHex":      { "type": ["string", "null"], "pattern": "^#([0-9a-fA-F]{6})$" },
+        "quickFacts":    { "type": ["array", "null"], "maxItems": 3, "items": { "type": "string" }, "description": "Presentation Content ONLY。由结构化事实生成，不得反充事实源。" },
+        "servingTempC":  { "type": ["integer", "null"] },
+        "glassVolumeMl": { "type": ["integer", "null"] }
+      }
+    },
+
+    "Content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["summary", "reasons", "story", "altText", "collectionIds"],
+      "description": "Tier-1 · 文案内容。reasons 为结构化编辑性理由（可带 rationale/confidence 版本，见 Reason）。collectionIds 可扩展为数组。",
+      "properties": {
+        "summary": { "type": "string", "minLength": 1, "description": "Above-the-Fold 推荐语。" },
+        "reasons": {
+          "type": "array", "minItems": 1, "maxItems": 3,
+          "items": { "$ref": "#/definitions/Reason" },
+          "description": "为什么适合你 ≤3。"
+        },
+        "story":      { "type": "string", "minLength": 1 },
+        "altText":    { "type": "string", "minLength": 1 },
+        "collectionIds": {
+          "type": "array", "minItems": 1,
+          "items": { "type": "string", "enum": ["classic_entry", "light_buzz", "convstore_5"] },
+          "description": "canonical content collection ID 数组。现有 8 杯单一值，未来一杯可属于多个策展集合。Adapter 兼容当前单值 collection。"
+        },
+        "barNotes":   { "type": ["string", "null"], "description": "Tier-2 · 自由文本备注 ONLY（观点/风格）。结构化编辑性内容不得塞这里。" }
+      }
+    },
+
+    "Reason": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text"],
+      "properties": {
+        "text": { "type": "string", "minLength": 1 },
+        "annotationRationale": { "type": ["string", "null"] },
+        "confidence": { "type": ["string", "null"], "enum": ["high", "medium", "low", "needsReview", null] }
+      }
+    },
+
+    "Provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["recipeConfidence", "reviewStatus"],
+      "description": "Tier-1 · reviewStatus + recipeConfidence(唯一事实源)。sensory/recommendation confidence 已移至各自 annotationMeta（删除以免重复保存同一置信度）。",
+      "properties": {
+        "recipeConfidence": {
+          "type": "string",
+          "enum": ["high", "medium", "low", "needsReview"],
+          "description": "唯一事实源（=原 recipeConfidence），覆盖配方/制作方法/用量。"
+        },
+        "sources": {
+          "type": ["array", "null"],
+          "items": { "type": "string", "description": "source-registry.v1.json 的 key。" },
+          "description": "来源 key 列表；draft 可 null；approved 必须非空(minItems1，由 if/then 强制)。次要字段无可靠来源时相应 confidence=needsReview。"
+        },
+        "reviewStatus": {
+          "type": "string",
+          "enum": ["draft", "review", "approved"],
+          "description": "审核状态；approved 方可进 canonical 数据集（触发 if/then 严格准入）。所有新候选初始必须为 draft。"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "identity": {
+    "id": "gin-tonic",
+    "name": "金汤力",
+    "enName": "Gin Tonic"
+  },
+  "classification": {
+    "primaryBaseSpirit": "gin",
+    "baseSpirits": [
+      "gin"
+    ],
+    "category": "经典鸡尾酒",
+    "glass": "highball"
+  },
+  "recipe": {
+    "ingredients": [
+      {
+        "ingredientId": "gin",
+        "amount": {
+          "quantityType": "exact",
+          "value": 50,
+          "unit": "ml"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "tonic-water",
+        "amount": {
+          "quantityType": "exact",
+          "value": 100,
+          "unit": "ml"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "lime",
+        "amount": {
+          "quantityType": "count",
+          "value": 1,
+          "unit": "wedge"
+        },
+        "optional": false
+      }
+    ],
+    "steps": [
+      "高杯装满冰，倒入金酒。",
+      "补满汤力水，轻轻提拉混合。",
+      "青柠角挤汁后丢进杯里。"
+    ],
+    "estimatedMinutes": 3,
+    "difficulty": 1,
+    "requiredTools": []
+  },
+  "sensoryProfile": {
+    "alcoholIntensity": 2,
+    "sweetness": 2,
+    "sourness": 2,
+    "bitterness": 3,
+    "body": 2,
+    "refreshment": 4,
+    "annotationMeta": {
+      "methodVersion": "sensory-v1",
+      "rationale": "经典 1:2 金汤力（金酒约 40% ABV + 汤力水补满），成品 ABV 约 10–11%（Difford 11.01%），属低酒精长饮 → alcoholIntensity=2（轻柔）；汤力水带微甜与明显奎宁苦 → sweetness=2、bitterness=3；青柠角一挤带来轻度酸感 → sourness=2；高杯气泡长饮、酒体轻薄 → body=2、refreshment=4。",
+      "confidence": "medium"
+    }
+  },
+  "recommendationFeatures": {
+    "desiredStates": [
+      "lively",
+      "happy"
+    ],
+    "scenes": [
+      "party",
+      "after_meal"
+    ],
+    "annotationMeta": {
+      "methodVersion": "reco-v1",
+      "rationale": "气泡清爽、易饮、社交属性强，适合聚会（lively/party）与餐前/餐后轻松小酌（after_meal）；低酒精负担带来愉悦不醉的开心感（happy）。",
+      "confidence": "medium"
+    }
+  },
+  "presentation": {
+    "liquid": "citrus",
+    "colorHex": null,
+    "quickFacts": [
+      "金酒50ml·汤力水1:2",
+      "3分钟免工具",
+      "清爽微苦气泡"
+    ],
+    "servingTempC": null,
+    "glassVolumeMl": null
+  },
+  "content": {
+    "summary": "气泡在舌尖跳，柑橘香慢慢散开——很适合今晚的轻松场子。",
+    "reasons": [
+      {
+        "text": "金酒的杜松子香和汤力水天然合拍。",
+        "annotationRationale": "G&T 经典搭配，杜松子与奎宁互补。",
+        "confidence": "medium"
+      },
+      {
+        "text": "高杯加冰，喝起来通透不压胃。",
+        "annotationRationale": "低酒精长饮，冰镇气泡清爽。",
+        "confidence": "medium"
+      },
+      {
+        "text": "材料三样，调错的概率极低。",
+        "annotationRationale": "仅金酒+汤力水+青柠，构建即饮无技术要求。",
+        "confidence": "medium"
+      }
+    ],
+    "story": "起源于 19 世纪英属印度的防疫药水：士兵把每日配给的金酒与抗疟奎宁汤力水混合，让苦药变得可口，后来成了全球最畅销的高球之一。",
+    "altText": "想更果香？加几片黄瓜，就是一杯清爽夏日金汤力。",
+    "collectionIds": [
+      "classic_entry"
+    ],
+    "barNotes": "经典比例为金酒:汤力水 ≈ 1:2（IBA/Difford），现代酒吧常调到 1:3 更轻盈；可变量在汤力水量与装饰（青柠/柠檬/黄瓜/胡椒）。用伦敦干金酒风味最标准。"
+  },
+  "provenance": {
+    "recipeConfidence": "high",
+    "sources": [
+      "src-diffords-gin-tonic",
+      "src-oxford-gin-tonic",
+      "src-cocktailfyi-gin-tonic"
+    ],
+    "reviewStatus": "approved"
+  }
+}

@@ -1,0 +1,18 @@
+# ===== Dependencies =====
+node_modules/
+
+# ===== Generated / agent artifacts (not source) =====
+automation/
+
+# ===== Local binary assets (canvas archives, not source) =====
+画布归档/
+
+# ===== Agent / IDE operational memory (private notes, not source) =====
+.workbuddy/
+.codebuddy/
+
+# ===== macOS =====
+.DS_Store
+
+# ===== Logs =====
+*.log

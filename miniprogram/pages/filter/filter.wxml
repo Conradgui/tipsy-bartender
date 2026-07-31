@@ -1,0 +1,47 @@
+<page-shell tab="{{true}}">
+  <view class="page">
+    <view class="t-h2">想调一杯什么样的？</view>
+    <view class="t-sub">选几个条件，剩下的交给我。</view>
+
+    <view wx:for="{{groups}}" wx:key="key" class="group">
+      <view class="group__label t-sub">{{item.label}}</view>
+      <view class="chips">
+        <chip
+          wx:for="{{item.chips}}"
+          wx:for-item="c"
+          wx:key="label"
+          label="{{c.label}}"
+          selected="{{c.on}}"
+          data-group="{{item.key}}"
+          bind:select="onChipTap"
+        ></chip>
+      </view>
+    </view>
+
+    <view wx:if="{{selCount > 0}}" class="clear-link" bindtap="onClearAll">清除全部筛选 ✕</view>
+
+    <view class="more" bindtap="onMoreTap">
+      <view class="group__label t-sub">更多条件</view>
+      <view class="more__row">
+        <text class="more__text t-sub">{{moreText}}</text>
+        <text class="more__arrow">›</text>
+      </view>
+    </view>
+
+    <view class="cta-spacer"></view>
+  </view>
+</page-shell>
+
+<!-- 主 CTA：固定在 tabBar 之上（修 P0-B），不随页面滚动 -->
+<view class="cta-fixed safe-bottom">
+  <view class="btn-primary cta-btn" bindtap="onApply">已选 {{selCount}} 项 · 查看 {{resultCount}} 杯</view>
+</view>
+
+<more-conditions
+  visible="{{showMore}}"
+  scene="{{more.scene}}"
+  acid-pref="{{more.acidPref}}"
+  base-sel="{{baseSel}}"
+  bind:apply="onMoreApply"
+  bind:close="onMoreClose"
+></more-conditions>

@@ -1,0 +1,18 @@
+/* Match Badge · Amber Ink 描边 + 文字（v3.2.6：原为 Brass 3.19:1，未达 AA → 改 Amber Ink 4.76:1 on Cream） */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  height: 40rpx;
+  padding: 0 18rpx;
+  border: 1rpx solid var(--amber-ink);
+  border-radius: 999rpx;
+  background: transparent;
+}
+
+.badge__text {
+  font-size: 22rpx;
+  font-weight: 600;
+  letter-spacing: 0.3rpx;
+  color: var(--amber-ink);
+  line-height: 1;
+}

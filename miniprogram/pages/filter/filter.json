@@ -1,0 +1,9 @@
+{
+  "usingComponents": {
+    "page-shell": "/components/page-shell/page-shell",
+    "chip": "/components/chip/chip",
+    "more-conditions": "/components/more-conditions/more-conditions"
+  },
+  "navigationStyle": "custom",
+  "disableScroll": true
+}

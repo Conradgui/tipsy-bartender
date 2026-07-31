@@ -1,0 +1,132 @@
+<page-shell tab="{{true}}">
+  <view class="page">
+    <!-- 顶部问候（情绪与邀请） -->
+    <view class="hero-head">
+      <view class="t-display greeting">{{greeting}}</view>
+      <view class="t-sub subtitle">{{subtitle}}</view>
+    </view>
+
+    <!-- Hero 输入卡（Hero B+：点按打开 Quick Preference Sheet，问两个问题帮我挑一杯） -->
+    <view class="hero-card" bindtap="onOpenQuickPref">
+      <text class="sparkle">✨</text>
+      <text class="hero-ph">{{heroPh}}</text>
+      <text class="arrow">→</text>
+    </view>
+
+    <!-- 心情快捷区 -->
+    <view class="mood-row">
+      <view
+        wx:for="{{moods}}"
+        wx:key="label"
+        class="mood {{selectedMood === item.label ? 'mood--on' : ''}}"
+        data-mood="{{item.label}}"
+        bindtap="onPickMood"
+      >
+        <text class="mood__emoji">{{item.emoji}}</text>
+        <text class="mood__label">{{item.label}}</text>
+      </view>
+    </view>
+
+    <!-- 买点信号开关：按收藏配料推荐（有收藏才显示） -->
+    <view wx:if="{{hasFav}}" class="cabinet-toggle {{cabinetMode ? 'cabinet-toggle--on' : ''}}" bindtap="onCabinetToggle">
+      <text class="cabinet-toggle__icon">{{cabinetMode ? '🥃' : '🗄'}}</text>
+      <text class="cabinet-toggle__label">按我的酒柜推荐</text>
+    </view>
+
+    <!-- 推荐区 -->
+    <view class="section-label t-meta">为你挑的</view>
+    <view wx:if="{{thinking}}" class="rec-thinking">为你挑一杯…</view>
+    <view class="rec-card card" data-id="{{rec.id}}" bindtap="onOpenDrink">
+      <view class="rec-top">
+        <view class="kicker">今晚这一杯</view>
+        <match-badge text="{{matchCopy}}"></match-badge>
+      </view>
+      <view class="rec-name t-h2">{{rec.name}}</view>
+      <view class="cat-pill">{{rec.category}}</view>
+      <view class="rec-summary t-body">{{rec.summary}}</view>
+      <view wx:if="{{rec.reasons.length}}" class="rec-reasons">
+        <view class="rec-reasons__label t-meta">为什么推荐这杯</view>
+        <view wx:for="{{rec.reasons}}" wx:key="index" wx:if="{{index < 2}}" class="rec-reason">· {{item}}</view>
+      </view>
+      <view class="rec-actions">
+        <view class="btn-primary rec-view" catchtap="onOpenDrink" data-id="{{rec.id}}">看看这杯</view>
+        <view class="btn-text rec-swap" catchtap="onSwap">换一杯</view>
+        <view class="fav-btn {{rec.fav ? 'fav-btn--on' : ''}}" catchtap="onToggleFav">{{rec.fav ? '♥' : '♡'}}</view>
+      </view>
+    </view>
+
+    <!-- 探索区（3 个策展入口全部直接可见，点击 → 资料库按精选集筛选，修 P0-E / A2） -->
+    <view class="section-label t-section">随便逛逛</view>
+    <view class="col-grid">
+      <view
+        wx:for="{{collections}}"
+        wx:key="title"
+        class="col-card"
+        bindtap="onOpenCollection"
+        data-collection="{{item.title}}"
+      >
+        <view class="col-card__title t-sub">{{item.title}}</view>
+        <view class="col-card__count t-meta">{{item.drinks.length}} 款 ›</view>
+      </view>
+    </view>
+
+    <!-- 弹性底栏避让：内容不足一屏时吸收余量，不滚动 -->
+    <view class="tabbar-spacer"></view>
+  </view>
+</page-shell>
+
+<welcome-overlay
+  visible="{{showIntro}}"
+  title="{{introTitle}}"
+  body="{{introBody}}"
+  cta="{{introCta}}"
+  bind:close="onCloseIntro"
+></welcome-overlay>
+
+<!-- Hero B+ Quick Preference Sheet（底部弹层：Mood + Feel 轻量引导，写入 recommendationContext） -->
+<view wx:if="{{showQuickPref}}" class="qp-mask" bindtap="onQpClose">
+  <view class="qp-sheet" catchtap="noop">
+    <view class="qp-grab"></view>
+    <view class="qp-title t-h2">今晚想喝什么感觉？</view>
+    <view class="qp-sub t-sub">两个问题，帮你挑一杯。</view>
+
+    <view class="qp-group">
+      <view class="qp-label t-meta">心情</view>
+      <view class="qp-chips">
+        <view
+          wx:for="{{moods}}"
+          wx:key="label"
+          class="qp-chip {{qpMood === item.label ? 'qp-chip--on' : ''}}"
+          data-mood="{{item.label}}"
+          bindtap="onQpMood"
+        >
+          <text class="qp-chip__emoji">{{item.emoji}}</text>
+          <text class="qp-chip__label">{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="qp-group">
+      <view class="qp-label t-meta">酒感</view>
+      <view class="qp-chips">
+        <view
+          wx:for="{{feels}}"
+          wx:key="label"
+          class="qp-chip qp-chip--feel {{qpFeel === item.label ? 'qp-chip--on' : ''}}"
+          data-feel="{{item.label}}"
+          bindtap="onQpFeel"
+        >
+          <text class="qp-chip__label">{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="qp-actions">
+      <view class="btn-text qp-skip" bindtap="onQpSkip">直接推荐 ›</view>
+      <view
+        class="btn-primary qp-confirm {{qpMood || qpFeel ? '' : 'qp-confirm--off'}}"
+        bindtap="onQpConfirm"
+      >帮我挑一杯</view>
+    </view>
+  </view>
+</view>

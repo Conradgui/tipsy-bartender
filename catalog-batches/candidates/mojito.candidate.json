@@ -1,0 +1,149 @@
+{
+  "identity": {
+    "id": "mojito",
+    "name": "莫吉托",
+    "enName": "Mojito"
+  },
+  "classification": {
+    "primaryBaseSpirit": "rum",
+    "baseSpirits": [
+      "rum"
+    ],
+    "category": "经典鸡尾酒",
+    "glass": "highball"
+  },
+  "recipe": {
+    "ingredients": [
+      {
+        "ingredientId": "rum",
+        "amount": {
+          "quantityType": "exact",
+          "value": 45,
+          "unit": "ml"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "lime",
+        "amount": {
+          "quantityType": "count",
+          "value": 0.5,
+          "unit": "piece"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "mint-leaf",
+        "amount": {
+          "quantityType": "count",
+          "value": 8,
+          "unit": "leaf"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "simple-syrup",
+        "amount": {
+          "quantityType": "exact",
+          "value": 20,
+          "unit": "ml"
+        },
+        "optional": false
+      },
+      {
+        "ingredientId": "soda-water",
+        "amount": {
+          "quantityType": "to_top_up",
+          "value": null,
+          "unit": null,
+          "text": "补满"
+        },
+        "optional": false
+      }
+    ],
+    "steps": [
+      "青柠和薄荷加糖浆轻压出香（勿捣碎，仅释出精油）。",
+      "加冰倒朗姆，补满苏打水。",
+      "轻搅，薄荷枝装饰。"
+    ],
+    "estimatedMinutes": 5,
+    "difficulty": 2,
+    "requiredTools": [
+      "muddler"
+    ]
+  },
+  "sensoryProfile": {
+    "alcoholIntensity": 2,
+    "sweetness": 3,
+    "sourness": 3,
+    "bitterness": 2,
+    "body": 2,
+    "refreshment": 4,
+    "annotationMeta": {
+      "methodVersion": "sensory-v1",
+      "rationale": "IBA 经典配方约 10% ABV 属轻柔（烈=弱→2）；糖浆+青柠构成中甜中酸；薄荷几乎无苦（弱→2）；长杯加苏打稀释、酒体偏轻（2）；气泡+薄荷清爽度高（4）。",
+      "confidence": "medium"
+    }
+  },
+  "recommendationFeatures": {
+    "desiredStates": [
+      "happy",
+      "lively"
+    ],
+    "scenes": [
+      "party",
+      "home"
+    ],
+    "annotationMeta": {
+      "methodVersion": "reco-v1",
+      "rationale": "低酒精、清爽气泡、薄荷凉感与社交属性，契合开心/热闹状态与聚会/居家场景；与运行时 moodTags(开心/社交)及 scenarios(聚会/在家)一致。",
+      "confidence": "medium"
+    }
+  },
+  "presentation": {
+    "liquid": "grass",
+    "colorHex": null,
+    "quickFacts": [
+      "古巴国民 highball",
+      "清爽气泡型",
+      "约 10% ABV"
+    ],
+    "servingTempC": null,
+    "glassVolumeMl": null
+  },
+  "content": {
+    "summary": "薄荷和青柠在气泡里打转，第一口就降温了。",
+    "reasons": [
+      {
+        "text": "薄荷的凉感让整杯酒很「呼吸」。",
+        "annotationRationale": "薄荷叶轻压释出精油，带来标志性清凉感。",
+        "confidence": "medium"
+      },
+      {
+        "text": "青柠平衡了朗姆的甜，不腻。",
+        "annotationRationale": "青柠酸度中和糖浆甜，形成酸甜均衡。",
+        "confidence": "medium"
+      },
+      {
+        "text": "视觉清爽，适合拍照也适合慢慢喝。",
+        "annotationRationale": "长杯气泡+绿意呈现，适饮节奏舒缓。",
+        "confidence": "medium"
+      }
+    ],
+    "story": "诞生于古巴哈瓦那，是当地国民级 highball；1930 年代 Sloppy Joe's 酒吧酒谱首次以 Mojito 之名记载，海明威在 La Bodeguita del Medio 的偏爱让它声名远播。",
+    "altText": "不要酒精？去掉朗姆，就是一杯 Virgin Mojito。",
+    "collectionIds": [
+      "light_buzz"
+    ],
+    "barNotes": "糖量/糖浆可按口味微调；部分酒吧加 1 滴安高天娜苦精提味，但非经典原版（La Bodeguita del Medio 风格）。"
+  },
+  "provenance": {
+    "recipeConfidence": "high",
+    "sources": [
+      "src-iba-mojito",
+      "src-diffords-mojito",
+      "src-wiki-mojito"
+    ],
+    "reviewStatus": "approved"
+  }
+}
