@@ -121,18 +121,23 @@ flowchart TB
 
 ```mermaid
 flowchart TB
-    S0["用户信号<br/>mood / feel / base / scene<br/>acid / bitter / body / easy"] --> S1["买点信号 owned<br/>(酒柜拥有度, 显式输入)"]
-    S1 --> S2["scoreDrink 多信号加权 0-100"]
-    S2 --> S3["rankDrinks 排序"]
-    S3 --> S4{"带型分配"}
-    S4 --> B1["高分带 topBand"]
-    S4 --> B2["冷启动轮转 coldStartBand<br/>(跨7基酒 按天旋转)"]
-    S4 --> B3["探索带 buildExplorationBand"]
+    S0["用户显式信号<br/>mood / feel / base / scene<br/>acid / bitter / body / easy"] --> S1["买点信号 owned<br/>(酒柜拥有度, 显式输入)"]
+    S2["埋点行为信号 learned<br/>(端侧行为反哺: 调成+查看→属性级偏好)"] -->|"封顶 +12 加成"| S3
+    S0 --> S3
+    S1 --> S3
+    S3["scoreDrink 显式加权 0-100<br/>+ 行为封顶加成(≤12)"]
+    S3 --> S4["rankDrinks 排序"]
+    S4 --> S5{"带型分配"}
+    S5 --> B1["高分带 topBand"]
+    S5 --> B2["冷启动轮转 coldStartBand<br/>(跨7基酒 按天旋转)"]
+    S5 --> B3["探索带 buildExplorationBand"]
     B1 --> R["动态理由 (好喝记录式两段)"]
     B2 --> R
     B3 --> R
     R --> OUT["discover 渲染: 高分带 + 探索带"]
 ```
+
+> **行为反哺（埋点 → 推荐）**：`utils/behavior` 在端侧记录 `make_complete` / `detail_view` / `recommendation_impression` 等事件；`recommend.learnFromBehavior()` 取你互动最多的酒，反推属性级偏好（基酒 / 心情 / 场景 / 酸甜 / 苦 / 酒体），对匹配的酒**封顶 +12 加分**。护栏：① 活跃度地板（互动 < 3 不生效，防误点噪声）；② 不反超显式偏好（仅作加成，非归一化主信号）；③ 忽略负反馈（`recommendation_swap` 划走仅记录、不进减分）。详见 `DECISION_LOG.md` ADR-010。
 
 ---
 
@@ -148,7 +153,7 @@ flowchart TB
 | `detail` | 单杯详情：卖点 + 做法 + 导出入口 | `export-cocktail`, `adapter` | catalog 单杯 |
 | `favorites` | 酒柜 / 收藏：声明拥有度 | —（Storage 读写） | Storage |
 | `shopping` | 跨收藏汇总缺料采购清单 | `buying-analysis` | Storage(收藏配方) |
-| `recommend` | 多信号加权 + 冷启动轮转 | `taxonomy`, `adapter` | catalog, Storage |
+| `recommend` | 多信号加权 + 行为反哺(埋点封顶+12) + 冷启动轮转 | `taxonomy`, `adapter`, `behavior` | catalog, Storage(偏好/行为) |
 | `buying-analysis` | 采购聚合 + 买点信号 | —（读 catalog 配料） | Storage |
 | `export-cocktail` | 卖点 / 买点结构化导出文本 | —（读 catalog 单杯） | — |
 | `adapter` | 目录适配 + token 守卫回退 | `taxonomy` | catalog |
