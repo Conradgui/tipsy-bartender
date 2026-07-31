@@ -1,7 +1,27 @@
 # 调酒灵感 · tonight-bartender
 
+[![License: AGPL-3.0](https://img.shields.io/github/license/Conradgui/tonight-bartender)](./LICENSE)
+[![Platform: WeChat Mini Program](https://img.shields.io/badge/Platform-WeChat%20Mini%20Program-07C160)](https://mp.weixin.qq.com/)
+[![Built with: 原生 WXML/WXSS/JS](https://img.shields.io/badge/Built%20with-%E5%8E%9F%E7%94%9F%20WXML%2FWXSS%2FJS-576B95)](https://developers.weixin.qq.com/miniprogram/dev/framework/)
+![Backend: Zero (offline)](https://img.shields.io/badge/Backend-Zero%20(offline)-brightgreen)
+
 > 微信小程序：基于「酒柜拥有度」的个性化鸡尾酒推荐、采购清单与配方管理工具。
 > **零后端 · 纯源码 · 零构建**（无 npm 依赖、无打包链）。
+
+---
+
+## 目录
+
+- [一、项目简介](#一项目简介)
+- [二、功能特性](#二功能特性)
+- [三、技术架构](#三技术架构)
+- [四、核心模块划分](#四核心模块划分)
+- [五、用户使用流程](#五用户使用流程)
+- [六、设计思路](#六设计思路)
+- [七、关键技术决策及理由](#七关键技术决策及理由)
+- [八、目录结构](#八目录结构)
+- [九、本地开发与上线](#九本地开发与上线)
+- [十、License](#十license)
 
 ---
 
@@ -13,7 +33,18 @@
 
 ---
 
-## 二、技术架构
+## 二、功能特性
+
+- **酒柜驱动推荐**：以你实际拥有的酒为信号，先按「可制作性」硬性分层再打分，天然避免推荐重复感。
+- **采购清单聚合**：跨收藏酒汇总缺料、去重并按使用杯数排序，一眼看清「最该先买哪一味」。
+- **卖点 / 买点导出**：单杯结构化导出（卖点 + 要买的清单 + 做法 + 风味），便于分享与自制。
+- **端侧纯算法推荐**：多信号加权（心情 / 口感 / 基酒 / 场景 / 酸甜苦 / 易得 / 拥有度）+ 冷启动轮转，零后端零联网。
+- **深色主题 + 零位图**：程序化 Hero 与杯型，规避包体与版权风险；贴合酒饮品类氛围。
+- **点对点分享（规划中）**：网易云式单酒 / 酒单卡片，个人主体即可（公开社区需企业主体）。
+
+---
+
+## 三、技术架构
 
 | 维度 | 选型 | 说明 |
 |---|---|---|
@@ -26,7 +57,7 @@
 
 ---
 
-## 三、核心模块划分
+## 四、核心模块划分
 
 **页面（pages）**
 - `discover` 发现 / 推荐（高分带 + 探索带，可切换"按我的酒柜推荐"）
@@ -45,7 +76,7 @@
 
 ---
 
-## 四、用户使用流程
+## 五、用户使用流程
 
 ```
 声明酒柜（favorites）
@@ -64,7 +95,7 @@
 
 ---
 
-## 五、设计思路
+## 六、设计思路
 
 - **以酒柜为核心主轴**：不是把酒柜当附加 toggle，而是用"拥有度"驱动推荐分层与采购闭环。
 - **消费级工艺基线 + 调酒师人设**：首启 Overlay 设定人设「今晚的调酒师」（去 AI 措辞以规避审核口径）；Voice 专业克制有温度、第二人称、建议非判定。
@@ -73,7 +104,7 @@
 
 ---
 
-## 六、关键技术决策及理由
+## 七、关键技术决策及理由
 
 完整记录见 [`DECISION_LOG.md`](./DECISION_LOG.md)（ADR-001 ~ ADR-009）。摘要：
 
@@ -89,7 +120,7 @@
 
 ---
 
-## 七、目录结构（精简集视角）
+## 八、目录结构（精简集视角）
 
 ```
 调酒灵感小程序/
@@ -113,7 +144,7 @@
 
 ---
 
-## 八、本地开发与上线
+## 九、本地开发与上线
 
 - **本地开发**：用微信开发者工具打开本仓库（识别 `project.config.json`），即可预览 / 调试。
 - **上线（提审）**：属微信平台动作，与 GitHub 无关。分步指引见 [`plans/github-setup/LAUNCH-GUIDE.md`](./plans/github-setup/LAUNCH-GUIDE.md)。
@@ -121,7 +152,7 @@
 
 ---
 
-## 九、License
+## 十、License
 
 Copyright © 2026 Conrad. 本仓库以 **GNU Affero General Public License v3.0（AGPL-3.0）** 开源。
 
