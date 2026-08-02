@@ -1,5 +1,6 @@
 // 推荐打分引擎（运行时版，同 recommend.ts 逻辑；DevTools 运行此文件）
-// 显式偏好为主干 + 行为反哺(埋点学习, 封顶+12, 活跃度地板) + 冷启动多样带 + 买点信号。详见 recommend.ts 注释。
+// 显式偏好为主干 + 行为反哺(埋点学习, 多杯聚合+时间衰减+多重喜好, 封顶+12, 活跃度地板)
+// + 防信息茧房探索 + 冷启动多样带 + 买点信号。可选 globalModel 参数预留未来云聚合，本地恒为 undefined。
 
 const { DRINKS, getDrinkById } = require('./drinks');
 const { loadBehaviorStore } = require('./behavior');
@@ -13,8 +14,19 @@ function strengthOf(feel) {
   return null;
 }
 
-// 行为反哺：从本地埋点反推属性级偏好（封顶加分 + 活跃度地板）
-const ACTIVITY_FLOOR = 3; // 至少 3 次互动才纳入学习
+// 行为反哺常量
+const AGG_FLOOR = 5;                  // 累计加权互动 < 5 不激活学习
+const RECENCY_HALF_LIFE_DAYS = 21;    // 时间衰减半衰期（天）
+const AFFINITY_THRESHOLD = 0.15;      // 归一化亲和度低于此不计为"喜好"
+const BEHAVIOR_WEIGHT = 12;
+
+function recencyFactor(lastMadeAt, lastViewedAt) {
+  const last = Math.max(lastMadeAt || 0, lastViewedAt || 0);
+  if (!last) return 0.5;
+  const ageDays = (Date.now() - last) / 86400000;
+  const f = Math.exp(-ageDays / RECENCY_HALF_LIFE_DAYS);
+  return Math.max(0.3, Math.min(1, f));
+}
 
 function learnFromBehavior() {
   let store = null;
@@ -23,46 +35,82 @@ function learnFromBehavior() {
   } catch (e) {
     store = null;
   }
-  if (!store) return { active: false };
+  if (!store) return { active: false, sampleSize: 0 };
 
   const stats = store.stats;
-  let bestId = null;
-  let bestCount = 0;
+  const baseTally = {};
+  const moodTally = {};
+  const sceneTally = {};
+  const acidVote = { sour: 0, sweet: 0, even: 0 };
+  const bitterVote = { none: 0, some: 0 };
+  const bodyVote = { light: 0, rich: 0 };
+  let sampleSize = 0;
+
   for (const id of Object.keys(stats)) {
     const s = stats[id];
-    const count = (s.makeCompleteCount || 0) + (s.detailViewCount || 0);
-    if (count > bestCount) {
-      bestCount = count;
-      bestId = id;
-    }
+    const made = s.makeCompleteCount || 0;
+    const viewed = s.detailViewCount || 0;
+    const count = made * 2 + viewed;
+    if (count <= 0) continue;
+    const d = getDrinkById(id);
+    if (!d) continue;
+    const w = count * recencyFactor(s.lastMadeAt, s.lastViewedAt);
+    sampleSize += w;
+    baseTally[d.baseSpirit] = (baseTally[d.baseSpirit] || 0) + w;
+    for (const m of (d.moodTags || [])) moodTally[m] = (moodTally[m] || 0) + w;
+    for (const sc of (d.scenarios || [])) sceneTally[sc] = (sceneTally[sc] || 0) + w;
+    const sv = (d.flavor['酸'] || 0), sw = (d.flavor['甜'] || 0);
+    if (sv > sw) acidVote.sour += w;
+    else if (sw > sv) acidVote.sweet += w;
+    else acidVote.even += w;
+    const bitter = d.flavor['苦'];
+    if (bitter === '弱') bitterVote.none += w; else bitterVote.some += w;
+    const fresh = d.flavor['清爽'];
+    if (fresh === '弱') bodyVote.rich += w; else bodyVote.light += w;
   }
-  if (!bestId || bestCount < ACTIVITY_FLOOR) return { active: false };
 
-  const d = getDrinkById(bestId);
-  if (!d) return { active: false };
+  if (sampleSize < AGG_FLOOR) return { active: false, sampleSize: Math.round(sampleSize) };
 
-  const sv = d.flavor['酸'];
-  const sw = d.flavor['甜'];
-  let acidPref;
-  if (sv > sw) acidPref = '偏酸';
-  else if (sw > sv) acidPref = '偏甜';
-  else acidPref = '均衡';
+  const norm = (t) => {
+    const vals = Object.keys(t).map((k) => t[k]);
+    const max = vals.length ? Math.max.apply(null, vals) : 0;
+    if (max <= 0) return {};
+    const out = {};
+    for (const k of Object.keys(t)) {
+      const v = t[k] / max;
+      if (v >= AFFINITY_THRESHOLD) out[k] = Math.round(v * 100) / 100;
+    }
+    return out;
+  };
+  const baseSpiritAffinity = norm(baseTally);
+  const moodAffinity = norm(moodTally);
+  const sceneAffinity = norm(sceneTally);
 
-  const bitterPref = d.flavor['苦'] === '弱' ? '不苦' : '微苦';
-  const bodyPref = d.flavor['清爽'] === '弱' ? '醇和' : '清爽';
+  const argmax = (t) => {
+    let best, bv = -1;
+    for (const k of Object.keys(t)) if (t[k] > bv) { bv = t[k]; best = k; }
+    return best;
+  };
+  let acidPref = '均衡';
+  if (acidVote.sour > acidVote.sweet && acidVote.sour > acidVote.even) acidPref = '偏酸';
+  else if (acidVote.sweet > acidVote.sour && acidVote.sweet > acidVote.even) acidPref = '偏甜';
+  const bitterPref = bitterVote.some >= bitterVote.none ? '微苦' : '不苦';
+  const bodyPref = bodyVote.light >= bodyVote.rich ? '清爽' : '醇和';
 
   return {
-    baseSpirit: d.baseSpirit,
-    mood: (d.moodTags && d.moodTags[0]) || undefined,
-    scene: (d.scenarios && d.scenarios[0]) || undefined,
+    baseSpirit: argmax(baseTally),
+    mood: argmax(moodTally),
+    scene: argmax(sceneTally),
     acidPref,
     bitterPref,
     bodyPref,
-    active: true
+    baseSpiritAffinity,
+    moodAffinity,
+    sceneAffinity,
+    active: true,
+    sampleSize: Math.round(sampleSize)
   };
 }
-
-const BEHAVIOR_WEIGHT = 12;
 
 function hasSignal(prefs, learned) {
   if (
@@ -157,7 +205,7 @@ function evaluate(d, prefs) {
   return { earned, maxW, signals };
 }
 
-function scoreDrink(d, prefs, learned) {
+function scoreDrink(d, prefs, learned, globalModel) {
   const r = evaluate(d, prefs);
   const score = r.maxW > 0 ? Math.round((r.earned / r.maxW) * 100) : 0;
 
@@ -165,31 +213,36 @@ function scoreDrink(d, prefs, learned) {
   let learnedHits = 0;
   let behaviorBonus = 0;
   if (learned && learned.active) {
-    if (learned.baseSpirit && d.baseSpirit === learned.baseSpirit) learnedHits++;
-    if (learned.mood && d.moodTags.indexOf(learned.mood) >= 0) learnedHits++;
-    if (learned.scene && d.scenarios.indexOf(learned.scene) >= 0) learnedHits++;
-    if (learned.acidPref) {
-      const ssv = FLAVOR_NUM[d.flavor['酸']] || 1;
-      const ssw = FLAVOR_NUM[d.flavor['甜']] || 1;
-      const hit =
-        (learned.acidPref === '偏酸' && ssv > ssw) ||
-        (learned.acidPref === '均衡' && ssv === ssw) ||
-        (learned.acidPref === '偏甜' && ssw > ssv);
+    const aff = learned.baseSpiritAffinity;
+    if (
+      (aff && aff[d.baseSpirit] !== undefined && aff[d.baseSpirit] > AFFINITY_THRESHOLD) ||
+      (learned.baseSpirit && d.baseSpirit === learned.baseSpirit)
+    ) {
+      learnedHits++;
+    }
+    if (learned.moodAffinity) {
+      const hit = (d.moodTags || []).some((m) => (learned.moodAffinity[m] || 0) > AFFINITY_THRESHOLD);
       if (hit) learnedHits++;
     }
-    if (learned.bitterPref) {
-      const hit = learned.bitterPref === '不苦' ? d.flavor['苦'] === '弱' : d.flavor['苦'] !== '弱';
+    if (learned.sceneAffinity) {
+      const hit = (d.scenarios || []).some((sc) => (learned.sceneAffinity[sc] || 0) > AFFINITY_THRESHOLD);
       if (hit) learnedHits++;
     }
-    if (learned.bodyPref) {
-      const hit = learned.bodyPref === '清爽' ? d.flavor['清爽'] !== '弱' : d.flavor['清爽'] === '弱';
-      if (hit) learnedHits++;
-    }
+    // 注：酸/苦/酒体等连续口味维度不计入行为加成——它们是泛化口味、多数酒都满足，
+    // 计入会削弱最个人的"基酒/心情/场景"信号；口味维度由用户显式偏好(acidPref 等)路径处理。
     if (learnedHits > 0) {
       behaviorBonus = Math.min(BEHAVIOR_WEIGHT, learnedHits * 4);
     }
   }
-  const finalScore = Math.min(100, score + behaviorBonus);
+
+  // 全局模型（未来 C）：drinkPopularity 作小幅流行度加成(≤3)，不主导、本地恒为 null
+  let popularityBonus = 0;
+  let popVal = 0;
+  if (globalModel && globalModel.drinkPopularity) {
+    popVal = globalModel.drinkPopularity[d.id] || 0;
+    if (popVal > 0) popularityBonus = Math.min(3, Math.round(popVal * 3));
+  }
+  const finalScore = Math.min(100, score + behaviorBonus + popularityBonus);
 
   const reasons = [];
   for (const s of r.signals) {
@@ -198,6 +251,9 @@ function scoreDrink(d, prefs, learned) {
   }
   if (behaviorBonus > 0 && reasons.length < 3) {
     reasons.push('你常喝这类，应该合你口味');
+  }
+  if (popularityBonus > 0 && reasons.length < 3 && popVal >= 0.5) {
+    reasons.push('这款很多人都爱喝');
   }
   for (const rr of d.reasons) {
     if (reasons.length >= 3) break;
@@ -213,14 +269,14 @@ function scoreDrink(d, prefs, learned) {
   };
 }
 
-function rankDrinks(prefs, learned) {
-  return DRINKS.map((d) => scoreDrink(d, prefs, learned)).sort((a, b) => {
+function rankDrinks(prefs, learned, globalModel) {
+  return DRINKS.map((d) => scoreDrink(d, prefs, learned, globalModel)).sort((a, b) => {
     if (b.score !== a.score) return b.score - a.score;
     return a.id < b.id ? -1 : 1;
   });
 }
 
-function coldStartBand(size = 8) {
+function coldStartBand(size = 8, globalModel) {
   const bySpirit = {};
   for (const d of DRINKS) {
     (bySpirit[d.baseSpirit] = bySpirit[d.baseSpirit] || []).push(d);
@@ -240,12 +296,12 @@ function coldStartBand(size = 8) {
   }
   const daySeed = Math.floor(Date.now() / 86400000) % Math.max(1, interleaved.length);
   const rotated = interleaved.slice(daySeed).concat(interleaved.slice(0, daySeed));
-  return rotated.map((d) => scoreDrink(d, {})).slice(0, Math.max(3, size));
+  return rotated.map((d) => scoreDrink(d, {}, undefined, globalModel)).slice(0, Math.max(3, size));
 }
 
-function topBand(prefs, size = 8, learned) {
-  if (!hasSignal(prefs, learned)) return coldStartBand(size);
-  const ranked = rankDrinks(prefs, learned);
+function topBand(prefs, size = 8, learned, globalModel) {
+  if (!hasSignal(prefs, learned)) return coldStartBand(size, globalModel);
+  const ranked = rankDrinks(prefs, learned, globalModel);
   const top = ranked.length ? ranked[0].score : 0;
   const threshold = Math.max(40, Math.round(top * 0.7));
   let band = ranked.filter((r) => r.score >= threshold);
@@ -255,12 +311,44 @@ function topBand(prefs, size = 8, learned) {
   return band.slice(0, Math.max(3, size));
 }
 
-function buildExplorationBand(prefs, size = 8, useBehavior = true) {
+function buildExplorationBand(prefs, size = 8, useBehavior = true, globalModel) {
   const learned = useBehavior ? learnFromBehavior() : undefined;
-  const band = topBand(prefs, size, learned);
+  let band = topBand(prefs, size, learned, globalModel);
   if (band.length <= 1) return band;
+
+  // 防信息茧房：偏好明显且带内全为已探索基酒时，注入 1 杯未探索基酒
+  if (learned && learned.active && learned.baseSpiritAffinity) {
+    const explored = {};
+    for (const k of Object.keys(learned.baseSpiritAffinity)) explored[k] = true;
+    const allExplored = band.every((rr) => {
+      const d = getDrinkById(rr.id);
+      return d && explored[d.baseSpirit];
+    });
+    if (allExplored) {
+      const unexplored = DRINKS.filter((d) => !explored[d.baseSpirit]);
+      if (unexplored.length) {
+        const scored = unexplored
+          .map((d) => scoreDrink(d, prefs, learned, globalModel))
+          .sort((a, b) => b.score - a.score);
+        const pick = scored[0];
+        if (pick) {
+          const insertAt = 1 + Math.floor(Math.random() * (band.length - 1));
+          band = band.slice(0, insertAt).concat(pick, band.slice(insertAt));
+        }
+      }
+    }
+  }
+
   const off = Math.floor(Math.random() * band.length);
   return band.slice(off).concat(band.slice(0, off));
 }
 
-module.exports = { scoreDrink, rankDrinks, topBand, buildExplorationBand, coldStartBand, getDrinkById, learnFromBehavior };
+module.exports = {
+  scoreDrink,
+  rankDrinks,
+  topBand,
+  buildExplorationBand,
+  coldStartBand,
+  getDrinkById,
+  learnFromBehavior
+};

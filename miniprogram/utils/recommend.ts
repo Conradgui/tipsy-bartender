@@ -2,23 +2,27 @@
 //
 // 设计原则：
 // 1. 显式偏好为主干：心情/酒感/基酒/场景/酸甜/苦/酒体/易做/酒柜拥有度，多信号加权，归一化到 0-100。
-// 2. 行为反哺（埋点学习）：从本地行为埋点(调成/查看/划走)反推属性级偏好(基酒/心情/场景/酸甜/苦/酒体)，
-//    对"未直接互动但相似"的酒封顶加分(+12 cap)，让推荐"越用越懂你"且能泛化到新酒。
-//    —— Phase D 红线(禁止行为反哺)已于 2026-07-31 撤销：埋点存于端侧、打分亦端侧，零后端不构成障碍，
-//       且此前该红线属规划对产品意图的误读（用户一直要求埋点进入打分）。
+// 2. 行为反哺（埋点学习）：从本地行为埋点(调成/查看)反推属性级偏好。
+//    - 跨多杯聚合：遍历全部互动酒、按互动量加权，产出各基酒/心情/场景的亲和度向量(0..1)，支持"金酒+威士忌都爱"多重喜好；
+//    - 时间衰减：近期互动权重更高（基于每杯最后时间戳，半衰期 21 天）；
+//    - 对"未直接互动但相似"的酒封顶加分(+12 cap)，泛化到新酒；
+//    - 防信息茧房：buildExplorationBand 在偏好明显且带内全为已探索基酒时，注入 1 杯未探索基酒。
+//    埋点存于端侧、打分亦端侧，零后端；已预留全局模型接入点(telemetry-bridge)，未来云聚合时混合群体先验，不影响当前架构。
 // 3. 护栏（防噪声 / 防信息茧房）：
-//    - 活跃度地板：行为样本太少的酒(总互动<3)不纳入学习，防误点被放大。
+//    - 活跃度地板：累计加权互动 < AGG_FLOOR 不激活学习，防误点放大。
 //    - 封顶不反超：行为分仅作封顶加成(≤12)，不与显式偏好竞争，也不惩罚零历史的新用户。
-//    - 探索带保留：buildExplorationBand 默认 useBehavior=true，但"换一杯"仍在好酒里轮转，避免越推越窄。
+//    - 探索带保留：buildExplorationBand 默认 useBehavior=true，且强制掺入未探索基酒，避免越推越窄。
 // 4. 透明可解释：命中信号直接产出动态理由（含"你常喝…"行为理由），不足用酒品自带 reasons 补足。
 // 5. 冷启动无偏：无信号时跨基酒轮转 + 按天旋转，保证首屏多样性。
 //
 // 数据依赖（见 utils/drinks.ts Drink 接口）：
 //   moodTags / flavor(酸甜苦烈清爽) / baseSpirit / scenarios / requiredTools / difficulty / estimatedMinutes / reasons / recipe
 // 行为依赖：utils/behavior（BehaviorStore，端侧埋点）
+// 未来云聚合依赖：utils/telemetry-bridge（GlobalModel，端侧学习与之混合）
 
 import { DRINKS, Drink, getDrinkById } from './drinks';
 import { loadBehaviorStore } from './behavior';
+import type { GlobalModel } from './telemetry-bridge';
 
 export interface RecPrefs {
   mood?: string;                 // 放松 / 开心 / 热闹 / 安静
@@ -34,13 +38,17 @@ export interface RecPrefs {
 
 // 行为埋点反推的属性级偏好（区别于显式偏好：它来自"你实际调成/查看"的痕迹）
 export interface LearnedPrefs {
-  baseSpirit?: string;           // 你最常调成/查看的基酒
-  mood?: string;                 // 你最常处于的心情
-  scene?: string;                // 你最常处于的场景
+  baseSpirit?: string;           // 代表性基酒（亲和度最高者，向后兼容）
+  mood?: string;                 // 代表性心情
+  scene?: string;                // 代表性场景
   acidPref?: '偏酸' | '均衡' | '偏甜';
   bitterPref?: '不苦' | '微苦';
   bodyPref?: '清爽' | '醇和';
-  active: boolean;               // 是否达到活跃度地板（样本够才生效）
+  baseSpiritAffinity?: Record<string, number>; // 各基酒亲和度 0..1（多喜好核心）
+  moodAffinity?: Record<string, number>;       // 各心情亲和度 0..1
+  sceneAffinity?: Record<string, number>;      // 各场景亲和度 0..1
+  active: boolean;               // 是否达到活跃度地板（累计样本够才生效）
+  sampleSize: number;            // 参与学习的累计加权互动量（护栏用）
 }
 
 export interface RankedDrink {
@@ -69,13 +77,19 @@ interface Signal {
   reason: string;
 }
 
-// ── 行为反哺：从本地埋点反推属性级偏好（封顶加分 + 活跃度地板）──
-// 设计要点（详见文件头注释）：
-//  - 取你"调成/查看"最多的一杯酒，读取它的 基酒/心情/场景/酸甜/苦/酒体 作为你的隐性偏好；
-//  - 活跃度地板：该酒总互动(调成+查看) < ACTIVITY_FLOOR 时不生效，防误点噪声；
-//  - 不碰 swapAway（用户明确选择"忽略负反馈"，划走仅记录、不进减分）；
-//  - 返回 active=false 时，调用方须等显式信号，不强行用行为。
-const ACTIVITY_FLOOR = 3; // 至少 3 次互动才纳入学习
+// ── 行为反哺：从本地埋点反推属性级偏好（多杯聚合 + 时间衰减 + 封顶加分 + 活跃度地板）──
+const AGG_FLOOR = 5;                  // 累计加权互动 < 5 不激活学习（原为单杯 3，现改为累计）
+const RECENCY_HALF_LIFE_DAYS = 21;    // 时间衰减半衰期（天）
+const AFFINITY_THRESHOLD = 0.15;      // 归一化亲和度低于此不计为"喜好"（过滤 1 次误触）
+
+// 酒级时间衰减：近期(~1) → 旧互动衰减到 0.3 地板
+function recencyFactor(lastMadeAt: number, lastViewedAt: number): number {
+  const last = Math.max(lastMadeAt || 0, lastViewedAt || 0);
+  if (!last) return 0.5;
+  const ageDays = (Date.now() - last) / 86400000;
+  const f = Math.exp(-ageDays / RECENCY_HALF_LIFE_DAYS);
+  return Math.max(0.3, Math.min(1, f));
+}
 
 export function learnFromBehavior(): LearnedPrefs {
   let store: ReturnType<typeof loadBehaviorStore> | null = null;
@@ -84,45 +98,89 @@ export function learnFromBehavior(): LearnedPrefs {
   } catch (e) {
     store = null;
   }
-  if (!store) return { active: false };
+  if (!store) return { active: false, sampleSize: 0 };
 
   const stats = store.stats;
-  let bestId: string | null = null;
-  let bestCount = 0;
+  const baseTally: Record<string, number> = {};
+  const moodTally: Record<string, number> = {};
+  const sceneTally: Record<string, number> = {};
+  const acidVote = { sour: 0, sweet: 0, even: 0 };
+  const bitterVote = { none: 0, some: 0 };
+  const bodyVote = { light: 0, rich: 0 };
+  let sampleSize = 0;
+
+  // 遍历全部互动酒，按互动量(调成*2+查看) × 时间衰减 加权累加
   for (const id of Object.keys(stats)) {
     const s = stats[id];
-    const count = (s.makeCompleteCount || 0) + (s.detailViewCount || 0);
-    if (count > bestCount) {
-      bestCount = count;
-      bestId = id;
-    }
+    const made = s.makeCompleteCount || 0;
+    const viewed = s.detailViewCount || 0;
+    const count = made * 2 + viewed; // 调成权重高于查看
+    if (count <= 0) continue;
+    const d = getDrinkById(id);
+    if (!d) continue;
+    const w = count * recencyFactor(s.lastMadeAt, s.lastViewedAt);
+    sampleSize += w;
+    baseTally[d.baseSpirit] = (baseTally[d.baseSpirit] || 0) + w;
+    for (const m of (d.moodTags || [])) moodTally[m] = (moodTally[m] || 0) + w;
+    for (const sc of (d.scenarios || [])) sceneTally[sc] = (sceneTally[sc] || 0) + w;
+    // 酸甜走向（加权投票）
+    const sv = (d.flavor as any)['酸'] || 0;
+    const sw = (d.flavor as any)['甜'] || 0;
+    if (sv > sw) acidVote.sour += w;
+    else if (sw > sv) acidVote.sweet += w;
+    else acidVote.even += w;
+    // 苦
+    const bitter = (d.flavor as any)['苦'];
+    if (bitter === '弱') bitterVote.none += w;
+    else bitterVote.some += w;
+    // 酒体（清爽弱=醇和）
+    const fresh = (d.flavor as any)['清爽'];
+    if (fresh === '弱') bodyVote.rich += w;
+    else bodyVote.light += w;
   }
-  if (!bestId || bestCount < ACTIVITY_FLOOR) return { active: false };
 
-  const d = getDrinkById(bestId);
-  if (!d) return { active: false };
+  // 活跃度地板：累计加权样本量不足不激活
+  if (sampleSize < AGG_FLOOR) return { active: false, sampleSize: Math.round(sampleSize) };
 
-  // 酸甜走向：偏酸=酸>甜，偏甜=甜>酸，否则均衡
-  const sv = (d.flavor as any)['酸'];
-  const sw = (d.flavor as any)['甜'];
-  let acidPref: LearnedPrefs['acidPref'];
-  if (sv > sw) acidPref = '偏酸';
-  else if (sw > sv) acidPref = '偏甜';
-  else acidPref = '均衡';
+  // 归一化亲和度到 0..1（按最大值），保留 > 阈值的（过滤 1 次误触噪声）
+  const norm = (t: Record<string, number>): Record<string, number> => {
+    const max = Math.max(0, ...Object.values(t));
+    if (max <= 0) return {};
+    const out: Record<string, number> = {};
+    for (const k of Object.keys(t)) {
+      const v = t[k] / max;
+      if (v >= AFFINITY_THRESHOLD) out[k] = Math.round(v * 100) / 100;
+    }
+    return out;
+  };
+  const baseSpiritAffinity = norm(baseTally);
+  const moodAffinity = norm(moodTally);
+  const sceneAffinity = norm(sceneTally);
 
-  // 苦：弱=不苦，否则微苦（与显式 bitterPref 口径一致）
-  const bitterPref: LearnedPrefs['bitterPref'] = (d.flavor as any)['苦'] === '弱' ? '不苦' : '微苦';
-  // 酒体：清爽弱=醇和，否则清爽
-  const bodyPref: LearnedPrefs['bodyPref'] = (d.flavor as any)['清爽'] === '弱' ? '醇和' : '清爽';
+  const argmax = (t: Record<string, number>): string | undefined => {
+    let best: string | undefined;
+    let bv = -1;
+    for (const k of Object.keys(t)) if (t[k] > bv) { bv = t[k]; best = k; }
+    return best;
+  };
+  let acidPref: LearnedPrefs['acidPref'] = '均衡';
+  if (acidVote.sour > acidVote.sweet && acidVote.sour > acidVote.even) acidPref = '偏酸';
+  else if (acidVote.sweet > acidVote.sour && acidVote.sweet > acidVote.even) acidPref = '偏甜';
+  const bitterPref: LearnedPrefs['bitterPref'] = bitterVote.some >= bitterVote.none ? '微苦' : '不苦';
+  const bodyPref: LearnedPrefs['bodyPref'] = bodyVote.light >= bodyVote.rich ? '清爽' : '醇和';
 
   return {
-    baseSpirit: d.baseSpirit,
-    mood: (d.moodTags && d.moodTags[0]) || undefined,
-    scene: (d.scenarios && d.scenarios[0]) || undefined,
+    baseSpirit: argmax(baseTally),
+    mood: argmax(moodTally),
+    scene: argmax(sceneTally),
     acidPref,
     bitterPref,
     bodyPref,
-    active: true
+    baseSpiritAffinity,
+    moodAffinity,
+    sceneAffinity,
+    active: true,
+    sampleSize: Math.round(sampleSize)
   };
 }
 
@@ -237,9 +295,10 @@ function evaluate(d: Drink, prefs: RecPrefs): { earned: number; maxW: number; si
 
 // 单杯打分 + 理由合成
 // learned: 来自埋点的属性级偏好（可选，默认 undefined）。
+// globalModel: 未来 C 下发的全局模型（可选，默认 undefined）；本地恒为 undefined → 行为零变化。
 // 关键：行为分作为"显式分之上的封顶加成(≤12)"，NOT 参与归一化分母——
 //   这样无显式偏好时行为分最多 +12（诚实的软建议），有显式偏好时绝不反超（封顶）。
-export function scoreDrink(d: Drink, prefs: RecPrefs, learned?: LearnedPrefs): RankedDrink {
+export function scoreDrink(d: Drink, prefs: RecPrefs, learned?: LearnedPrefs, globalModel?: GlobalModel): RankedDrink {
   const { earned, maxW, signals } = evaluate(d, prefs);
   const score = maxW > 0 ? Math.round((earned / maxW) * 100) : 0;
 
@@ -247,31 +306,37 @@ export function scoreDrink(d: Drink, prefs: RecPrefs, learned?: LearnedPrefs): R
   let learnedHits = 0;
   let behaviorBonus = 0;
   if (learned && learned.active) {
-    if (learned.baseSpirit && d.baseSpirit === learned.baseSpirit) learnedHits++;
-    if (learned.mood && d.moodTags.indexOf(learned.mood) >= 0) learnedHits++;
-    if (learned.scene && d.scenarios.indexOf(learned.scene) >= 0) learnedHits++;
-    if (learned.acidPref) {
-      const ssv = FLAVOR_NUM[d.flavor.酸] || 1;
-      const ssw = FLAVOR_NUM[d.flavor.甜] || 1;
-      const hit =
-        (learned.acidPref === '偏酸' && ssv > ssw) ||
-        (learned.acidPref === '均衡' && ssv === ssw) ||
-        (learned.acidPref === '偏甜' && ssw > ssv);
+    // 基酒：任一对用户有亲和度(>阈值)的基酒命中即 +1（支持多重喜好，不只最爱的那一杯）
+    const aff = learned.baseSpiritAffinity;
+    if (
+      (aff && aff[d.baseSpirit] !== undefined && aff[d.baseSpirit] > AFFINITY_THRESHOLD) ||
+      (learned.baseSpirit && d.baseSpirit === learned.baseSpirit)
+    ) {
+      learnedHits++;
+    }
+    if (learned.moodAffinity) {
+      const hit = (d.moodTags || []).some((m) => (learned.moodAffinity![m] || 0) > AFFINITY_THRESHOLD);
       if (hit) learnedHits++;
     }
-    if (learned.bitterPref) {
-      const hit = learned.bitterPref === '不苦' ? d.flavor.苦 === '弱' : d.flavor.苦 !== '弱';
+    if (learned.sceneAffinity) {
+      const hit = (d.scenarios || []).some((sc) => (learned.sceneAffinity![sc] || 0) > AFFINITY_THRESHOLD);
       if (hit) learnedHits++;
     }
-    if (learned.bodyPref) {
-      const hit = learned.bodyPref === '清爽' ? d.flavor.清爽 !== '弱' : d.flavor.清爽 === '弱';
-      if (hit) learnedHits++;
-    }
+    // 注：酸/苦/酒体等连续口味维度不计入行为加成——它们是泛化口味、多数酒都满足，
+    // 计入会削弱最个人的"基酒/心情/场景"信号；口味维度由用户显式偏好(acidPref 等)路径处理。
     if (learnedHits > 0) {
       behaviorBonus = Math.min(BEHAVIOR_WEIGHT, learnedHits * 4);
     }
   }
-  const finalScore = Math.min(100, score + behaviorBonus);
+
+  // 全局模型（未来 C）：drinkPopularity 作小幅流行度加成(≤3)，不主导、本地恒为 null
+  let popularityBonus = 0;
+  let popVal = 0;
+  if (globalModel && globalModel.drinkPopularity) {
+    popVal = globalModel.drinkPopularity[d.id] || 0;
+    if (popVal > 0) popularityBonus = Math.min(3, Math.round(popVal * 3));
+  }
+  const finalScore = Math.min(100, score + behaviorBonus + popularityBonus);
 
   // 动态理由：命中信号优先；不足 3 条用酒品自带 reasons 补足（去重）；行为信号追加一条
   const reasons: string[] = [];
@@ -281,6 +346,9 @@ export function scoreDrink(d: Drink, prefs: RecPrefs, learned?: LearnedPrefs): R
   }
   if (behaviorBonus > 0 && reasons.length < 3) {
     reasons.push('你常喝这类，应该合你口味');
+  }
+  if (popularityBonus > 0 && reasons.length < 3 && popVal >= 0.5) {
+    reasons.push('这款很多人都爱喝');
   }
   for (const r of d.reasons) {
     if (reasons.length >= 3) break;
@@ -297,8 +365,8 @@ export function scoreDrink(d: Drink, prefs: RecPrefs, learned?: LearnedPrefs): R
 }
 
 // 全量排序（分数降序；同分按 id 稳定排序）
-export function rankDrinks(prefs: RecPrefs, learned?: LearnedPrefs): RankedDrink[] {
-  return DRINKS.map((d) => scoreDrink(d, prefs, learned)).sort((a, b) => {
+export function rankDrinks(prefs: RecPrefs, learned?: LearnedPrefs, globalModel?: GlobalModel): RankedDrink[] {
+  return DRINKS.map((d) => scoreDrink(d, prefs, learned, globalModel)).sort((a, b) => {
     if (b.score !== a.score) return b.score - a.score;
     return a.id < b.id ? -1 : 1;
   });
@@ -307,7 +375,7 @@ export function rankDrinks(prefs: RecPrefs, learned?: LearnedPrefs): RankedDrink
 // 冷启动多样带：跨基酒轮转 + 按天旋转起点，避免「永远先出 id 最前面的几杯」。
 // 返回 size 杯，每杯 score=0、reasons 取酒品自带的卖点（保证首屏有「为什么」可读）。
 // 冷启动不注入行为信号（learned 由活跃度地板把关，未达标时本就不参与）。
-function coldStartBand(size = 8): RankedDrink[] {
+function coldStartBand(size = 8, globalModel?: GlobalModel): RankedDrink[] {
   const bySpirit: Record<string, Drink[]> = {};
   for (const d of DRINKS) {
     (bySpirit[d.baseSpirit] = bySpirit[d.baseSpirit] || []).push(d);
@@ -328,13 +396,13 @@ function coldStartBand(size = 8): RankedDrink[] {
   // 按天旋转起点：不同日期首屏不雷同，且当天稳定（非每次刷新都变）
   const daySeed = Math.floor(Date.now() / 86400000) % Math.max(1, interleaved.length);
   const rotated = interleaved.slice(daySeed).concat(interleaved.slice(0, daySeed));
-  return rotated.map((d) => scoreDrink(d, {})).slice(0, Math.max(3, size));
+  return rotated.map((d) => scoreDrink(d, {}, undefined, globalModel)).slice(0, Math.max(3, size));
 }
 
 // 高分带：score 达阈值或在顶部 N 内；探索时在此带内轮转，保证「换一杯」始终是好酒
-export function topBand(prefs: RecPrefs, size = 8, learned?: LearnedPrefs): RankedDrink[] {
-  if (!hasSignal(prefs, learned)) return coldStartBand(size);
-  const ranked = rankDrinks(prefs, learned);
+export function topBand(prefs: RecPrefs, size = 8, learned?: LearnedPrefs, globalModel?: GlobalModel): RankedDrink[] {
+  if (!hasSignal(prefs, learned)) return coldStartBand(size, globalModel);
+  const ranked = rankDrinks(prefs, learned, globalModel);
   const top = ranked.length ? ranked[0].score : 0;
   const threshold = Math.max(40, Math.round(top * 0.7));
   let band = ranked.filter((r) => r.score >= threshold);
@@ -346,10 +414,33 @@ export function topBand(prefs: RecPrefs, size = 8, learned?: LearnedPrefs): Rank
 
 // 探索偏移：把高分带（或冷启动多样带）旋转一个随机起点，使「第一杯」也是带内一员而非永远第一。
 // useBehavior=true（默认）：自动从埋点反推属性级偏好并注入打分，让推荐随使用越变越准。
-export function buildExplorationBand(prefs: RecPrefs, size = 8, useBehavior = true): RankedDrink[] {
+// 防信息茧房：偏好明显且带内全为已探索基酒时，注入 1 杯未探索基酒（"换一杯"能碰到新口味）。
+export function buildExplorationBand(prefs: RecPrefs, size = 8, useBehavior = true, globalModel?: GlobalModel): RankedDrink[] {
   const learned = useBehavior ? learnFromBehavior() : undefined;
-  const band = topBand(prefs, size, learned);
+  let band = topBand(prefs, size, learned, globalModel);
   if (band.length <= 1) return band;
+
+  // 防信息茧房：偏好明显且带内全为已探索基酒时，注入 1 杯未探索基酒
+  if (learned && learned.active && learned.baseSpiritAffinity) {
+    const explored = new Set(Object.keys(learned.baseSpiritAffinity));
+    const allExplored = band.every((r) => {
+      const d = getDrinkById(r.id);
+      return d && explored.has(d.baseSpirit);
+    });
+    if (allExplored) {
+      const unexplored = DRINKS.filter((d) => !explored.has(d.baseSpirit));
+      if (unexplored.length) {
+        const pick = unexplored
+          .map((d) => scoreDrink(d, prefs, learned, globalModel))
+          .sort((a, b) => b.score - a.score)[0];
+        if (pick) {
+          const insertAt = 1 + Math.floor(Math.random() * (band.length - 1));
+          band = band.slice(0, insertAt).concat(pick, band.slice(insertAt));
+        }
+      }
+    }
+  }
+
   const off = Math.floor(Math.random() * band.length);
   return band.slice(off).concat(band.slice(0, off));
 }
