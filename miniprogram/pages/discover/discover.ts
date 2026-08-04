@@ -69,7 +69,7 @@ Page({
     recBandPtr: 0,
     collections: [] as { title: string; drinks: any[] }[],
     showIntro: false,
-    introTitle: '今晚的调酒师',
+    introTitle: '微醺的调酒师',
     introBody: '选一个今晚的状态，我帮你挑一杯合适的。',
     introCta: '开始',
     matchCopy: '今晚推荐',

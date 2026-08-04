@@ -2,7 +2,7 @@ Component({
   options: { addGlobalClass: true },
   properties: {
     visible: { type: Boolean, value: false },
-    title: { type: String, value: '今晚的调酒师' },
+    title: { type: String, value: '微醺的调酒师' },
     body: { type: String, value: '' },
     cta: { type: String, value: '开始' }
   },
