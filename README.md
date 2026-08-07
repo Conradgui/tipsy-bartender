@@ -1,6 +1,6 @@
-# 调酒灵感 · tonight-bartender
+# 微醺的调酒师 · tipsy-bartender
 
-[![License: AGPL-3.0](https://img.shields.io/github/license/Conradgui/tonight-bartender)](./LICENSE)
+[![License: AGPL-3.0](https://img.shields.io/github/license/Conradgui/tipsy-bartender)](./LICENSE)
 [![Platform: WeChat Mini Program](https://img.shields.io/badge/Platform-WeChat%20Mini%20Program-07C160)](https://mp.weixin.qq.com/)
 [![Built with: 原生 WXML/WXSS/JS](https://img.shields.io/badge/Built%20with-%E5%8E%9F%E7%94%9F%20WXML%2FWXSS%2FJS-576B95)](https://developers.weixin.qq.com/miniprogram/dev/framework/)
 ![Backend: Zero (offline)](https://img.shields.io/badge/Backend-Zero%20(offline)-brightgreen)
@@ -14,6 +14,7 @@
 
 - [一、项目简介](#一项目简介)
 - [二、功能特性](#二功能特性)
+- [界面预览](#界面预览)
 - [三、技术架构](#三技术架构)
   - [3.1 系统架构总览（Mermaid）](#31-系统架构总览mermaid)
   - [3.2 推荐引擎管线（Mermaid）](#32-推荐引擎管线mermaid)
@@ -44,6 +45,20 @@
 - **端侧纯算法推荐**：多信号加权（心情 / 口感 / 基酒 / 场景 / 酸甜苦 / 易得 / 拥有度）+ 冷启动轮转，零后端零联网。
 - **深色主题 + 零位图**：程序化 Hero 与杯型，规避包体与版权风险；贴合酒饮品类氛围。
 - **点对点分享（规划中）**：网易云式单酒 / 酒单卡片，个人主体即可（公开社区需企业主体）。
+
+---
+
+## 界面预览
+
+| 发现页 | 详情页 | 筛选页 |
+|:---:|:---:|:---:|
+| ![发现页](scripts/preview/discover.main.png) | ![详情页](scripts/preview/detail.main.png) | ![筛选页](scripts/preview/filter.main.png) |
+
+| 酒库 | 酒柜 | 采购清单 |
+|:---:|:---:|:---:|
+| ![酒库](scripts/preview/library.main.png) | ![酒柜](scripts/preview/favorites.hasfav.png) | ![采购清单](scripts/preview/shopping.main.png) |
+
+> 截图为深色主题下的页面预览。实际使用中首启 Overlay 会展示「微醺的调酒师」人设。
 
 ---
 
@@ -203,7 +218,7 @@ flowchart LR
 ## 六、设计思路
 
 - **以酒柜为核心主轴**：不是把酒柜当附加 toggle，而是用"拥有度"驱动推荐分层与采购闭环。
-- **消费级工艺基线 + 调酒师人设**：首启 Overlay 设定人设「今晚的调酒师」（去 AI 措辞以规避审核口径）；Voice 专业克制有温度、第二人称、建议非判定。
+- **消费级工艺基线 + 调酒师人设**：首启 Overlay 设定人设「微醺的调酒师」（去 AI 措辞以规避审核口径）；Voice 专业克制有温度、第二人称、建议非判定。
 - **Zero Asset**：全程序化 Hero 与杯型，零位图，规避包体与版权风险。
 - **深色主题默认**：掩盖 UI / 动效短板，且贴合酒饮品类氛围。
 
