@@ -50,13 +50,36 @@
 
 ## 界面预览
 
-| 发现页 | 详情页 | 筛选页 |
-|:---:|:---:|:---:|
-| ![发现页](scripts/preview/discover.main.png) | ![详情页](scripts/preview/detail.main.png) | ![筛选页](scripts/preview/filter.main.png) |
-
-| 酒库 | 酒柜 | 采购清单 |
-|:---:|:---:|:---:|
-| ![酒库](scripts/preview/library.main.png) | ![酒柜](scripts/preview/favorites.hasfav.png) | ![采购清单](scripts/preview/shopping.main.png) |
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="scripts/preview/discover.main.png" alt="发现页" width="280" /><br>
+      <b>发现页</b>
+    </td>
+    <td align="center" width="33%">
+      <img src="scripts/preview/detail.main.png" alt="详情页" width="280" /><br>
+      <b>详情页</b>
+    </td>
+    <td align="center" width="33%">
+      <img src="scripts/preview/filter.main.png" alt="筛选页" width="280" /><br>
+      <b>筛选页</b>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <img src="scripts/preview/library.main.png" alt="酒库" width="280" /><br>
+      <b>酒库</b>
+    </td>
+    <td align="center" width="33%">
+      <img src="scripts/preview/favorites.hasfav.png" alt="酒柜" width="280" /><br>
+      <b>酒柜</b>
+    </td>
+    <td align="center" width="33%">
+      <img src="scripts/preview/shopping.main.png" alt="采购清单" width="280" /><br>
+      <b>采购清单</b>
+    </td>
+  </tr>
+</table>
 
 > 截图为深色主题下的页面预览。实际使用中首启 Overlay 会展示「微醺的调酒师」人设。
 
