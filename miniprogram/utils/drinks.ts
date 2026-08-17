@@ -23,6 +23,7 @@ export interface Drink {
   baseSpirit: string;        // 基酒（用于筛选 / 资料库按基酒挑）
   glass: GlassType;          // 杯型 → Mini Drink Visual
   liquid: string;            // LIQUID key
+  visual: string;            // SVG 资产包内路径（如 /assets/cocktails/xx.svg），空串则回落 liquid 渐变
   moodTags: string[];        // 心情（发现页快捷）
   quickFacts: string[];      // ≤3
   summary: string;           // Bartender 推荐语（Above-the-Fold）

@@ -9,6 +9,11 @@
   justify-content: flex-end;
 }
 
+/* SVG 资产（透明底），尺寸由 size property 控制（style 绑定），padding-top 让杯子视觉重心下沉 */
+.mdv__svg {
+  display: block;
+}
+
 /* 杯体：半透玻璃感 + 浅描边 */
 .mdv__glass {
   position: relative;

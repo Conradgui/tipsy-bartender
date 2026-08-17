@@ -33,8 +33,7 @@
       <text class="cabinet-toggle__label">按我的酒柜推荐</text>
     </view>
 
-    <!-- 推荐区 -->
-    <view class="section-label t-meta">为你挑的</view>
+    <!-- 推荐区（无 section label，卡片紧贴上方内容） -->
     <view wx:if="{{thinking}}" class="rec-thinking">为你挑一杯…</view>
     <view class="rec-card card" data-id="{{rec.id}}" bindtap="onOpenDrink">
       <view class="rec-top">
@@ -42,10 +41,12 @@
         <match-badge text="{{matchCopy}}"></match-badge>
       </view>
       <view class="rec-name t-h2">{{rec.name}}</view>
-      <view class="cat-pill">{{rec.category}}</view>
       <view class="rec-summary t-body">{{rec.summary}}</view>
       <view wx:if="{{rec.reasons.length}}" class="rec-reasons">
-        <view class="rec-reasons__label t-meta">为什么推荐这杯</view>
+        <view class="rec-reasons__header">
+          <view class="rec-reasons__label t-meta">为什么推荐这杯</view>
+          <view class="cat-pill">{{rec.category}}</view>
+        </view>
         <view wx:for="{{rec.reasons}}" wx:key="index" wx:if="{{index < 2}}" class="rec-reason">· {{item}}</view>
       </view>
       <view class="rec-actions">

@@ -253,7 +253,19 @@
         "colorHex":      { "type": ["string", "null"], "pattern": "^#([0-9a-fA-F]{6})$" },
         "quickFacts":    { "type": ["array", "null"], "maxItems": 3, "items": { "type": "string" }, "description": "Presentation Content ONLY。由结构化事实生成，不得反充事实源。" },
         "servingTempC":  { "type": ["integer", "null"] },
-        "glassVolumeMl": { "type": ["integer", "null"] }
+        "glassVolumeMl": { "type": ["integer", "null"] },
+        "visual": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["assetPath"],
+          "description": "Tier-2 · SVG 视觉资产引用（本地文件相对路径）。存在时 Adapter 优先渲染 visual.assetPath，否则回落 liquid 渐变。",
+          "properties": {
+            "assetPath":    { "type": "string", "minLength": 1, "description": "SVG 本地文件包内路径（如 /assets/cocktails/cocktail_07_negroni.svg），WXML <image> 直接引用。" },
+            "sourceBatch":  { "type": "string", "description": "来源 batch 编号（如 01），用于追溯/重做定位。" },
+            "sourceSlot":   { "type": "string", "description": "来源格位（如 r1c1）。" },
+            "generatedAt":  { "type": "string", "description": "生成日期（YYYY-MM-DD）。" }
+          }
+        }
       }
     },
 

@@ -105,6 +105,7 @@ Page({
       glass: d.glass,
       c1: g.c1,
       c2: g.c2,
+      visual: d.visual || '',
       fav: isFavorite(d.id),
       matchCopy: pickMatchCopy({ made: getMakeCompleteCount(d.id) }),
       madeLine: (() => { const m = getMakeCompleteCount(d.id); return m >= 1 ? `已调 ${m} 次` : ''; })(),

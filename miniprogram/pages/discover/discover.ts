@@ -6,6 +6,7 @@ import { recordEvent, getMakeCompleteCount, pickMatchCopy, isColdUser } from '..
 import { setContext, getContext, consumePendingReroll } from '../../utils/context-store';
 import { buildExplorationBand, RankedDrink } from '../../utils/recommend';
 import { collectHaveIngredients } from '../../utils/buying-analysis';
+import { setTabBarHidden } from '../../utils/ui-bus';
 
 interface RecVM {
   id: string;
@@ -184,6 +185,7 @@ Page({
   // Hero B+：点 Hero → 打开 Quick Preference Sheet（Mood + Feel 轻量引导），不再直接跳 Filter
   onOpenQuickPref() {
     const ctx = getContext();
+    setTabBarHidden(true); // 隐藏自定义 tabBar，避免其压在 QP 弹层之上造成叠层遮挡
     this.setData({
       showQuickPref: true,
       qpMood: ctx.mood || '',
@@ -201,6 +203,7 @@ Page({
     this.setData({ qpFeel: this.data.qpFeel === feel ? '' : feel });
   },
   onQpClose() {
+    setTabBarHidden(false);
     this.setData({ showQuickPref: false, qpMood: '', qpFeel: '' });
   },
 
@@ -215,6 +218,7 @@ Page({
     if (mood) {
       recordEvent({ type: 'mood_select', mood, feel: feel || undefined, source: 'discover' });
     }
+    setTabBarHidden(false);
     this.setData({ showQuickPref: false, selectedMood: mood || '' });
     const first = this.rebuildBand(mood, feel);
     this.applyRec(first, true);
@@ -222,6 +226,7 @@ Page({
 
   // 直接推荐（Warm 用户跳过两问；复用当前 context.mood）
   onQpSkip() {
+    setTabBarHidden(false);
     this.setData({ showQuickPref: false, qpMood: '', qpFeel: '' });
     const first = this.rebuildBand(getContext().mood, getContext().feel);
     this.applyRec(first, false);

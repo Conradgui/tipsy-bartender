@@ -20,9 +20,8 @@
 /* 程序化 Hero */
 .hero {
   position: relative;
-  height: 42vh;
-  max-height: 420rpx;
-  min-height: 300rpx;
+  height: 42vh; /* 兜底：旧基础库不支持 clamp 时回退为纯比例 */
+  height: clamp(280px, 42vh, 360px); /* 介于「纯比例」与「绝对尺寸」之间：小屏封底 280px、大屏封顶 360px */
   margin: 0 -31rpx 8rpx;
   background: radial-gradient(120% 90% at 50% 20%, var(--amber-tint) 0%, var(--amber-tint-2) 50%, rgba(243,240,234,0) 100%);
   display: flex;
@@ -30,28 +29,17 @@
   justify-content: center;
   overflow: hidden;
 }
-.hero__glow {
-  position: absolute;
-  width: 460rpx;
-  height: 460rpx;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255,255,255,0.7), rgba(255,255,255,0) 70%);
-  top: -80rpx;
-}
 .hero__glass {
   position: relative;
   background: linear-gradient(160deg, var(--c1), var(--c2));
   border: 2rpx solid rgba(255,255,255,0.22);
   box-shadow: inset 0 6rpx 20rpx rgba(255,255,255,0.25);
   overflow: hidden;
-  animation: hero-float 5s ease-in-out infinite;
 }
-@keyframes hero-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12rpx); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero__glass { animation: none; }
+.hero__svg {
+  position: relative;
+  width: 320rpx;
+  height: 320rpx;
 }
 .hero__glass::after {
   content: '';
@@ -131,12 +119,13 @@
 .summary-card {
   background: var(--cream);
   border-radius: 28rpx;
-  padding: 31rpx;
-  margin-bottom: 23rpx;
+  padding: 36rpx 38rpx;
+  margin-bottom: 27rpx;
 }
 .summary-text {
   color: var(--ink);
-  line-height: 1.6;
+  line-height: 1.75;
+  letter-spacing: 0.5rpx;
 }
 /* 下滑提示 */
 .scroll-hint {
@@ -165,7 +154,8 @@
 .reason__text {
   flex: 1;
   color: var(--ink);
-  line-height: 1.6;
+  line-height: 1.7;
+  letter-spacing: 0.5rpx;
 }
 
 /* 风味横条 */
@@ -269,7 +259,8 @@
 
 .story, .alt {
   color: var(--sub);
-  line-height: 1.7;
+  line-height: 1.8;
+  letter-spacing: 0.3rpx;
 }
 .alt {
   margin-bottom: 8rpx;
@@ -290,15 +281,57 @@
   z-index: 100;
 }
 .sticky-main {
-  flex: 1;
-  height: 88rpx;
+  flex: 3;
+  height: 96rpx;
+  min-width: 0;
 }
 .sticky-sub {
-  width: 200rpx;
-  height: 88rpx;
+  flex: 1;
+  height: 96rpx;
+  min-width: 0;
+}
+/* 分享按钮：微信风格弯箭头，flex 权重 0.7（三栏最小） */
+.btn-share {
+  flex: 0.7;
+  height: 96rpx;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  position: relative;
+  border-radius: 50%;
+  transition: background 0.15s;
+}
+.btn-share:active {
+  background: rgba(255, 255, 255, 0.06);
+}
+.btn-share::after {
+  display: none;
+}
+.btn-share::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44rpx;
+  height: 44rpx;
+  transform: translate(-50%, -50%);
+  /* 简洁弯箭头：从左下弧向右上，与参考图一致 */
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 16c1.3-4.4 4.8-7.5 9-8V3l7 6-7 6v-5c-3 .3-5.5 2.2-6.5 5'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 16c1.3-4.4 4.8-7.5 9-8V3l7 6-7 6v-5c-3 .3-5.5 2.2-6.5 5'/%3E%3C/svg%3E");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  background-color: var(--ink);
+}
+.btn-share::after {
+  display: none;
 }
 .cta-spacer {
-  height: calc(120rpx + env(safe-area-inset-bottom));
+  /* 从 128rpx 加到 240rpx：让 bounce 拉出的空白 = 内容末尾 + ≈10 行缓冲，自然弹性而非过滚 */
+  height: calc(240rpx + env(safe-area-inset-bottom));
 }
 
 /* 完成卡片（制作流程末态，显式收藏） */
@@ -373,7 +406,7 @@
   gap: 16rpx;
 }
 .btn-ghost {
-  height: 88rpx;
+  height: 96rpx;
   display: flex;
   align-items: center;
   justify-content: center;

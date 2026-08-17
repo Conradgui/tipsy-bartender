@@ -4,5 +4,6 @@
     "mini-drink-visual": "/components/mini-drink-visual/mini-drink-visual",
     "chip": "/components/chip/chip"
   },
-  "navigationStyle": "custom"
+  "navigationStyle": "custom",
+  "backgroundColor": "#14181A"
 }

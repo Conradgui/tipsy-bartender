@@ -1,5 +1,9 @@
+/* 硬边界：锁定视口高度，内容绝不溢出到 tabBar 下方 */
 .shell {
-  min-height: 100vh;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
 .nav {
@@ -48,13 +52,25 @@
   padding-top: var(--page-top);
 }
 
+/* tab 页滚动容器：flex:1 吸收余量 + min-height:0 抵消 flex+overflow 滚动高度 bug */
 .body--tab {
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   padding-bottom: calc(var(--tabbar-height) + env(safe-area-inset-bottom));
-  min-height: calc(100vh - var(--page-top));
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .body--detail {
+  min-height: calc(100vh - var(--page-top));
   padding-bottom: calc(env(safe-area-inset-bottom) + 120rpx);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  /* 兜底：旧版本微信可能识别 overscroll-behavior */
+  overscroll-behavior: contain;
+  overscroll-behavior-y: contain;
+  /* 关键：给 body 显式背景色，让 iOS bounce 露出的空白跟页面底色一致，避免「黑底断层」 */
+  background-color: var(--cream);
 }

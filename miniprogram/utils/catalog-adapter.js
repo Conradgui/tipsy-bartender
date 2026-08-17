@@ -100,6 +100,7 @@ function adaptDrink(d, ingredientNames) {
     baseSpirit: BASE_SPIRIT_LABEL[cls.primaryBaseSpirit] || cls.primaryBaseSpirit,
     glass: cls.glass,
     liquid: liquid,
+    visual: (pres.visual && pres.visual.assetPath) ? pres.visual.assetPath : '',
     moodTags: (reco.desiredStates || []).map(function (s) { return MOOD_LABEL[s]; }).filter(Boolean),
     quickFacts: pres.quickFacts || [],
     summary: content.summary,

@@ -5,5 +5,6 @@
     "match-badge": "/components/match-badge/match-badge",
     "prep-sheet": "/components/prep-sheet/prep-sheet"
   },
-  "navigationStyle": "custom"
+  "navigationStyle": "custom",
+  "backgroundColor": "#14181A"
 }

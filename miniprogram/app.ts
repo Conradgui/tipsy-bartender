@@ -8,6 +8,13 @@ App({
   },
 
   onLaunch() {
+    // 消除切页时的白屏闪：将 WebView 背景设为深色（与主题一致）；
+    // 旧基础库不支持该 API 时忽略，页面 .json 的 backgroundColor 仍提供兜底
+    try {
+      wx.setBackgroundColor({ backgroundColor: '#14181A' });
+    } catch (e) {
+      // ignore
+    }
     // 读取已收藏列表
     try {
       const fav = wx.getStorageSync('favorites');

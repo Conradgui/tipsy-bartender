@@ -41,7 +41,7 @@
   bottom: calc(var(--tabbar-height) + env(safe-area-inset-bottom));
   padding: 16rpx 31rpx;
   background: var(--cream);
-  z-index: 100;
+  z-index: 200; /* 高于自定义 tabBar(100)，避免入场时被遮挡 */
 }
 .cta-btn {
   width: 100%;

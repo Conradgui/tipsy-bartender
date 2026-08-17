@@ -7,6 +7,13 @@ App({
         favorites: []
     },
     onLaunch() {
+        // 消除切页时的白屏闪：将 WebView 背景设为深色（与主题一致）
+        try {
+            wx.setBackgroundColor({ backgroundColor: '#14181A' });
+        }
+        catch (e) {
+            // ignore
+        }
         // 读取已收藏列表
         try {
             const fav = wx.getStorageSync('favorites');

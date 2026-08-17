@@ -108,7 +108,7 @@ button, .btn-primary, .btn-secondary, .chip, .mc-chip, .tab__label, .mood__label
   font-weight: 600;
 }
 
-/* 主按钮（实心 Amber + Ink） */
+/* 主按钮（实心 Amber + Ink + 立体阴影） */
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -119,38 +119,57 @@ button, .btn-primary, .btn-secondary, .chip, .mc-chip, .tab__label, .mood__label
   font-weight: 600;
   font-size: 30rpx;
   border-radius: var(--radius-btn);
-  border: none;
+  border: 1rpx solid rgba(0,0,0,0.18);
   line-height: 1;
-  box-shadow: var(--shadow-btn);
+  box-shadow: 0 4rpx 14rpx rgba(217, 139, 43, 0.35), 0 1rpx 0 rgba(255,255,255,0.08) inset;
   transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
 }
 .btn-primary::after { border: none; }
 .btn-primary:active {
   transform: scale(var(--press-scale));
   filter: brightness(0.95);
-  box-shadow: 0 4rpx 10rpx rgba(217, 139, 43, 0.28);
+  box-shadow: 0 2rpx 6rpx rgba(217, 139, 43, 0.42), 0 1rpx 0 rgba(255,255,255,0.08) inset;
 }
 
-/* 次按钮（白底 + 描边） */
+/* 次按钮（深色主题优化：亮一档表面色 + 加粗描边 + 立体阴影，让边界「浮起来」） */
 .btn-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: 20rpx 40rpx;
-  background: var(--white);
-  color: var(--sub);
+  background: var(--border);            /* #3A4145，比 sticky-cta 底 #2C3136 亮一档，有真实色差 */
+  color: var(--ink);
   font-weight: 600;
   font-size: 30rpx;
   border-radius: var(--radius-btn);
-  border: 1rpx solid var(--border);
+  border: 2rpx solid var(--border-strong);  /* 加粗描边，与背景同色但更亮 */
   line-height: 1;
-  transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+  box-shadow: 0 3rpx 10rpx rgba(0,0,0,0.32), 0 1rpx 0 rgba(255,255,255,0.05) inset;
+  transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
 }
 .btn-secondary::after { border: none; }
 .btn-secondary:active {
   transform: scale(var(--press-scale));
-  background: var(--neutral-tint);
-  border-color: var(--neutral-line);
+  background: var(--border-strong);
+  box-shadow: 0 1rpx 4rpx rgba(0,0,0,0.4), 0 1rpx 0 rgba(255,255,255,0.05) inset;
+}
+
+/* 文本按钮（无背景无边框，纯文字，用于次级操作如"换一杯"） */
+.btn-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16rpx;
+  color: var(--sub);
+  font-weight: 600;
+  font-size: 28rpx;
+  line-height: 1;
+  background: transparent;
+  border: none;
+}
+.btn-text::after { border: none; }
+.btn-text:active {
+  opacity: 0.65;
 }
 
 /* 内容强调色（Teal）链接 */
@@ -159,8 +178,11 @@ button, .btn-primary, .btn-secondary, .chip, .mc-chip, .tab__label, .mood__label
 /* 安全区适配 */
 .safe-bottom { padding-bottom: calc(env(safe-area-inset-bottom) + 0rpx); }
 
-/* 通用页面容器（顶栏安全区由 page-shell 组件统一提供，见 components/page-shell） */
+/* 通用页面容器（顶栏安全区由 page-shell 组件统一提供，见 components/page-shell）
+   作为 page-shell .body(flex 列) 的唯一子项：flex:1 填满容器、min-height:0 抵消旧版
+   min-height:100vh 造成的「内容不足一屏仍幻影滚动」；水平内边距保留。 */
 .page {
-  min-height: 100vh;
+  flex: 1;
+  min-height: 0;
   padding: 0 31rpx;
 }

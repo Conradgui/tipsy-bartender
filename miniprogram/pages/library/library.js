@@ -13,6 +13,7 @@ function drinkVM(d) {
         glass: d.glass,
         c1: g.c1,
         c2: g.c2,
+        visual: d.visual || '',
         baseSpirit: d.baseSpirit
     };
 }

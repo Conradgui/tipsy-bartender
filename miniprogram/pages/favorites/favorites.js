@@ -7,7 +7,7 @@ const behavior_1 = require("../../utils/behavior");
 function drinkVM(d) {
     const g = tokens_1.LIQUID[d.liquid];
     const made = (0, behavior_1.getMakeCompleteCount)(d.id);
-    return { id: d.id, name: d.name, glass: d.glass, c1: g.c1, c2: g.c2, madeText: made >= 1 ? `已调 ${made} 次` : '' };
+    return { id: d.id, name: d.name, glass: d.glass, c1: g.c1, c2: g.c2, visual: d.visual || '', madeText: made >= 1 ? `已调 ${made} 次` : '' };
 }
 Page({
     data: {

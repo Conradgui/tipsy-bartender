@@ -3,6 +3,7 @@
   display: flex;
   flex-direction: column;
   flex: 1;
+  min-height: 0; /* 关键：允许 flex 子项收缩，将滚动权交还给 .body--tab 的 overflow-y:auto */
 }
 
 .hero-head {
@@ -125,6 +126,7 @@
 .rec-card {
   padding: 28rpx 26rpx;
   margin-bottom: 28rpx;
+  flex-shrink: 0;             /* 阻断 .card{overflow:hidden} 触发的 flex 最小高度归零——否则 actions 行会被压掉 */
 }
 .rec-top {
   display: flex;
@@ -133,17 +135,18 @@
   margin-bottom: 16rpx;
 }
 .rec-name {
-  margin-bottom: 14rpx;
+  margin-bottom: 16rpx;
 }
+/* 分类 pill 内嵌到理由块标题右侧（节省垂直空间） */
 .cat-pill {
-  display: inline-block;
+  display: inline-flex;
   background: var(--teal-tint);
   color: var(--teal);
   font-size: 22rpx;
   font-weight: 600;
   padding: 6rpx 18rpx;
   border-radius: 999rpx;
-  margin-bottom: 18rpx;
+  flex-shrink: 0;
 }
 .rec-summary {
   color: var(--sub);
@@ -153,6 +156,7 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
+  min-height: 3.2em; /* 预留 2 行高度：短摘要（1 行）自动空一行，保持卡片高度一致、不稀释文案 */
 }
 /* 算法可见：推荐理由块 */
 .rec-reasons {
@@ -161,10 +165,15 @@
   padding: 22rpx 27rpx;
   margin-bottom: 26rpx;
 }
+.rec-reasons__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
 .rec-reasons__label {
   color: var(--amber-ink);
   font-weight: 600;
-  margin-bottom: 12rpx;
 }
 .rec-reason {
   font-size: 26rpx;
@@ -299,12 +308,12 @@
   background: var(--neutral-tint);
   border: 1rpx solid var(--border);
   border-radius: 999rpx;
-  padding: 16rpx 26rpx;
-  font-size: 26rpx;
+  padding: 20rpx 32rpx;
+  font-size: 28rpx;
   color: var(--sub);
 }
 .qp-chip--feel {
-  padding: 18rpx 34rpx;
+  padding: 22rpx 40rpx;
 }
 .qp-chip__emoji {
   font-size: 30rpx;
@@ -322,7 +331,7 @@
   margin-top: 18rpx;
 }
 .qp-skip {
-  height: 84rpx;
+  height: 96rpx;
   display: flex;
   align-items: center;
   font-size: 28rpx;
@@ -332,7 +341,7 @@
 }
 .qp-confirm {
   flex: 1;
-  height: 84rpx;
+  height: 96rpx;
   margin-left: 24rpx;
   display: flex;
   align-items: center;

@@ -1,6 +1,6 @@
 module.exports = {
   "schemaVersion": 1,
-  "catalogVersion": "2026-07-21",
+  "catalogVersion": "2026-08-13",
   "drinks": [
     {
       "identity": {
@@ -114,10 +114,16 @@ module.exports = {
           "威士忌柠檬经典酸甜"
         ],
         "servingTempC": 4,
-        "glassVolumeMl": null
+        "glassVolumeMl": null,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_01_whiskey_sour.svg",
+          "sourceBatch": "04",
+          "sourceSlot": "r1c1",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
-        "summary": "威士忌的醇厚被柠檬的酸感托住，酸甜利落又带绵密泡沫——经典酸酒，永不出错的一杯。",
+        "summary": "威士忌被柠檬酸感托住，酸甜利落带绵密泡沫——经典不出错。",
         "reasons": [
           {
             "text": "威士忌的醇厚被柠檬酸感托住，喝起来利落不黏。",
@@ -241,7 +247,13 @@ module.exports = {
           "清爽微苦气泡"
         ],
         "servingTempC": null,
-        "glassVolumeMl": null
+        "glassVolumeMl": null,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_37_gin_tonic.svg",
+          "sourceBatch": "06",
+          "sourceSlot": "r1c1",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "气泡在舌尖跳，柑橘香慢慢散开——很适合今晚的轻松场子。",
@@ -390,7 +402,13 @@ module.exports = {
           "约 10% ABV"
         ],
         "servingTempC": null,
-        "glassVolumeMl": null
+        "glassVolumeMl": null,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_02_mojito.svg",
+          "sourceBatch": "05",
+          "sourceSlot": "r1c1",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "薄荷和青柠在气泡里打转，第一口就降温了。",
@@ -531,7 +549,13 @@ module.exports = {
           "优雅"
         ],
         "servingTempC": null,
-        "glassVolumeMl": null
+        "glassVolumeMl": null,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_03_cosmopolitan.svg",
+          "sourceBatch": "02",
+          "sourceSlot": "r1c4",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "粉色的酒，酸得很克制，尾韵一点点橙香。",
@@ -670,10 +694,16 @@ module.exports = {
           "适合慢饮细品"
         ],
         "servingTempC": 2,
-        "glassVolumeMl": null
+        "glassVolumeMl": null,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_04_old_fashioned.svg",
+          "sourceBatch": "04",
+          "sourceSlot": "r1c2",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
-        "summary": "一块大冰慢慢融，威士忌的甜与苦在杯里缓缓展开——极简到只靠基酒说话的一杯。",
+        "summary": "一块大冰慢慢融，威士忌的甜与苦在杯里缓缓展开——极简一杯。",
         "reasons": [
           {
             "text": "糖块与苦精把威士忌的圆润勾出来，喝的是基酒本身。",
@@ -812,7 +842,13 @@ module.exports = {
           "柠檬酸香"
         ],
         "servingTempC": 4,
-        "glassVolumeMl": 300
+        "glassVolumeMl": 300,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_38_tom_collins.svg",
+          "sourceBatch": "06",
+          "sourceSlot": "r1c2",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "像一杯会微醺的柠檬苏打，夏天喝很开胃。",
@@ -933,7 +969,13 @@ module.exports = {
           "气泡长饮"
         ],
         "servingTempC": null,
-        "glassVolumeMl": 240
+        "glassVolumeMl": 240,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_39_whisky_highball.svg",
+          "sourceBatch": "06",
+          "sourceSlot": "r1c3",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "威士忌与气泡水在杯里相遇，清爽、利落、零负担——最诚实的一杯。",
@@ -1063,7 +1105,13 @@ module.exports = {
           "酸甜柔和"
         ],
         "servingTempC": null,
-        "glassVolumeMl": null
+        "glassVolumeMl": null,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_40_sake_sour.svg",
+          "sourceBatch": "03",
+          "sourceSlot": "r2c4",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "清酒的米香被柠檬轻轻一提，尾韵干净得像叹了口气。",
@@ -1203,7 +1251,13 @@ module.exports = {
           "盐边微咸"
         ],
         "servingTempC": null,
-        "glassVolumeMl": null
+        "glassVolumeMl": null,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_05_margarita.svg",
+          "sourceBatch": "01",
+          "sourceSlot": "r1c3",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "龙舌兰被青柠一提，盐边在唇边轻轻一闪——明亮、直接、有点俏皮。",
@@ -1342,7 +1396,13 @@ module.exports = {
           "低酒精清爽"
         ],
         "servingTempC": null,
-        "glassVolumeMl": null
+        "glassVolumeMl": null,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_06_paloma.svg",
+          "sourceBatch": "05",
+          "sourceSlot": "r1c2",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "西柚气泡托着龙舌兰，一口下去像正午拉开窗帘。",
@@ -1473,7 +1533,13 @@ module.exports = {
           "苦香主导"
         ],
         "servingTempC": null,
-        "glassVolumeMl": null
+        "glassVolumeMl": null,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_07_negroni.svg",
+          "sourceBatch": "01",
+          "sourceSlot": "r1c1",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "金酒、金巴利、味美思各一等份——苦得坦荡，是成年人的开胃序曲。",
@@ -1603,7 +1669,13 @@ module.exports = {
           "醇厚甜润"
         ],
         "servingTempC": null,
-        "glassVolumeMl": null
+        "glassVolumeMl": null,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_08_manhattan.svg",
+          "sourceBatch": "02",
+          "sourceSlot": "r1c1",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "威士忌与红味美思在冰里慢慢抱团，出来是一杯沉稳的甜。",
@@ -1733,7 +1805,13 @@ module.exports = {
           "清爽酸酒"
         ],
         "servingTempC": null,
-        "glassVolumeMl": null
+        "glassVolumeMl": null,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_09_daiquiri.svg",
+          "sourceBatch": "02",
+          "sourceSlot": "r1c2",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "三样东西、十秒摇晃——戴吉利把朗姆的甜和青柠的利落收进一只小杯。",
@@ -1863,7 +1941,13 @@ module.exports = {
           "无需工具"
         ],
         "servingTempC": null,
-        "glassVolumeMl": null
+        "glassVolumeMl": null,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_10_moscow_mule.svg",
+          "sourceBatch": "01",
+          "sourceSlot": "r2c1",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "伏特加遇上姜汁汽水，气泡里窜出一点辣——简单，却让人想再来一口。",
@@ -2021,7 +2105,13 @@ module.exports = {
           "热带果香"
         ],
         "servingTempC": null,
-        "glassVolumeMl": null
+        "glassVolumeMl": null,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_11_mai_tai.svg",
+          "sourceBatch": "04",
+          "sourceSlot": "r2c4",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "朗姆、杏仁糖浆和青柠在碎冰里撞出一座小岛——迈泰是热带的代名词。",
@@ -2152,7 +2242,13 @@ module.exports = {
           "干爽雅致"
         ],
         "servingTempC": null,
-        "glassVolumeMl": null
+        "glassVolumeMl": null,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_41_saketini.svg",
+          "sourceBatch": "03",
+          "sourceSlot": "r2c2",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "清酒悄悄换掉了部分金酒，马天尼多了一层米的温柔——克制，但更有余味。",
@@ -2273,7 +2369,13 @@ module.exports = {
           "伏特加基底"
         ],
         "servingTempC": null,
-        "glassVolumeMl": null
+        "glassVolumeMl": null,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_42_vodka_martini.svg",
+          "sourceBatch": "03",
+          "sourceSlot": "r2c1",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "两样东西、一勺搅拌——伏特加马天尼把「少即是多」做到了底。",
@@ -2403,10 +2505,16 @@ module.exports = {
           "白兰地干型经典"
         ],
         "servingTempC": 4,
-        "glassVolumeMl": null
+        "glassVolumeMl": null,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_12_sidecar.svg",
+          "sourceBatch": "02",
+          "sourceSlot": "r2c1",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
-        "summary": "白兰地的圆润被柠檬的酸提亮，橙酒添一丝甜香——一杯结构干净、收尾利落的经典干型鸡尾酒。",
+        "summary": "白兰地被柠檬酸提亮，橙酒添甜香——结构干净、收尾利落的经典干型。",
         "reasons": [
           {
             "text": "白兰地打底，橙酒（triple sec）带来柑橘甜香，柠檬汁平衡整体。",
@@ -2532,7 +2640,13 @@ module.exports = {
           "巧克力甜香"
         ],
         "servingTempC": 4,
-        "glassVolumeMl": null
+        "glassVolumeMl": null,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_13_brandy_alexander.svg",
+          "sourceBatch": "02",
+          "sourceSlot": "r2c2",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "白兰地、可可利口酒与鲜奶油摇出一杯丝绒般顺滑的甜酒，像液体版的提拉米苏。",
@@ -2680,10 +2794,16 @@ module.exports = {
           "双基酒复杂结构"
         ],
         "servingTempC": 4,
-        "glassVolumeMl": null
+        "glassVolumeMl": null,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_14_vieux_carre.svg",
+          "sourceBatch": "02",
+          "sourceSlot": "r2c3",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
-        "summary": "白兰地、黑麦威士忌与廊酒在搅拌中交融，草本甜香里裹着烈感——曼哈顿的复杂表亲。",
+        "summary": "白兰地、黑麦与廊酒搅拌交融，草本甜香裹着烈感——曼哈顿的复杂表亲。",
         "reasons": [
           {
             "text": "白兰地 + 威士忌双基酒，廊酒（bénédictine）添草本蜜香。",
@@ -2818,10 +2938,16 @@ module.exports = {
           "百年经典"
         ],
         "servingTempC": 4,
-        "glassVolumeMl": null
+        "glassVolumeMl": null,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_15_aviation.svg",
+          "sourceBatch": "02",
+          "sourceSlot": "r1c3",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
-        "summary": "金酒的杜松子香被紫罗兰利口酒染上花香，樱桃利口酒添甜——一杯淡紫色的复古优雅。",
+        "summary": "金酒杜松子香染上紫罗兰花香，樱桃利口酒添甜——淡紫复古优雅。",
         "reasons": [
           {
             "text": "金酒为骨，紫罗兰利口酒（crème de violette）给淡紫与花香。",
@@ -2956,7 +3082,13 @@ module.exports = {
           "庆祝感起泡酒"
         ],
         "servingTempC": 6,
-        "glassVolumeMl": null
+        "glassVolumeMl": null,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_16_french_75.svg",
+          "sourceBatch": "01",
+          "sourceSlot": "r2c2",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "金酒与柠檬的酸爽被香槟托起，气泡在杯口跳跃——一杯庆祝感的起泡鸡尾酒。",
@@ -3085,10 +3217,16 @@ module.exports = {
           "金巴利苦甜红"
         ],
         "servingTempC": 4,
-        "glassVolumeMl": null
+        "glassVolumeMl": null,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_17_boulevardier.svg",
+          "sourceBatch": "02",
+          "sourceSlot": "r2c4",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
-        "summary": "威士忌、金巴利与红味美思搅拌出一杯苦甜交织的红色经典，Negroni 的威士忌版。",
+        "summary": "威士忌金巴利红味美思苦甜交织——红色经典，Negroni威士忌版。",
         "reasons": [
           {
             "text": "威士忌替代金酒，金巴利（Campari）给标志性苦橙红。",
@@ -3223,7 +3361,13 @@ module.exports = {
           "肯塔基德比官方杯"
         ],
         "servingTempC": 0,
-        "glassVolumeMl": null
+        "glassVolumeMl": null,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_18_mint_julep.svg",
+          "sourceBatch": "07",
+          "sourceSlot": "r2c1",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "波本威士忌浇在碾碎薄荷与碎冰上，清凉直冲头顶——肯塔基德比的官方杯。",
@@ -3350,10 +3494,16 @@ module.exports = {
           "姜汁气泡清爽"
         ],
         "servingTempC": 2,
-        "glassVolumeMl": null
+        "glassVolumeMl": null,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_19_dark_n_stormy.svg",
+          "sourceBatch": "05",
+          "sourceSlot": "r1c3",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
-        "summary": "深色朗姆的甘香被姜汁汽水气泡顶起，青柠一挤——一杯黑云压顶般的清爽气泡酒。",
+        "summary": "深色朗姆甘香被姜汁气泡顶起，青柠一挤——黑云压顶的清爽气泡酒。",
         "reasons": [
           {
             "text": "深色朗姆 + 青柠 + 姜汁汽水补满，直调无需工具。",
@@ -3478,7 +3628,13 @@ module.exports = {
           "热带海岛风"
         ],
         "servingTempC": 2,
-        "glassVolumeMl": null
+        "glassVolumeMl": null,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_20_pina_colada.svg",
+          "sourceBatch": "01",
+          "sourceSlot": "r1c2",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "朗姆、椰浆与菠萝汁摇出一杯热带海岛风，像在杯里度假。",
@@ -3616,7 +3772,13 @@ module.exports = {
           "提神不甜腻"
         ],
         "servingTempC": 4,
-        "glassVolumeMl": null
+        "glassVolumeMl": null,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_21_espresso_martini.svg",
+          "sourceBatch": "03",
+          "sourceSlot": "r1c1",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "伏特加与浓缩咖啡摇出绵密泡沫，一口下去提神又微醺——夜场的醒神收尾酒。",
@@ -3743,7 +3905,13 @@ module.exports = {
           "咸鲜液体沙拉"
         ],
         "servingTempC": 4,
-        "glassVolumeMl": null
+        "glassVolumeMl": null,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_22_bloody_mary.svg",
+          "sourceBatch": "05",
+          "sourceSlot": "r2c2",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "伏特加撞上番茄汁，咸鲜里带酸辣——一杯能当早午餐的「液体沙拉」。",
@@ -3869,7 +4037,13 @@ module.exports = {
           "日出渐层颜值高"
         ],
         "servingTempC": 2,
-        "glassVolumeMl": null
+        "glassVolumeMl": null,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_23_tequila_sunrise.svg",
+          "sourceBatch": "05",
+          "sourceSlot": "r2c3",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "龙舌兰注入橙汁，石榴糖浆沉底晕开如日出——一杯甜美好看的入门特饮。",
@@ -3987,7 +4161,13 @@ module.exports = {
           "橙香清爽易饮"
         ],
         "servingTempC": 2,
-        "glassVolumeMl": null
+        "glassVolumeMl": null,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_43_screwdriver.svg",
+          "sourceBatch": "06",
+          "sourceSlot": "r1c4",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "伏特加与橙汁一搅，简单到近乎作弊——一杯人人都会的轻松特饮。",
@@ -4116,7 +4296,13 @@ module.exports = {
           "柑橘酸酒"
         ],
         "servingTempC": null,
-        "glassVolumeMl": 120
+        "glassVolumeMl": 120,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_44_gimlet.svg",
+          "sourceBatch": "07",
+          "sourceSlot": "r1c1",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "金酒与青柠的极简对话，酸得干净、收得利落。",
@@ -4249,7 +4435,13 @@ module.exports = {
           "四等分草本"
         ],
         "servingTempC": null,
-        "glassVolumeMl": 120
+        "glassVolumeMl": 120,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_24_last_word.svg",
+          "sourceBatch": "03",
+          "sourceSlot": "r1c2",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "金酒、查特酒、马拉斯奇诺、青柠——四样等量，谁也不抢谁。",
@@ -4365,7 +4557,13 @@ module.exports = {
           "干爽烈酒"
         ],
         "servingTempC": null,
-        "glassVolumeMl": 120
+        "glassVolumeMl": 120,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_25_gin_martini.svg",
+          "sourceBatch": "03",
+          "sourceSlot": "r1c4",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "金酒为主、干味美思点缀——一杯关于克制的仪式。",
@@ -4499,7 +4697,13 @@ module.exports = {
           "涮杯烈酒"
         ],
         "servingTempC": null,
-        "glassVolumeMl": 180
+        "glassVolumeMl": 180,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_26_sazerac.svg",
+          "sourceBatch": "04",
+          "sourceSlot": "r1c3",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "苦艾酒涮杯、裴乔苦精点睛——新奥尔良最古老的一杯。",
@@ -4624,7 +4828,13 @@ module.exports = {
           "甜润搅拌"
         ],
         "servingTempC": null,
-        "glassVolumeMl": 120
+        "glassVolumeMl": 120,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_45_rob_roy.svg",
+          "sourceBatch": "03",
+          "sourceSlot": "r2c3",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "苏格兰威士忌版的曼哈顿，红味美思给它一点甜。",
@@ -4755,7 +4965,13 @@ module.exports = {
           "热饮"
         ],
         "servingTempC": 65,
-        "glassVolumeMl": 200
+        "glassVolumeMl": 200,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_27_irish_coffee.svg",
+          "sourceBatch": "01",
+          "sourceSlot": "r2c3",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "热咖啡上漂着一层奶油，威士忌藏在底下慢慢暖。",
@@ -4898,7 +5114,13 @@ module.exports = {
           "Tiki 果香"
         ],
         "servingTempC": null,
-        "glassVolumeMl": 180
+        "glassVolumeMl": 180,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_28_jungle_bird.svg",
+          "sourceBatch": "04",
+          "sourceSlot": "r1c4",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "菠萝的甜撞上金巴利的苦，热带里藏一点狡黠。",
@@ -5049,7 +5271,13 @@ module.exports = {
           "强 Tiki"
         ],
         "servingTempC": null,
-        "glassVolumeMl": 300
+        "glassVolumeMl": 300,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_29_zombie.svg",
+          "sourceBatch": "06",
+          "sourceSlot": "r2c3",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "双份朗姆叠出来的热带重锤，好喝但要慢。",
@@ -5192,7 +5420,13 @@ module.exports = {
           "热带果香"
         ],
         "servingTempC": null,
-        "glassVolumeMl": 300
+        "glassVolumeMl": 300,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_46_hurricane.svg",
+          "sourceBatch": "07",
+          "sourceSlot": "r2c2",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "新奥尔良狂欢节同名的那杯，百香果色的热带风暴。",
@@ -5335,7 +5569,13 @@ module.exports = {
           "椰香热带"
         ],
         "servingTempC": null,
-        "glassVolumeMl": 240
+        "glassVolumeMl": 240,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_47_painkiller.svg",
+          "sourceBatch": "06",
+          "sourceSlot": "r2c4",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "菠萝、橙和椰浆把朗姆泡成一杯海岛处方。",
@@ -5469,7 +5709,13 @@ module.exports = {
           "西柚酸酒"
         ],
         "servingTempC": null,
-        "glassVolumeMl": 120
+        "glassVolumeMl": 120,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_30_hemingway_special.svg",
+          "sourceBatch": "03",
+          "sourceSlot": "r1c3",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "代基里加一勺西柚汁，酸里多一分苦香。",
@@ -5591,7 +5837,13 @@ module.exports = {
           "咖啡奶香"
         ],
         "servingTempC": null,
-        "glassVolumeMl": 180
+        "glassVolumeMl": 180,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_48_white_russian.svg",
+          "sourceBatch": "04",
+          "sourceSlot": "r2c3",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "伏特加与咖啡利口酒打底，奶油浮在上面慢慢化。",
@@ -5704,7 +5956,13 @@ module.exports = {
           "咖啡烈酒"
         ],
         "servingTempC": null,
-        "glassVolumeMl": 180
+        "glassVolumeMl": 180,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_31_black_russian.svg",
+          "sourceBatch": "04",
+          "sourceSlot": "r2c1",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "白俄去掉奶油，只剩伏特加和咖啡利口酒的硬核版。",
@@ -5828,7 +6086,13 @@ module.exports = {
           "蔓越莓长饮"
         ],
         "servingTempC": null,
-        "glassVolumeMl": 240
+        "glassVolumeMl": 240,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_32_sea_breeze.svg",
+          "sourceBatch": "05",
+          "sourceSlot": "r2c1",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "蔓越莓的红配西柚的酸，一杯粉色的海风。",
@@ -5953,7 +6217,13 @@ module.exports = {
           "龙舌兰酸酒"
         ],
         "servingTempC": null,
-        "glassVolumeMl": 120
+        "glassVolumeMl": 120,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_33_tommys_margarita.svg",
+          "sourceBatch": "04",
+          "sourceSlot": "r2c2",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "玛格丽特去掉橙酒，只留龙舌兰、青柠和龙舌兰糖浆。",
@@ -6077,7 +6347,13 @@ module.exports = {
           "龙舌兰可乐"
         ],
         "servingTempC": null,
-        "glassVolumeMl": 240
+        "glassVolumeMl": 240,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_49_batanga.svg",
+          "sourceBatch": "06",
+          "sourceSlot": "r2c1",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "龙舌兰兑可乐，墨西哥的「自由古巴」。",
@@ -6201,7 +6477,13 @@ module.exports = {
           "无糖气泡"
         ],
         "servingTempC": null,
-        "glassVolumeMl": 240
+        "glassVolumeMl": 240,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_50_ranch_water.svg",
+          "sourceBatch": "06",
+          "sourceSlot": "r2c2",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "龙舌兰、青柠、苏打——一杯几乎没甜味的清爽。",
@@ -6355,7 +6637,13 @@ module.exports = {
           "柑橘搅拌"
         ],
         "servingTempC": null,
-        "glassVolumeMl": 120
+        "glassVolumeMl": 120,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_34_brandy_crusta.svg",
+          "sourceBatch": "07",
+          "sourceSlot": "r1c3",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "杯口一圈糖、杯里白兰地与橙酒，19 世纪的精致前菜酒。",
@@ -6470,7 +6758,13 @@ module.exports = {
           "薄荷凉甜"
         ],
         "servingTempC": null,
-        "glassVolumeMl": 120
+        "glassVolumeMl": 120,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_35_stinger.svg",
+          "sourceBatch": "07",
+          "sourceSlot": "r1c2",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "白兰地兑白薄荷酒，一口清凉收尾。",
@@ -6613,7 +6907,13 @@ module.exports = {
           "绵密酸酒"
         ],
         "servingTempC": null,
-        "glassVolumeMl": 120
+        "glassVolumeMl": 120,
+        "visual": {
+          "assetPath": "/assets/cocktails/cocktail_36_pisco_sour.svg",
+          "sourceBatch": "07",
+          "sourceSlot": "r2c3",
+          "generatedAt": "2026-08-13"
+        }
       },
       "content": {
         "summary": "秘鲁的国民酸酒，蛋清打出一层绵密泡沫。",

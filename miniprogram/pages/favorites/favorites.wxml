@@ -40,7 +40,7 @@
           bindtap="onOpenDrink"
         >
           <view class="fav-card__heart" catchtap="onUnfav" data-id="{{item.id}}">♥</view>
-          <mini-drink-visual glass="{{item.glass}}" c1="{{item.c1}}" c2="{{item.c2}}"></mini-drink-visual>
+          <mini-drink-visual glass="{{item.glass}}" c1="{{item.c1}}" c2="{{item.c2}}" assetPath="{{item.visual}}" size="{{96}}"></mini-drink-visual>
           <view class="fav-card__name t-body">{{item.name}}</view>
           <view wx:if="{{item.madeText}}" class="fav-card__made">{{item.madeText}}</view>
         </view>

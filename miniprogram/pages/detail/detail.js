@@ -96,6 +96,7 @@ Page({
             glass: d.glass,
             c1: g.c1,
             c2: g.c2,
+            visual: d.visual || '',
             fav: (0, storage_1.isFavorite)(d.id),
             matchCopy: (0, behavior_1.pickMatchCopy)({ made: (0, behavior_1.getMakeCompleteCount)(d.id) }),
             madeLine: (function () { const m = (0, behavior_1.getMakeCompleteCount)(d.id); return m >= 1 ? `已调 ${m} 次` : ''; })(),

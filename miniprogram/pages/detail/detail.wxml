@@ -1,9 +1,9 @@
 <page-shell show-back="{{true}}" bind:back="onBack">
   <view class="page">
-    <!-- 程序化 Hero -->
+    <!-- Hero：优先 SVG 资产（透明底），缺失则回落程序化 CSS 杯型 -->
     <view class="hero" style="--c1:{{c1}};--c2:{{c2}};">
-      <view class="hero__glow"></view>
-      <view class="hero__glass hero__glass--{{glass}}"></view>
+      <image wx:if="{{visual}}" class="hero__svg" src="{{visual}}" mode="aspectFit"></image>
+      <view wx:else class="hero__glass hero__glass--{{glass}}"></view>
     </view>
 
     <view class="kicker hero-kicker">{{kicker}}</view>
@@ -15,7 +15,6 @@
       </view>
       <view class="hero-head__meta">
         <view class="cat-pill">{{category}}</view>
-        <match-badge text="{{matchCopy}}"></match-badge>
         <view wx:if="{{madeLine}}" class="made-pill">{{madeLine}}</view>
       </view>
     </view>
@@ -91,8 +90,9 @@
 <!-- Sticky CTA（idle / mixing 两种态） -->
 <view class="sticky-cta safe-bottom" wx:if="{{mixState === 'idle' || mixState === 'mixing'}}">
   <block wx:if="{{mixState === 'idle'}}">
-    <view class="btn-primary sticky-main" bindtap="onStart">开始调这杯</view>
+    <view class="btn-primary sticky-main" bindtap="onStart">开始调制</view>
     <view class="btn-secondary sticky-sub" bindtap="onSwap">换一杯</view>
+    <button class="btn-share" open-type="share"></button>
   </block>
   <!-- B7 · Mixing 态：上一步（首步隐藏）/ 下一步 / 退出 -->
   <view wx:if="{{mixState === 'mixing'}}" class="mixing-bar">

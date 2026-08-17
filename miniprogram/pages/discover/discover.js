@@ -6,6 +6,7 @@ const { recordEvent, getMakeCompleteCount, pickMatchCopy, isColdUser } = require
 const { setContext, getContext, consumePendingReroll } = require('../../utils/context-store');
 const { buildExplorationBand } = require('../../utils/recommend');
 const { collectHaveIngredients } = require('../../utils/buying-analysis');
+const { setTabBarHidden } = require('../../utils/ui-bus');
 
 function buildRec(r) {
   const d = getDrinkById(r.id);
@@ -154,6 +155,7 @@ Page({
 
   onOpenQuickPref() {
     const ctx = getContext();
+    setTabBarHidden(true); // 隐藏自定义 tabBar，避免其压在 QP 弹层之上造成叠层遮挡
     this.setData({
       showQuickPref: true,
       qpMood: ctx.mood || '',
@@ -170,6 +172,7 @@ Page({
     this.setData({ qpFeel: this.data.qpFeel === feel ? '' : feel });
   },
   onQpClose() {
+    setTabBarHidden(false);
     this.setData({ showQuickPref: false, qpMood: '', qpFeel: '' });
   },
 
@@ -182,12 +185,14 @@ Page({
     if (mood) {
       recordEvent({ type: 'mood_select', mood, feel: feel || undefined, source: 'discover' });
     }
+    setTabBarHidden(false);
     this.setData({ showQuickPref: false, selectedMood: mood || '' });
     const first = this.rebuildBand(mood, feel);
     this.applyRec(first, true);
   },
 
   onQpSkip() {
+    setTabBarHidden(false);
     this.setData({ showQuickPref: false, qpMood: '', qpFeel: '' });
     const first = this.rebuildBand(getContext().mood, getContext().feel);
     this.applyRec(first, false);

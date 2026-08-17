@@ -58,7 +58,7 @@
         data-id="{{item.id}}"
         bindtap="onOpenDrink"
       >
-        <mini-drink-visual glass="{{item.glass}}" c1="{{item.c1}}" c2="{{item.c2}}"></mini-drink-visual>
+        <mini-drink-visual glass="{{item.glass}}" c1="{{item.c1}}" c2="{{item.c2}}" assetPath="{{item.visual}}"></mini-drink-visual>
         <view class="drink-row__text">
           <view class="drink-row__name t-body">{{item.name}}</view>
           <view class="drink-row__en t-meta">{{item.enName}}</view>

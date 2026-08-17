@@ -157,7 +157,7 @@ interface CanonicalDrink {
   recipe: { ingredients: any[]; steps: string[]; estimatedMinutes?: number; difficulty?: number; requiredTools?: string[] };
   sensoryProfile: { alcoholIntensity: number; sweetness: number; sourness: number; bitterness: number; body?: number | null; refreshment: number };
   recommendationFeatures: { desiredStates: string[]; scenes: string[] };
-  presentation: { liquid?: string | null; colorHex?: string | null; quickFacts: string[] };
+  presentation: { liquid?: string | null; colorHex?: string | null; quickFacts: string[]; visual?: { assetPath?: string; sourceBatch?: string; sourceSlot?: string; generatedAt?: string } };
   content: { summary: string; reasons: any[]; story: string; altText: string; collectionIds: string[] };
 }
 
@@ -192,6 +192,7 @@ export function adaptDrink(d: CanonicalDrink, ingredientNames?: Record<string, s
     baseSpirit: BASE_SPIRIT_LABEL[cls.primaryBaseSpirit] || cls.primaryBaseSpirit,
     glass: cls.glass,
     liquid,
+    visual: (pres.visual && pres.visual.assetPath) ? pres.visual.assetPath : '',
     moodTags: (reco.desiredStates || []).map((s: string) => MOOD_LABEL[s]).filter(Boolean),
     quickFacts: pres.quickFacts || [],
     summary: content.summary,

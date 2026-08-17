@@ -2,5 +2,6 @@
   "usingComponents": {
     "page-shell": "/components/page-shell/page-shell"
   },
-  "navigationStyle": "custom"
+  "navigationStyle": "custom",
+  "backgroundColor": "#14181A"
 }
