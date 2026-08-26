@@ -20,3 +20,7 @@ automation/
 # ===== Isolated local font binaries (not loaded by mini program; kept for future CDN) =====
 fonts-archive/
 .font-backup/
+
+# ===== Build / pipeline artifacts (kept locally, not source) =====
+pipeline/
+scripts/preview/

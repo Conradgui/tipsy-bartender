@@ -155,8 +155,8 @@
   background: var(--surface-card);
   border: 1rpx solid var(--amber-stroke);
   box-shadow: none;
-  padding: 28rpx 26rpx;
-  margin-bottom: 28rpx;
+  padding: 24rpx 22rpx;
+  margin-bottom: 24rpx;
   flex-shrink: 0;             /* 阻断 .card{overflow:hidden} 触发的 flex 最小高度归零——否则 actions 行会被压掉 */
   position: relative;          /* 容纳 .card-top-light 顶光 */
   overflow: hidden;
@@ -165,15 +165,15 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 16rpx;
+  margin-bottom: 12rpx;
 }
 /* 酒名：ZCOOL XiaoWei（画布 54:28），右侧伴 Cormorant Garamond Italic 英文（画布 59:2） */
 .rec-name {
-  margin-bottom: 16rpx;
+  margin-bottom: 12rpx;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 60rpx;            /* 画布 54:28 酒名 30px ≈ 58rpx（对齐画布比例，原 72rpx 过大） */
-  line-height: 1.15;
+  font-size: 56rpx;            /* 画布 54:28 酒名 30px ≈ 58rpx；从 60rpx 微收，降低卡片整体高度 */
+  line-height: 1.12;
   color: #F2EADD;              /* 画布 54:28 浅奶油 rgb(.95,.92,.87) */
   letter-spacing: 1rpx;
   display: flex;
@@ -198,61 +198,61 @@
 }
 .rec-summary {
   color: #BCB19E;              /* 画布 54:29 摘要 rgb(.74,.69,.62) */
-  line-height: 1.6;
-  margin-bottom: 20rpx;
+  line-height: 1.55;
+  margin-bottom: 14rpx;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
-  min-height: 3.2em; /* 预留 2 行高度：短摘要（1 行）自动空一行，保持卡片高度一致、不稀释文案 */
+  min-height: 3.1em; /* 预留 2 行高度：短摘要（1 行）自动空一行，保持卡片高度一致、不稀释文案 */
 }
 /* 算法可见：推荐理由块（画布 54:30 实心 #1A140F） */
 .rec-reasons {
   background: var(--reasons-bg);
   border-radius: 20rpx;
-  padding: 22rpx 27rpx;
-  margin-bottom: 26rpx;
+  padding: 18rpx 22rpx;
+  margin-bottom: 18rpx;
 }
 .rec-reasons__header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 12rpx;
+  margin-bottom: 10rpx;
 }
 /* 画布 54:75：11.5px Noto Serif SC Medium #E6DCCC——本题页面里唯一用 Serif Medium 的标签 */
 .rec-reasons__label {
   color: #E6DCCC;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 24rpx;
+  font-size: 22rpx;
   letter-spacing: 0.3rpx;
 }
 .rec-reason {
-  font-size: 26rpx;
+  font-size: 24rpx;
   color: #C9BFA8;              /* 画布 54:55/56 rgb(.79,.75,.66) */
-  line-height: 1.6;
+  line-height: 1.55;
 }
 .rec-actions {
   display: flex;
   align-items: center;
-  gap: 16rpx;
+  gap: 12rpx;
 }
 .rec-view {
   flex: 1;
-  height: 84rpx;
-  padding: 0 38rpx;
+  height: 76rpx;
+  padding: 0 32rpx;
 }
 /* 换一杯 = 深色金描边实心按钮（对齐画布 54:1 次按钮 64×44） */
 .rec-swap {
-  height: 84rpx;
-  padding: 0 24rpx;
+  height: 76rpx;
+  padding: 0 20rpx;
   display: flex;
   align-items: center;
   justify-content: center;
   background: var(--surface-fav);
   border: 1rpx solid var(--amber-stroke-25);
-  border-radius: 28rpx;
-  font-size: 28rpx;
+  border-radius: 24rpx;
+  font-size: 26rpx;
   font-weight: 500;
   color: var(--amber-soft);
 }
@@ -261,18 +261,18 @@
   filter: brightness(0.95);
 }
 .fav-btn {
-  width: 84rpx;
-  height: 84rpx;
+  width: 76rpx;
+  height: 76rpx;
   display: flex;
   align-items: center;
   justify-content: center;
   background: var(--surface-fav);
   border: 1rpx solid var(--amber-stroke);
-  border-radius: 28rpx;
+  border-radius: 24rpx;
 }
 .fav-btn__heart {             /* 画布 54:78 为实心金心；小程序用 Noto Sans SC 字符兜底 */
   font-family: var(--font-sans);
-  font-size: 36rpx;
+  font-size: 32rpx;
   color: var(--amber-soft);
   line-height: 1;
 }

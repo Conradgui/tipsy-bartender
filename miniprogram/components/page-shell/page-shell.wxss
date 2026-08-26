@@ -5,9 +5,10 @@
   flex-direction: column;
   overflow: hidden;
   /* 画布辉光（54:1 顶部/底部琥珀径向）：直接绘制在外壳背景上，保证真机可见、且不随内容滚动 */
+  /* 2026-08-26 调弱 20% 并增加过渡 stop，解决顶部/底部边缘生硬问题 */
   background:
-    radial-gradient(130% 42% at 50% -8%, rgba(232, 169, 75, 0.38), rgba(217, 139, 43, 0.16) 46%, transparent 72%),
-    radial-gradient(130% 34% at 50% 108%, rgba(217, 139, 43, 0.32), rgba(217, 139, 43, 0.14) 50%, transparent 76%),
+    radial-gradient(130% 48% at 50% -10%, rgba(232, 169, 75, 0.30), rgba(217, 139, 43, 0.13) 52%, rgba(217, 139, 43, 0.05) 74%, transparent 86%),
+    radial-gradient(130% 40% at 50% 110%, rgba(217, 139, 43, 0.26), rgba(217, 139, 43, 0.11) 56%, rgba(217, 139, 43, 0.05) 78%, transparent 88%),
     var(--bg);
 }
 
