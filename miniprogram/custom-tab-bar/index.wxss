@@ -10,7 +10,7 @@
   --amber-soft: #CCB382;                     /* 激活态 muted 金（54:36） */
   --tab-inactive: #7A7060;                   /* 未激活冷灰（54:37/38/39） */
   --on-amber: #1E2724;
-  --font-serif: "Songti SC", "STSong", serif;
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", serif;
   /* 对齐画布 54:10：实心深底 + muted 金顶线，无磨砂 / 无白边 */
   background: var(--bg);
   border-top: 1rpx solid var(--amber-stroke);

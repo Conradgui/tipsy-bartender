@@ -44,19 +44,19 @@ page {
   --sub-count: #847862;                         /* 策展卡数量（弱灰，非金） */
 
   /* Typography
-     字体策略（2026-08-26 修正）：wx.loadFontFace 仅支持远程 http(s) URL，
-     无法加载包内本地 woff2（模拟器实测报 invalid url），故统一改用系统字体栈。
-     - Display: 系统楷体 STKaiti / KaiTi（承接画布 ZCOOL XiaoWei 的细楷调）
-     - Italic: Times New Roman（英文点缀斜体）
-     - Body/Label: 系统楷体 STKaiti / KaiTi（承接画布 LXGW WenKai）
-     - Serif: 系统宋体 Songti SC（承接画布 Noto Serif SC）
-     - Sans: 系统苹方 PingFang SC（承接画布 Noto Sans SC）
-     包内 woff2 已隔离到 fonts-archive/（见 .gitignore），后续如需还原可走 CDN。 */
-  --font-serif: "Songti SC", "STSong", "Source Han Serif SC", serif;
-  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Heiti SC", "Source Han Sans SC", sans-serif;
-  --font-wenkai: "STKaiti", "KaiTi", "PingFang SC", "Hiragino Sans GB", sans-serif;
-  --font-display: "STKaiti", "KaiTi", "Songti SC", serif;
-  --font-italic: "Times New Roman", "Songti SC", serif;
+     字体策略（2026-08-26 CDN 实装）：7 个 woff2 经 jsDelivr 远程加载（app.js loadFonts，
+     GitHub fonts 分支托管），栈首项为 web 字体名、系统字体做降级兜底；
+     字体未就位 / 加载失败时自动回退系统栈，不影响布局与可读性。
+     - Display: ZCOOL XiaoWei（大标题 / 酒名）→ 兜底系统楷体 STKaiti
+     - Serif: Noto Serif SC（按钮 / 标题，400/500 两档）→ 兜底 Songti SC
+     - WenKai: LXGW WenKai TC（正文文案）→ 兜底系统楷体
+     - Sans: Noto Sans SC（pill / 输入框，400/500 两档）→ 兜底 PingFang SC
+     - Italic: Cormorant Garamond（英文 italic 点缀）→ 兜底 Times New Roman */
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", serif;
+  --font-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Heiti SC", sans-serif;
+  --font-wenkai: "LXGW WenKai TC", "STKaiti", "KaiTi", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  --font-display: "ZCOOL XiaoWei", "STKaiti", "KaiTi", "Songti SC", serif;
+  --font-italic: "Cormorant Garamond", "Times New Roman", "Songti SC", serif;
 
   /* Radius */
   --radius-card: 44rpx;   /* 22px */
