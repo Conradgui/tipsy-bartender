@@ -4,6 +4,7 @@ const drinks_1 = require("../../utils/drinks");
 const tokens_1 = require("../../utils/tokens");
 const storage_1 = require("../../utils/storage");
 const behavior_1 = require("../../utils/behavior");
+const icons_1 = require("../../utils/icons");
 function drinkVM(d) {
     const g = tokens_1.LIQUID[d.liquid];
     const made = (0, behavior_1.getMakeCompleteCount)(d.id);
@@ -17,7 +18,8 @@ Page({
         hasFav: false,
         count: 0,
         insight: { label: '口味还在路上', body: '' },
-        grid: []
+        grid: [],
+        cartIcon: icons_1.CART
     },
     onShow() {
         const tabbar = this.getTabBar && this.getTabBar();

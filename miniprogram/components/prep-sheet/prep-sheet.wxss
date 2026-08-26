@@ -16,7 +16,8 @@
 
 .sheet {
   width: 100%;
-  background: var(--white);
+  background: var(--surface-card);
+  border-top: 1rpx solid var(--amber-stroke);
   border-radius: 44rpx 44rpx 0 0;
   padding: 20rpx 31rpx 0;
   box-shadow: var(--shadow-pop);
@@ -44,7 +45,7 @@
 .grp__label {
   margin: 23rpx 0 16rpx;
   font-weight: 600;
-  color: var(--ink);
+  color: var(--amber-ink);   /* 弹层分组标题 = 亮金（对齐 more-conditions .grp__label） */
 }
 
 .ing-list {
@@ -56,7 +57,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 20rpx 0;
-  border-bottom: 1rpx solid var(--border);
+  border-bottom: 1rpx solid var(--amber-stroke-25);
 }
 .ing-row:last-child {
   border-bottom: none;

@@ -11,7 +11,7 @@
     <view class="hero-head">
       <view class="hero-head__title">
         <view class="t-h2 detail-name">{{name}}</view>
-        <view class="fav-top {{fav ? 'fav-top--on' : ''}}" catchtap="onToggleFav">{{fav ? '♥' : '♡'}}</view>
+        <text class="fav-top {{fav ? 'fav-top--on' : ''}}" catchtap="onToggleFav">{{fav ? '♥' : '♡'}}</text>
       </view>
       <view class="hero-head__meta">
         <view class="cat-pill">{{category}}</view>
@@ -130,7 +130,10 @@
     <view class="t-h2">{{doneTitle}}</view>
     <view class="t-sub done-sub">{{doneSub}}</view>
 
-    <view wx:if="{{doneShowStatus}}" class="done-status">✓ 已在你的酒柜</view>
+    <view wx:if="{{doneShowStatus}}" class="done-status">
+      <text class="done-status__icon">✓</text>
+      <text>已在你的酒柜</text>
+    </view>
 
     <view wx:if="{{doneShowFav}}" class="btn-primary done-cta" bindtap="onFavFromDone">收藏到酒柜</view>
     <view wx:if="{{doneShowComplete}}" class="btn-secondary done-cta" bindtap="onDoneComplete">完成</view>

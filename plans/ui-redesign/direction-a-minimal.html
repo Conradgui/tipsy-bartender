@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>方向 A · 简约现代 — 调酒灵感 UI 重构示意</title>
+<style>
+:root{
+  --bg:#FAFAF8; --card:#FFFFFF; --ink:#181B1E; --sub:#68707A; --place:#9AA1A9;
+  --border:#E9E7E1; --accent:#175E4C; --accent-soft:#E7F0ED; --on-accent:#FFFFFF;
+  --r-card:16px; --r-inner:12px; --r-ctl:10px;
+  --sh-1:0 1px 2px rgba(16,24,40,.05);
+  --sh-2:0 10px 28px rgba(16,24,40,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+body{background:#F1F0EC;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.6}
+.wrap{max-width:1240px;margin:0 auto;padding:56px 40px 80px}
+.dir-tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:2px;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:4px 14px;margin-bottom:16px}
+h1{font-size:34px;font-weight:800;margin-bottom:10px}
+.concept{font-size:15px;color:var(--sub);max-width:780px;margin-bottom:12px}
+.keywords{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.kw{font-size:12px;font-weight:600;background:var(--card);border:1px solid var(--border);border-radius:999px;padding:4px 12px;color:var(--sub)}
+.fit{font-size:13px;color:var(--sub);background:var(--card);border:1px solid var(--border);border-radius:var(--r-inner);padding:14px 16px;max-width:780px}
+.fit b{color:var(--ink)}
+h2{font-size:19px;font-weight:800;margin:52px 0 4px}
+.h2-sub{font-size:13px;color:var(--sub);margin-bottom:20px}
+/* 色板 */
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
+.sw{background:var(--card);border:1px solid var(--border);border-radius:var(--r-inner);overflow:hidden;box-shadow:var(--sh-1)}
+.sw .c{height:60px}
+.sw .t{padding:8px 10px;font-size:11px}
+.sw .t b{display:block;font-size:12px}
+.sw .t span{color:var(--place);font-family:ui-monospace,monospace;font-size:10px}
+/* 字体 */
+.type-spec{background:var(--card);border:1px solid var(--border);border-radius:var(--r-card);padding:8px 28px;box-shadow:var(--sh-1)}
+.trow{display:flex;align-items:baseline;gap:18px;padding:13px 0;border-bottom:1px solid var(--border)}
+.trow:last-child{border-bottom:none}
+.trow .spec{width:200px;flex-shrink:0;font-size:10px;color:var(--place);font-family:ui-monospace,monospace}
+/* 组件 */
+.comps{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.comp-box{background:var(--card);border:1px solid var(--border);border-radius:var(--r-card);padding:20px;box-shadow:var(--sh-1)}
+.comp-box .lb{font-size:11px;color:var(--place);margin-bottom:14px;letter-spacing:1px;font-weight:600}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn-p{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:14px;border-radius:var(--r-ctl);padding:0 22px;height:44px}
+.btn-s{display:inline-flex;align-items:center;justify-content:center;background:var(--card);color:var(--ink);font-weight:600;font-size:14px;border-radius:var(--r-ctl);padding:0 22px;height:44px;border:1px solid var(--border)}
+.btn-t{font-size:14px;font-weight:600;color:var(--sub);padding:0 8px}
+.chip{display:inline-flex;align-items:center;min-height:34px;padding:0 16px;border-radius:999px;border:1px solid var(--border);background:var(--card);font-size:13px;font-weight:500;color:var(--ink)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.badge{display:inline-flex;align-items:center;height:22px;padding:0 10px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);font-size:11px;font-weight:600}
+.pill-teal{display:inline-flex;background:var(--accent-soft);color:var(--accent);font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px}
+.fav-ic{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:12px;color:var(--sub);font-size:17px;background:var(--card)}
+.fav-ic.on{color:var(--accent);border-color:var(--accent)}
+/* 手机框 */
+.phones{display:flex;gap:32px;flex-wrap:wrap;justify-content:center}
+.phone{width:300px;flex-shrink:0}
+.phone .frame{background:var(--bg);border:1px solid #D8D5CE;border-radius:38px;height:632px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh-2);position:relative}
+.phone .cap{text-align:center;font-size:13px;font-weight:700;margin-top:14px}
+.phone .cap span{display:block;font-weight:400;font-size:11px;color:var(--place);margin-top:2px}
+.statusbar{display:flex;justify-content:space-between;padding:12px 22px 4px;font-size:11px;font-weight:600;color:var(--ink)}
+.screen{flex:1;overflow:hidden;padding:6px 16px 0;display:flex;flex-direction:column}
+.tabbar{display:flex;border-top:1px solid var(--border);background:rgba(255,255,255,.92);padding:8px 6px calc(8px);margin-top:auto}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9.5px;color:var(--place);font-weight:500}
+.tab .ic{font-size:15px;line-height:1}
+.tab.on{color:var(--accent);font-weight:700}
+.tab .dot{width:3px;height:3px;border-radius:99px;background:transparent}
+.tab.on .dot{background:var(--accent)}
+/* 发现页 */
+.greet{font-size:22px;font-weight:800;margin:4px 0 2px}
+.greet-sub{font-size:11px;color:var(--sub);margin-bottom:12px}
+.hero-in{display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:11px 13px;font-size:11.5px;color:var(--place);box-shadow:var(--sh-1);margin-bottom:14px}
+.hero-in .ar{margin-left:auto;color:var(--accent);font-weight:700}
+.moods{display:flex;justify-content:space-between;margin-bottom:14px}
+.mood{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9px;color:var(--sub)}
+.mood .em{font-size:17px}
+.mood.on{color:var(--accent);font-weight:700}
+.rec{background:var(--card);border:1px solid var(--border);border-radius:var(--r-card);padding:15px;box-shadow:var(--sh-1);margin-bottom:14px}
+.rec-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.kicker{font-size:10px;font-weight:700;color:var(--accent);letter-spacing:1px}
+.rec-name{font-size:17px;font-weight:800;margin-bottom:5px}
+.rec-sum{font-size:10.5px;color:var(--sub);line-height:1.55;margin-bottom:10px}
+.reasons{background:#F4F4F0;border-radius:10px;padding:10px 12px;margin-bottom:12px}
+.reasons .rl{font-size:9.5px;font-weight:700;color:var(--accent);margin-bottom:5px;display:flex;justify-content:space-between;align-items:center}
+.reasons .rr{font-size:10px;color:var(--ink);line-height:1.5}
+.rec-act{display:flex;align-items:center;gap:9px}
+.rec-act .btn-p{flex:1;height:36px;font-size:12px}
+.sec{font-size:13px;font-weight:800;margin-bottom:9px}
+.cols{display:flex;gap:8px}
+.col{flex:1;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:11px 10px;box-shadow:var(--sh-1)}
+.col .t{font-size:10.5px;font-weight:700}
+.col .n{font-size:9px;color:var(--accent);margin-top:3px;font-weight:600}
+/* 详情页 */
+.dnav{display:flex;align-items:center;gap:8px;padding:2px 0 8px}
+.backbtn{width:28px;height:28px;border-radius:99px;border:1px solid var(--border);background:var(--card);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--ink)}
+.dhero{height:150px;border-radius:16px;background:linear-gradient(160deg,#EEF3F0,#E2ECE7);display:flex;align-items:center;justify-content:center;margin-bottom:12px;position:relative;overflow:hidden}
+.glass{width:74px;height:52px;border-radius:10px 10px 14px 14px;background:linear-gradient(160deg,#B9D9CE,#7FB3A2);position:relative;box-shadow:inset 0 4px 8px rgba(255,255,255,.5)}
+.glass::after{content:'';position:absolute;left:14%;top:10%;width:14%;height:76%;background:rgba(255,255,255,.55);border-radius:99px}
+.dname-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.dname{font-size:18px;font-weight:800}
+.dmeta{display:flex;gap:6px;margin-bottom:8px}
+.den{font-size:10px;color:var(--place);margin-bottom:3px}
+.dfacts{font-size:9.5px;color:var(--sub);margin-bottom:10px}
+.dsum{background:#F4F4F0;border-radius:12px;padding:11px 13px;font-size:10px;line-height:1.6;color:var(--ink);margin-bottom:12px}
+.frow{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.frow .fn{width:26px;font-size:9.5px;color:var(--sub)}
+.frow .ft{flex:1;height:6px;background:var(--border);border-radius:99px;overflow:hidden}
+.frow .ff{height:100%;background:var(--accent);border-radius:99px}
+.frow .fv{width:22px;text-align:right;font-size:9px;color:var(--place)}
+.dsec{font-size:12px;font-weight:800;margin:10px 0 7px}
+.rrow{display:flex;justify-content:space-between;font-size:10px;padding:7px 0;border-bottom:1px solid var(--border)}
+.rrow:last-child{border:none}
+.rrow .ra{color:var(--sub)}
+.dcta{display:flex;gap:8px;padding:10px 0 12px;border-top:1px solid var(--border);background:var(--bg)}
+.dcta .btn-p{flex:2.2;height:38px;font-size:12px}
+.dcta .btn-s{flex:1;height:38px;font-size:12px}
+.dcta .shr{width:38px;height:38px;border:1px solid var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--ink);font-size:14px;background:var(--card)}
+/* 酒柜页 */
+.fhead{padding:6px 0 12px;border-bottom:1px solid var(--border);margin-bottom:12px}
+.fhead .t{font-size:19px;font-weight:800}
+.fhead .s{font-size:10.5px;color:var(--sub);margin-top:2px}
+.insight{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 13px;margin-bottom:14px;box-shadow:var(--sh-1)}
+.insight .k{font-size:9.5px;font-weight:700;color:var(--accent);letter-spacing:1px;margin-bottom:4px}
+.insight .b{font-size:10px;line-height:1.55}
+.fsec-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.tool-btn{font-size:9.5px;font-weight:600;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:4px 10px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fc{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;position:relative;box-shadow:var(--sh-1)}
+.fc .heart{position:absolute;top:7px;right:7px;font-size:10px;color:var(--accent)}
+.fc .mg{width:34px;height:26px;border-radius:5px 5px 8px 8px;margin-bottom:7px;position:relative}
+.fc .n{font-size:10px;font-weight:700}
+.fc .m{font-size:8.5px;color:var(--accent);font-weight:600;margin-top:2px}
+@media (max-width:760px){.wrap{padding:32px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="dir-tag">DIRECTION A</div>
+  <h1>简约现代 · Light Minimal</h1>
+  <p class="concept">以"内容即装饰"为原则：浅色纸感底、单一墨绿强调色、无阴影依赖的细描边层级、全 Sans 字重分层。把酒的文字内容（名字、理由、配方）推到绝对主角位置，界面退后。</p>
+  <div class="keywords">
+    <span class="kw">浅色纸感</span><span class="kw">单一强调色</span><span class="kw">字重分层</span><span class="kw">细描边</span><span class="kw">大留白</span>
+  </div>
+  <div class="fit"><b>适合：</b>想让产品显得干净、专业、内容可信；对"微醺氛围"依赖弱的定位。<b>取舍：</b>放弃暗色的酒吧沉浸感，个性最克制；后期想加回氛围需靠插画/摄影（与 Zero Asset 红线冲突，需额外决策）。<b>对现有问题的解法：</b>单强调色根治 P1-3 双色竞争；8px 间距网格 + 3 档圆角根治 P3-1/3-2；chip 全场景统一"实心墨绿=选中"根治 P4-1。</div>
+
+  <h2>配色体系</h2>
+  <p class="h2-sub">语义化命名（废弃 cream/white 错位命名）；强调色仅一个，成功率/收藏等不再引入第二强调色</p>
+  <div class="swatches">
+    <div class="sw"><div class="c" style="background:#FAFAF8"></div><div class="t"><b>bg / 页面底</b><span>#FAFAF8</span></div></div>
+    <div class="sw"><div class="c" style="background:#FFFFFF;border-bottom:1px solid #eee"></div><div class="t"><b>surface / 卡片</b><span>#FFFFFF</span></div></div>
+    <div class="sw"><div class="c" style="background:#181B1E"></div><div class="t"><b>ink / 主文字</b><span>#181B1E</span></div></div>
+    <div class="sw"><div class="c" style="background:#68707A"></div><div class="t"><b>sub / 次文字</b><span>#68707A</span></div></div>
+    <div class="sw"><div class="c" style="background:#9AA1A9"></div><div class="t"><b>place / 弱文字</b><span>#9AA1A9</span></div></div>
+    <div class="sw"><div class="c" style="background:#E9E7E1"></div><div class="t"><b>border / 描边</b><span>#E9E7E1</span></div></div>
+    <div class="sw"><div class="c" style="background:#175E4C"></div><div class="t"><b>accent / 唯一强调</b><span>#175E4C</span></div></div>
+    <div class="sw"><div class="c" style="background:#E7F0ED"></div><div class="t"><b>accent-soft / 淡底</b><span>#E7F0ED</span></div></div>
+    <div class="sw"><div class="c" style="background:#D9634E"></div><div class="t"><b>danger / 退出等</b><span>#D9634E</span></div></div>
+  </div>
+
+  <h2>字体层级</h2>
+  <p class="h2-sub">全 Sans（PingFang SC 系统栈），层级靠字重+字号双轴拉开；最小字号 11px，淘汰 22rpx 级小字</p>
+  <div class="type-spec">
+    <div class="trow"><span class="spec">Display · 30px / 800</span><span style="font-size:30px;font-weight:800">今晚想喝点什么？</span></div>
+    <div class="trow"><span class="spec">H1 · 22px / 800</span><span style="font-size:22px;font-weight:800">金汤力</span></div>
+    <div class="trow"><span class="spec">Section · 17px / 700</span><span style="font-size:17px;font-weight:700">随便逛逛</span></div>
+    <div class="trow"><span class="spec">Body · 15px / 400</span><span style="font-size:15px">杜松子的清冽配汤力水的微苦，气泡感十足。</span></div>
+    <div class="trow"><span class="spec">Meta · 12.5px / 500</span><span style="font-size:12.5px;color:var(--sub)">金酒 · 长饮 · 低难度 · 5 分钟</span></div>
+    <div class="trow"><span class="spec">Caption · 11px / 600（下限）</span><span style="font-size:11px;font-weight:600;color:var(--accent);letter-spacing:1px">今晚这一杯</span></div>
+  </div>
+
+  <h2>关键组件</h2>
+  <p class="h2-sub">全场景一种选中语言：实心墨绿 = 选中；描边 = 可选；按钮高度统一 44px（吸底 48px）</p>
+  <div class="comps">
+    <div class="comp-box"><div class="lb">按钮（高度统一）</div><div class="row"><span class="btn-p">看看这杯</span><span class="btn-s">换一杯</span><span class="btn-t">直接推荐 ›</span></div></div>
+    <div class="comp-box"><div class="lb">Chip（唯一选中态）</div><div class="row"><span class="chip">金酒</span><span class="chip on">威士忌</span><span class="chip">朗姆</span><span class="chip" style="opacity:.4">龙舌兰</span></div></div>
+    <div class="comp-box"><div class="lb">徽标 / 分类</div><div class="row"><span class="badge">匹配度 92%</span><span class="pill-teal">经典长饮</span></div></div>
+    <div class="comp-box"><div class="lb">收藏（全场景一种容器）</div><div class="row"><span class="fav-ic">♡</span><span class="fav-ic on">♥</span></div></div>
+  </div>
+
+  <h2>核心页面示意</h2>
+  <p class="h2-sub">布局结构按 interaction-contract.md 的 58 条交互 1:1 保留，仅重构视觉</p>
+  <div class="phones">
+    <!-- 发现页 -->
+    <div class="phone"><div class="frame">
+      <div class="statusbar"><span>9:41</span><span>调酒灵感</span><span>●●●</span></div>
+      <div class="screen">
+        <div class="greet">晚上好</div>
+        <div class="greet-sub">今晚想喝点什么？</div>
+        <div class="hero-in">✨ 说说今晚的心情…<span class="ar">→</span></div>
+        <div class="moods">
+          <div class="mood"><span class="em">😌</span>放松</div>
+          <div class="mood on"><span class="em">🎉</span>庆祝</div>
+          <div class="mood"><span class="em">🌙</span>独处</div>
+          <div class="mood"><span class="em">👯</span>聚会</div>
+          <div class="mood"><span class="em">🥂</span>微醺</div>
+          <div class="mood"><span class="em">😮‍💨</span>解压</div>
+        </div>
+        <div class="rec">
+          <div class="rec-top"><span class="kicker">今晚这一杯</span><span class="badge">匹配 92%</span></div>
+          <div class="rec-name">金汤力</div>
+          <div class="rec-sum">杜松子的清冽配上汤力水的微苦，气泡在舌尖炸开——庆祝的夜晚需要这种利落。</div>
+          <div class="reasons">
+            <div class="rl">为什么推荐这杯<span class="pill-teal">经典长饮</span></div>
+            <div class="rr">· 契合「庆祝」心情：清爽气泡感<br>· 你酒柜里的金酒正好派上用场</div>
+          </div>
+          <div class="rec-act"><span class="btn-p">看看这杯</span><span class="btn-t">换一杯</span><span class="fav-ic on" style="width:36px;height:36px">♥</span></div>
+        </div>
+        <div class="sec">随便逛逛</div>
+        <div class="cols">
+          <div class="col"><div class="t">经典入门</div><div class="n">18 款 ›</div></div>
+          <div class="col"><div class="t">低度微醺</div><div class="n">20 款 ›</div></div>
+          <div class="col"><div class="t">挑战风味</div><div class="n">12 款 ›</div></div>
+        </div>
+      </div>
+      <div class="tabbar">
+        <div class="tab on"><span class="ic">✦</span>发现<span class="dot"></span></div>
+        <div class="tab"><span class="ic">⚲</span>筛选<span class="dot"></span></div>
+        <div class="tab"><span class="ic">▤</span>资料库<span class="dot"></span></div>
+        <div class="tab"><span class="ic">♥</span>酒柜<span class="dot"></span></div>
+      </div>
+    </div><div class="cap">发现页<span>交互 D1–D17 全部保留</span></div></div>
+    <!-- 详情页 -->
+    <div class="phone"><div class="frame">
+      <div class="statusbar"><span>9:41</span><span></span><span>●●●</span></div>
+      <div class="screen" style="padding-top:0">
+        <div class="dnav"><span class="backbtn">‹</span></div>
+        <div class="dhero"><div class="glass"></div></div>
+        <div class="kicker" style="margin-bottom:4px">今晚这一杯</div>
+        <div class="dname-row"><span class="dname">金汤力</span><span class="fav-ic on" style="width:32px;height:32px;font-size:14px">♥</span></div>
+        <div class="dmeta"><span class="pill-teal">经典长饮</span><span class="badge">已调 3 次</span></div>
+        <div class="den">Gin &amp; Tonic</div>
+        <div class="dfacts">金酒 · 长饮 · 低难度 · 约 5 分钟</div>
+        <div class="dsum">清爽、微苦、气泡感干净利落。不需要摇壶，一只高球杯加冰就能完成——最适合"想喝一杯但不想大动干戈"的晚上。</div>
+        <div class="dsec">风味</div>
+        <div class="frow"><span class="fn">酸</span><div class="ft"><div class="ff" style="width:30%"></div></div><span class="fv">轻</span></div>
+        <div class="frow"><span class="fn">苦</span><div class="ft"><div class="ff" style="width:55%"></div></div><span class="fv">中</span></div>
+        <div class="frow"><span class="fn">酒感</span><div class="ft"><div class="ff" style="width:40%"></div></div><span class="fv">轻</span></div>
+        <div class="dsec">配方</div>
+        <div class="rrow"><span>金酒</span><span class="ra">45 ml</span></div>
+        <div class="rrow"><span>汤力水</span><span class="ra">注满</span></div>
+        <div class="rrow"><span>青柠角</span><span class="ra">1 块</span></div>
+      </div>
+      <div class="dcta"><span class="btn-p">开始调制</span><span class="btn-s">换一杯</span><span class="shr">↗</span></div>
+    </div><div class="cap">详情页<span>三态机 idle/mixing/completed 保留</span></div></div>
+    <!-- 酒柜页 -->
+    <div class="phone"><div class="frame">
+      <div class="statusbar"><span>9:41</span><span></span><span>●●●</span></div>
+      <div class="screen">
+        <div class="fhead"><div class="t">你的酒柜</div><div class="s">6 杯在架 · 3 杯已调过</div></div>
+        <div class="insight"><div class="k">酒柜洞察</div><div class="b">你偏好金酒基的清爽长饮，缺一瓶好的味美思就能解锁马天尼。</div></div>
+        <div class="fsec-row"><span class="sec" style="margin:0">酒柜 · 6 杯</span><span class="tool-btn">🛒 生成采购清单</span></div>
+        <div class="fgrid">
+          <div class="fc"><span class="heart">♥</span><div class="mg" style="background:linear-gradient(160deg,#B9D9CE,#7FB3A2)"></div><div class="n">金汤力</div><div class="m">已调 3 次</div></div>
+          <div class="fc"><span class="heart">♥</span><div class="mg" style="background:linear-gradient(160deg,#D9C8A9,#B09A6E)"></div><div class="n">威士忌酸</div><div class="m">已调 1 次</div></div>
+          <div class="fc"><span class="heart">♥</span><div class="mg" style="background:linear-gradient(160deg,#E8C9C0,#D08F7E)"></div><div class="n">尼格罗尼</div></div>
+          <div class="fc"><span class="heart">♥</span><div class="mg" style="background:linear-gradient(160deg,#C9D9B9,#9AB37F)"></div><div class="n">莫吉托</div></div>
+        </div>
+      </div>
+      <div class="tabbar">
+        <div class="tab"><span class="ic">✦</span>发现<span class="dot"></span></div>
+        <div class="tab"><span class="ic">⚲</span>筛选<span class="dot"></span></div>
+        <div class="tab"><span class="ic">▤</span>资料库<span class="dot"></span></div>
+        <div class="tab on"><span class="ic">♥</span>酒柜<span class="dot"></span></div>
+      </div>
+    </div><div class="cap">酒柜页<span>含长按导出入口（C1）</span></div></div>
+  </div>
+</div>
+</body>
+</html>

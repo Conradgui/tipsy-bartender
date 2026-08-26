@@ -6,7 +6,8 @@ Component({
     properties: {
         title: { type: String, value: '' },
         showBack: { type: Boolean, value: false },
-        tab: { type: Boolean, value: false }
+        tab: { type: Boolean, value: false },
+        glows: { type: String, value: 'top-bottom' } /* none | top-bottom | bg-bottom */
     },
     data: {
         styleVars: ''

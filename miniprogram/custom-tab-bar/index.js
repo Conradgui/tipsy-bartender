@@ -6,10 +6,10 @@ Component({
         selected: 0,
         hidden: false,
         list: [
-            { pagePath: '/pages/discover/discover', text: '发现' },
-            { pagePath: '/pages/filter/filter', text: '筛选' },
-            { pagePath: '/pages/library/library', text: '资料库' },
-            { pagePath: '/pages/favorites/favorites', text: '酒柜' }
+            { pagePath: '/pages/discover/discover', text: '发现', icon: '✦' },
+            { pagePath: '/pages/filter/filter', text: '筛选', icon: '⚲' },
+            { pagePath: '/pages/library/library', text: '资料库', icon: '▤' },
+            { pagePath: '/pages/favorites/favorites', text: '酒柜', icon: '♥' }
         ]
     },
     lifetimes: {

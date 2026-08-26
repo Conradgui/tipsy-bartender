@@ -38,7 +38,7 @@ function aggregateShoppingList(drinkIds) {
 
 function buildShoppingListText(result) {
   const lines = [];
-  lines.push('🛒 我的调酒采购清单');
+  lines.push('我的调酒采购清单');
   lines.push(`收藏 ${result.drinksCount} 杯 · 共需 ${result.ingredientsCount} 种配料`);
   lines.push('');
   for (const it of result.items) {

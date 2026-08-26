@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>酒品视觉升级 · 照片参考 CSS 看板（风格样 7/50）</title>
+<style>
+  :root{
+    --ink:#1E2724; --sub:#5F6A64; --paper:#F6F4EF; --card:#FFFFFF;
+    --amber:#D98B2B; --border:#E8E4DE;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;
+    background:var(--paper); color:var(--ink); padding:32px 20px 60px;
+  }
+  .wrap{max-width:920px; margin:0 auto;}
+  header h1{font-size:24px; font-weight:700; letter-spacing:.5px;}
+  header .sub{font-size:13px; color:var(--sub); margin-top:8px; line-height:1.7;}
+  .legend{
+    margin-top:18px; background:var(--card); border:1px solid var(--border);
+    border-radius:14px; padding:14px 18px; font-size:12.5px; color:var(--sub); line-height:1.8;
+  }
+  .legend b{color:var(--ink);}
+  .swatch-demo{display:inline-block; width:14px; height:14px; border-radius:4px; vertical-align:-2px; margin:0 2px; border:1px solid rgba(0,0,0,.12);}
+  .progress{margin:22px 0 6px; display:flex; align-items:center; gap:10px; font-size:13px; color:var(--sub);}
+  .progress .bar{flex:1; height:6px; background:#E4DFD4; border-radius:99px; overflow:hidden;}
+  .progress .fill{width:14%; height:100%; background:var(--amber); border-radius:99px;}
+  .drink-card{
+    display:flex; gap:26px; background:var(--card); border:1px solid var(--border);
+    border-radius:20px; padding:22px; margin-top:18px;
+    box-shadow:0 2px 10px rgba(30,39,36,.05);
+  }
+  .stage{
+    flex:0 0 210px; height:240px; border-radius:16px; overflow:hidden;
+    background:radial-gradient(120% 100% at 50% 0%, #FFFFFF 0%, #F0EDE4 100%);
+    display:flex; align-items:flex-end; justify-content:center; padding-bottom:16px;
+    position:relative;
+  }
+  .stage .tag{
+    position:absolute; top:10px; left:12px; font-size:11px; color:var(--sub);
+    background:rgba(255,255,255,.7); padding:3px 8px; border-radius:99px; border:1px solid var(--border);
+  }
+  .spec{flex:1; min-width:0; display:flex; flex-direction:column;}
+  .spec h3{font-size:19px; font-weight:700;}
+  .spec h3 .en{font-size:12px; color:var(--sub); font-weight:500; margin-left:8px; letter-spacing:.3px;}
+  .spec .rows{margin-top:12px; display:grid; gap:8px;}
+  .spec .row{display:flex; gap:10px; font-size:13px; line-height:1.6;}
+  .spec .row .k{flex:0 0 64px; color:var(--sub);}
+  .spec .row .v{flex:1; color:var(--ink);}
+  .spec .row .v b{font-weight:600;}
+  .spec .ref{
+    margin-top:14px; padding:10px 12px; background:#FBF9F3; border:1px dashed var(--border);
+    border-radius:10px; font-size:12px; color:var(--sub); line-height:1.7;
+  }
+  .spec .ref b{color:var(--amber); font-weight:600;}
+  .chip{display:inline-block; width:26px; height:14px; border-radius:4px; vertical-align:-2px; margin-right:5px; border:1px solid rgba(0,0,0,.14);}
+  footer{margin-top:28px; text-align:center; font-size:12.5px; color:var(--sub); line-height:1.8;}
+
+  /* ============ 杯型渲染原语 ============ */
+  .cup{position:relative;}
+  .cup .body,.cup .bowl{position:absolute; inset:0;}
+  .cup .liq{position:absolute; left:0; right:0; bottom:0; background:linear-gradient(160deg,var(--liq1),var(--liq2));}
+  .cup .meniscus{position:absolute; border-radius:50%; background:rgba(255,255,255,.32); transform:translateY(50%);}
+  .cup .ice{
+    position:absolute; background:linear-gradient(135deg, rgba(255,255,255,.82), rgba(255,255,255,.26));
+    border:1.5px solid rgba(255,255,255,.62); border-radius:5px;
+  }
+  .bubble{position:absolute; border-radius:50%; background:rgba(255,255,255,.55);}
+
+  /* ---- rocks 杯 ---- */
+  .cup--rocks{width:96px; height:86px;}
+  .cup--rocks .body{
+    background:linear-gradient(165deg, rgba(255,255,255,.5), rgba(255,255,255,.12) 45%, rgba(30,39,36,.05));
+    border:2px solid rgba(30,39,36,.30);
+    border-radius:12px 12px 18px 18px;
+    clip-path:polygon(4% 0, 96% 0, 88.5% 100%, 11.5% 100%);
+    overflow:hidden;
+  }
+
+  /* ---- highball 杯 ---- */
+  .cup--highball{width:72px; height:128px;}
+  .cup--highball .body{
+    background:linear-gradient(165deg, rgba(255,255,255,.5), rgba(255,255,255,.10) 50%, rgba(30,39,36,.05));
+    border:2px solid rgba(30,39,36,.30);
+    border-radius:10px 10px 16px 16px;
+    clip-path:polygon(6% 0, 94% 0, 88% 100%, 12% 100%);
+    overflow:hidden;
+  }
+
+  /* ---- hurricane 杯（椰林飘香） ---- */
+  .cup--hurricane{width:84px; height:140px;}
+  .cup--hurricane .body{
+    background:linear-gradient(170deg, rgba(255,255,255,.5), rgba(255,255,255,.10) 50%, rgba(30,39,36,.05));
+    border:2px solid rgba(30,39,36,.30);
+    border-radius:6px 6px 22px 22px;
+    clip-path:polygon(2% 0, 98% 0, 76% 100%, 24% 100%);
+    overflow:hidden;
+  }
+
+  /* ---- coupe 杯（含杯脚） ---- */
+  .cup--coupe{width:128px; height:132px;}
+  .cup--coupe .bowl{
+    position:absolute; left:50%; top:0; transform:translateX(-50%);
+    width:116px; height:66px; overflow:hidden;
+    background:linear-gradient(175deg, rgba(255,255,255,.5), rgba(255,255,255,.12) 55%, rgba(30,39,36,.05));
+    border:2px solid rgba(30,39,36,.30);
+    border-radius:50% 50% 10% 10% / 72% 72% 14% 14%;
+  }
+  .cup--coupe .stem{
+    position:absolute; left:50%; bottom:24px; transform:translateX(-50%);
+    width:5px; height:38px; background:linear-gradient(180deg, rgba(255,255,255,.55), rgba(30,39,36,.25));
+  }
+  .cup--coupe .foot{
+    position:absolute; left:50%; bottom:0; transform:translateX(-50%);
+    width:54px; height:12px; border-radius:50%;
+    background:rgba(255,255,255,.55); border:1.5px solid rgba(30,39,36,.28);
+  }
+
+  /* ============ 装饰原语 ============ */
+  .garnish-peel{ /* 橙皮卷（Negroni） */
+    position:absolute; top:-8px; right:-4px; width:34px; height:56px;
+    border:3px solid #F0A33C; border-left:none; border-radius:0 60% 60% 0;
+    transform:rotate(-12deg); z-index:3;
+    filter:drop-shadow(0 2px 2px rgba(0,0,0,.14));
+  }
+  .mint-sprig{ /* 薄荷枝 */
+    position:absolute; z-index:3;
+  }
+  .mint-sprig .leaf{position:absolute; width:9px; height:5px; border-radius:50%; background:#3E7D4E; transform:rotate(18deg);}
+  .mint-sprig .stem{position:absolute; left:4px; top:0; width:2px; height:34px; background:#2F6240; border-radius:2px;}
+  .lime-wheel{ /* 青柠轮 */
+    position:absolute; z-index:3; width:26px; height:26px; border-radius:50%;
+    background:#D7E8A8; border:3px solid #9FB45C; box-shadow:inset 0 0 0 2px rgba(255,255,255,.55);
+  }
+  .lime-wheel::after{
+    content:''; position:absolute; inset:0; margin:auto;
+    width:5px; height:5px; border-radius:50%; background:#8AA04E;
+  }
+  .lemon-wedge{ /* 柠檬角 */
+    position:absolute; z-index:3; width:30px; height:18px;
+    background:linear-gradient(160deg,#F7E3A0,#E9C66B); border:2px solid #D9AE4E;
+    border-radius:6px 6px 12px 12px; transform:rotate(18deg);
+  }
+  .salt-rim{ /* 盐边 */
+    position:absolute; z-index:2; top:-4px; left:6%; right:6%; height:9px;
+    background:#FBF9F4; border:1px solid #E3DDCF; border-radius:99px;
+    box-shadow:0 1px 0 rgba(255,255,255,.8) inset;
+  }
+  .bean{position:absolute; width:7px; height:5px; border-radius:50%; background:#3A2417; z-index:3;}
+  .celery{ /* 芹菜杆 */
+    position:absolute; z-index:3; left:8px; top:6px; width:5px; height:104px;
+    background:linear-gradient(90deg,#7FA25C,#A8C77E); border-radius:3px; transform:rotate(4deg);
+  }
+  .celery .leaf{position:absolute; top:-6px; left:-1px; width:10px; height:7px; border-radius:60% 10% 60% 10%; background:#6E9350;}
+  .pine-wedge{ /* 菠萝块 */
+    position:absolute; z-index:3; right:-2px; top:2px; width:34px; height:38px;
+    background:linear-gradient(160deg,#F5D47A,#E0B44F); border:2px solid #C89A38;
+    border-radius:8px 8px 4px 4px; transform:rotate(10deg);
+  }
+  .cherry{position:absolute; z-index:3; width:12px; height:12px; border-radius:50%; background:#C4313B;}
+  .cherry::before{content:''; position:absolute; top:-8px; left:50%; width:2px; height:10px; background:#4A6B2E; transform:translateX(-50%);}
+  .foam{position:absolute; left:0; right:0; background:linear-gradient(180deg,#E9D4AC,#C9A96F); border-radius:50% 50% 4px 4px / 92% 92% 8% 8%;}
+
+  /* ============ 具体酒款覆盖 ============ */
+  /* Negroni */
+  .d-negroni{--liq1:#C9502E; --liq2:#7E2A17;}
+  .d-negroni .liq{height:72%;}
+  .d-negroni .meniscus{left:7%; right:7%; bottom:72%; height:9px;}
+  .d-negroni .ice{left:16%; bottom:38%; width:30px; height:30px; transform:rotate(9deg);}
+  /* Mojito */
+  .d-mojito{--liq1:#E3EDDA; --liq2:#B4CBA6;}
+  .d-mojito .liq{height:88%;}
+  .d-mojito .meniscus{left:8%; right:8%; bottom:88%; height:8px;}
+  .d-mojito .ice{left:14%; bottom:46%; width:16px; height:16px; transform:rotate(14deg);}
+  .d-mojito .ice.i2{left:46%; bottom:30%; width:13px; height:13px; transform:rotate(-10deg);}
+  .d-mojito .ice.i3{left:28%; bottom:64%; width:12px; height:12px; transform:rotate(5deg);}
+  .d-mojito .mint-sprig{left:20px; top:-12px; transform:rotate(6deg);}
+  .d-mojito .mint-sprig .leaf{left:0; top:8px;}
+  .d-mojito .mint-sprig .leaf.l2{left:7px; top:16px; transform:rotate(-22deg);}
+  .d-mojito .mint-sprig .leaf.l3{left:0; top:24px; transform:rotate(24deg);}
+  .d-mojito .lime-wheel{right:8px; top:-6px;}
+  /* Margarita */
+  .d-margarita{--liq1:#EAF0D8; --liq2:#C6D4A4;}
+  .d-margarita .liq{height:74%;}
+  .d-margarita .meniscus{left:9%; right:9%; bottom:74%; height:8px;}
+  .d-margarita .lime-wheel{right:10px; top:-8px;}
+  /* Espresso Martini */
+  .d-espresso{--liq1:#5B3A24; --liq2:#261308;}
+  .d-espresso .liq{height:52%;}
+  .d-espresso .foam{left:0; right:0; bottom:52%; height:16px;}
+  .d-espresso .bean{left:30%; bottom:calc(52% + 6px); transform:rotate(24deg);}
+  .d-espresso .bean.b2{left:46%; bottom:calc(52% + 8px); transform:rotate(-15deg);}
+  .d-espresso .bean.b3{left:62%; bottom:calc(52% + 5px); transform:rotate(40deg);}
+  /* White Russian */
+  .d-russian .liq.dark{--liq1:#4A2E1E; --liq2:#2A1608; height:42%;}
+  .d-russian .liq.cream{--liq1:#F7F0E2; --liq2:#E9DCC2; height:30%; bottom:42%;}
+  .d-russian .meniscus{left:7%; right:7%; bottom:72%; height:9px;}
+  .d-russian .ice{left:16%; bottom:22%; width:28px; height:28px; transform:rotate(11deg);}
+  .d-russian .ice.i2{left:48%; bottom:26%; width:22px; height:22px; transform:rotate(-7deg);}
+  /* Bloody Mary */
+  .d-bloody{--liq1:#C84C3A; --liq2:#8A2B1E;}
+  .d-bloody .liq{height:82%;}
+  .d-bloody .meniscus{left:8%; right:8%; bottom:82%; height:9px;}
+  .d-bloody .ice{left:14%; bottom:44%; width:24px; height:24px; transform:rotate(8deg);}
+  .d-bloody .ice.i2{left:44%; bottom:34%; width:20px; height:20px; transform:rotate(-12deg);}
+  .d-bloody .lemon-wedge{right:6px; top:-4px;}
+  /* Piña Colada */
+  .d-colada{--liq1:#FFF7E8; --liq2:#F0DFB8;}
+  .d-colada .liq{height:84%;}
+  .d-colada .meniscus{left:6%; right:6%; bottom:84%; height:8px;}
+  .d-colada .ice{left:16%; bottom:50%; width:15px; height:15px; transform:rotate(10deg);}
+  .d-colada .ice.i2{left:40%; bottom:36%; width:13px; height:13px; transform:rotate(-8deg);}
+  .d-colada .ice.i3{left:60%; bottom:54%; width:12px; height:12px; transform:rotate(16deg);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>酒品视觉升级 · 照片参考 CSS 看板</h1>
+    <div class="sub">风格锚定款 <b>7/50</b> · 零位图 · 纯 CSS 程序化渲染 · 颜色与装饰要素经联网核实（参考真实外观，非像素级取色）</div>
+    <div class="legend">
+      <b>看板读法</b>：每卡 = 左侧程序化渲染 + 右侧标注（液体渐变 <span class="chip" style="background:linear-gradient(160deg,#E8B04B,#C8772A)"></span>c1→c2、杯型、冰块、装饰、搜索核实的外观依据）。
+      当前 7 款覆盖：红（Negroni/Bloody Mary）、绿（Mojito）、淡柑橘（Margarita）、咖啡（Espresso Martini）、奶白（White Russian/Piña Colada）＋ 三种杯型（rocks / highball / coupe / hurricane）。
+      <br><b>风格确认后</b>，剩余 43 款将按此模板批量补齐（每批 10 款左右，滚动推进）。
+    </div>
+  </header>
+
+  <div class="progress">
+    <span>进度</span><span class="bar"><span class="fill"></span></span><span>7/50</span>
+  </div>
+
+  <!-- ================= 1. Negroni ================= -->
+  <section class="drink-card">
+    <div class="stage"><span class="tag">rocks · 深红橙</span>
+      <div class="cup cup--rocks d-negroni">
+        <div class="body"><div class="liq"></div><div class="meniscus"></div>
+          <div class="ice"></div>
+        </div>
+        <div class="garnish-peel"></div>
+      </div>
+    </div>
+    <div class="spec">
+      <h3>尼格罗尼<span class="en">Negroni</span></h3>
+      <div class="rows">
+        <div class="row"><span class="k">液体色</span><span class="v"><span class="chip" style="background:linear-gradient(160deg,#C9502E,#7E2A17)"></span><b>#C9502E → #7E2A17</b>（深红橙）</span></div>
+        <div class="row"><span class="k">杯型</span><span class="v">rocks 岩石杯</span></div>
+        <div class="row"><span class="k">冰块</span><span class="v">大冰 1 块（半透明）</span></div>
+        <div class="row"><span class="k">装饰</span><span class="v">橙皮卷悬于杯沿</span></div>
+      </div>
+      <div class="ref"><b>依据</b>：搜索核实「深红色 / 鲜橙红 / 橘红」多方描述——金巴利苦调 + 甜味美思的经典红橙，加冰略稀释后更通透；橙皮为灵魂装饰。</div>
+    </div>
+  </section>
+
+  <!-- ================= 2. Mojito ================= -->
+  <section class="drink-card">
+    <div class="stage"><span class="tag">highball · 淡薄荷绿</span>
+      <div class="cup cup--highball d-mojito">
+        <div class="body"><div class="liq"></div><div class="meniscus"></div>
+          <div class="ice"></div><div class="ice i2"></div><div class="ice i3"></div>
+          <div class="bubble" style="left:24%; bottom:74%; width:4px; height:4px;"></div>
+          <div class="bubble" style="left:58%; bottom:66%; width:3px; height:3px;"></div>
+          <div class="bubble" style="left:40%; bottom:80%; width:3px; height:3px;"></div>
+        </div>
+        <div class="mint-sprig"><div class="stem"></div><div class="leaf"></div><div class="leaf l2"></div><div class="leaf l3"></div></div>
+        <div class="lime-wheel"></div>
+      </div>
+    </div>
+    <div class="spec">
+      <h3>莫吉托<span class="en">Mojito</span></h3>
+      <div class="rows">
+        <div class="row"><span class="k">液体色</span><span class="v"><span class="chip" style="background:linear-gradient(160deg,#E3EDDA,#B4CBA6)"></span><b>#E3EDDA → #B4CBA6</b>（浑浊淡绿）</span></div>
+        <div class="row"><span class="k">杯型</span><span class="v">highball 高球杯</span></div>
+        <div class="row"><span class="k">冰块</span><span class="v">碎冰堆满 + 苏打气泡</span></div>
+        <div class="row"><span class="k">装饰</span><span class="v">薄荷枝 + 青柠轮</span></div>
+      </div>
+      <div class="ref"><b>依据</b>：搜索核实「浑浊的淡绿色、半透明、带有绿色薄荷叶」「碎冰或冰块」；捣碎的薄荷与青柠让液体呈天然浑浊浅绿。</div>
+    </div>
+  </section>
+
+  <!-- ================= 3. Margarita ================= -->
+  <section class="drink-card">
+    <div class="stage"><span class="tag">coupe · 淡黄绿 · 盐边</span>
+      <div class="cup cup--coupe d-margarita">
+        <div class="bowl"><div class="liq"></div><div class="meniscus"></div><div class="salt-rim"></div></div>
+        <div class="stem"></div><div class="foot"></div>
+        <div class="lime-wheel"></div>
+      </div>
+    </div>
+    <div class="spec">
+      <h3>玛格丽特<span class="en">Margarita</span></h3>
+      <div class="rows">
+        <div class="row"><span class="k">液体色</span><span class="v"><span class="chip" style="background:linear-gradient(160deg,#EAF0D8,#C6D4A4)"></span><b>#EAF0D8 → #C6D4A4</b>（淡黄绿）</span></div>
+        <div class="row"><span class="k">杯型</span><span class="v">coupe 碟形杯（去脚亦可 rocks）</span></div>
+        <div class="row"><span class="k">冰块</span><span class="v">直饮无冰（Up）</span></div>
+        <div class="row"><span class="k">装饰</span><span class="v">盐边 + 青柠轮</span></div>
+      </div>
+      <div class="ref"><b>依据</b>：搜索核实「pale, cloudy greenish-yellow」「salt rim + lime wheel」——龙舌兰 + 青柠 + 橙酒的天然淡绿，盐边是标志。</div>
+    </div>
+  </section>
+
+  <!-- ================= 4. Espresso Martini ================= -->
+  <section class="drink-card">
+    <div class="stage"><span class="tag">coupe · 咖啡棕黑 + 泡沫</span>
+      <div class="cup cup--coupe d-espresso">
+        <div class="bowl"><div class="liq"></div><div class="foam"></div>
+          <div class="bean"></div><div class="bean b2"></div><div class="bean b3"></div>
+        </div>
+        <div class="stem"></div><div class="foot"></div>
+      </div>
+    </div>
+    <div class="spec">
+      <h3>浓缩咖啡马天尼<span class="en">Espresso Martini</span></h3>
+      <div class="rows">
+        <div class="row"><span class="k">液体色</span><span class="v"><span class="chip" style="background:linear-gradient(160deg,#5B3A24,#261308)"></span><b>#5B3A24 → #261308</b>（深棕黑）＋ 顶部浅棕泡沫层</span></div>
+        <div class="row"><span class="k">杯型</span><span class="v">coupe 碟形杯</span></div>
+        <div class="row"><span class="k">冰块</span><span class="v">无（摇后直饮）</span></div>
+        <div class="row"><span class="k">装饰</span><span class="v">3 粒咖啡豆立于泡沫上</span></div>
+      </div>
+      <div class="ref"><b>依据</b>：搜索核实「dark brown, almost black + tan/light foam layer + three coffee beans」——摇和产生的 crema 泡沫是标志性结构。</div>
+    </div>
+  </section>
+
+  <!-- ================= 5. White Russian ================= -->
+  <section class="drink-card">
+    <div class="stage"><span class="tag">rocks · 奶白分层</span>
+      <div class="cup cup--rocks d-russian">
+        <div class="body">
+          <div class="liq dark"></div><div class="liq cream"></div><div class="meniscus"></div>
+          <div class="ice"></div><div class="ice i2"></div>
+        </div>
+      </div>
+    </div>
+    <div class="spec">
+      <h3>白俄罗斯<span class="en">White Russian</span></h3>
+      <div class="rows">
+        <div class="row"><span class="k">液体色</span><span class="v"><span class="chip" style="background:#4A2E1E"></span>下层咖啡棕 <b>#4A2E1E</b> ＋ <span class="chip" style="background:#F7F0E2"></span>上层奶油白 <b>#F7F0E2</b></span></div>
+        <div class="row"><span class="k">杯型</span><span class="v">rocks 岩石杯</span></div>
+        <div class="row"><span class="k">冰块</span><span class="v">大冰 2 块</span></div>
+        <div class="row"><span class="k">装饰</span><span class="v">无（或咖啡豆点缀）</span></div>
+      </div>
+      <div class="ref"><b>依据</b>：搜索核实「乳白色外观」「下层深咖啡色酒液、上层白色奶油」——鲜奶油浮层是关键结构，饮前搅拌。</div>
+    </div>
+  </section>
+
+  <!-- ================= 6. Bloody Mary ================= -->
+  <section class="drink-card">
+    <div class="stage"><span class="tag">highball · 番茄红</span>
+      <div class="cup cup--highball d-bloody">
+        <div class="body"><div class="liq"></div><div class="meniscus"></div>
+          <div class="ice"></div><div class="ice i2"></div>
+        </div>
+        <div class="celery"><div class="leaf"></div></div>
+        <div class="lemon-wedge"></div>
+      </div>
+    </div>
+    <div class="spec">
+      <h3>血腥玛丽<span class="en">Bloody Mary</span></h3>
+      <div class="rows">
+        <div class="row"><span class="k">液体色</span><span class="v"><span class="chip" style="background:linear-gradient(160deg,#C84C3A,#8A2B1E)"></span><b>#C84C3A → #8A2B1E</b>（番茄深红）</span></div>
+        <div class="row"><span class="k">杯型</span><span class="v">highball 高球杯</span></div>
+        <div class="row"><span class="k">冰块</span><span class="v">大冰 2 块</span></div>
+        <div class="row"><span class="k">装饰</span><span class="v">芹菜杆 + 柠檬角（可选橄榄）</span></div>
+      </div>
+      <div class="ref"><b>依据</b>：搜索核实「deep red / red-orange」「tall glass + celery + lemon + olives」——番茄汁基底的正红，装饰盛宴是辨识核心。</div>
+    </div>
+  </section>
+
+  <!-- ================= 7. Piña Colada ================= -->
+  <section class="drink-card">
+    <div class="stage"><span class="tag">hurricane · 奶白淡黄</span>
+      <div class="cup cup--hurricane d-colada">
+        <div class="body"><div class="liq"></div><div class="meniscus"></div>
+          <div class="ice"></div><div class="ice i2"></div><div class="ice i3"></div>
+        </div>
+        <div class="pine-wedge"></div>
+        <div class="cherry"></div>
+      </div>
+    </div>
+    <div class="spec">
+      <h3>椰林飘香<span class="en">Piña Colada</span></h3>
+      <div class="rows">
+        <div class="row"><span class="k">液体色</span><span class="v"><span class="chip" style="background:linear-gradient(160deg,#FFF7E8,#F0DFB8)"></span><b>#FFF7E8 → #F0DFB8</b>（奶白→淡黄）</span></div>
+        <div class="row"><span class="k">杯型</span><span class="v">hurricane 飓风杯</span></div>
+        <div class="row"><span class="k">冰块</span><span class="v">碎冰</span></div>
+        <div class="row"><span class="k">装饰</span><span class="v">菠萝块 + 樱桃</span></div>
+      </div>
+      <div class="ref"><b>依据</b>：搜索核实「creamy white ~ pale yellow（#FFFF99~#FFFFFF）」「菠萝片 + 樱桃」——椰奶与菠萝汁融合的乳白渐变。</div>
+    </div>
+  </section>
+
+  <footer>
+    风格锚定 7/50 · 零位图 · 纯 CSS · 颜色与装饰要素经联网核实<br>
+    待补齐 43 款：风格确认后按此模板批量推进（每批 10 款，滚动交付）
+  </footer>
+</div>
+</body>
+</html>

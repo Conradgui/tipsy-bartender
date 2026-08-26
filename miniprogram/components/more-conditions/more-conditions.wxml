@@ -1,9 +1,13 @@
 <!-- 更多条件 Bottom Sheet（A4 重构：Header → 可滚 Content → Sticky Footer → Safe Area） -->
 <view wx:if="{{visible}}" class="mask" bindtap="onClose">
+  <view class="glows glows--modal">
+    <view class="glow-top"></view>
+    <view class="glow-bottom"></view>
+  </view>
   <view class="sheet" catchtap="noop">
     <view class="sheet__head">
       <view class="t-section">更多条件</view>
-      <view class="sheet__close" bindtap="onClose">✕</view>
+      <text class="sheet__close" bindtap="onClose">✕</text>
     </view>
 
     <scroll-view scroll-y class="sheet__body">
@@ -54,7 +58,7 @@
 
     <view class="sheet__actions">
       <view class="btn-secondary sheet__reset" bindtap="onReset">重置</view>
-      <view class="btn-primary sheet__apply" bindtap="onApply">应用 · 查看 {{applyCount}} 杯</view>
+      <view class="btn-primary sheet__apply" bindtap="onApply">应用</view>
     </view>
   </view>
 </view>

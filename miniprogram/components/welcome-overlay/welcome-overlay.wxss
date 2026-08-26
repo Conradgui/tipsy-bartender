@@ -1,7 +1,7 @@
 .overlay {
   position: fixed;
   inset: 0;
-  background: rgba(30, 39, 36, 0.42);
+  background: rgba(15, 13, 8, 0.55);   /* 对齐画布 54:454 深色半透遮罩 */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -9,12 +9,19 @@
   z-index: 999;
 }
 
+/* 弹层内辉光：fixed → absolute，限制在遮罩范围内 */
+.glows--modal {
+  position: absolute;
+  inset: 0;
+}
+
 .sheet {
   width: 100%;
-  background: var(--white);
+  background: var(--surface-card);                 /* 对齐画布 54:455 rgba(33,26,18,0.80) */
+  border: 1rpx solid var(--amber-stroke);          /* muted 金 18% 描边 */
   border-radius: 44rpx;
   padding: 56rpx 48rpx 48rpx;
-  box-shadow: 0 20rpx 60rpx rgba(30, 39, 36, 0.18);
+  box-shadow: none;                               /* 画布为平铺深色卡 + 金描边，无冷色投影 */
   display: flex;
   flex-direction: column;
   align-items: flex-start;

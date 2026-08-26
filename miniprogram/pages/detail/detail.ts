@@ -4,7 +4,6 @@ import { isFavorite, toggleFavorite } from '../../utils/storage';
 import { computeNextStep, nextStepLabel } from '../../utils/make-flow';
 import { recordEvent, getMakeCompleteCount, incrementMakeComplete, pickMatchCopy } from '../../utils/behavior';
 import { setPendingReroll } from '../../utils/context-store';
-
 const LEVEL_PCT: Record<string, number> = { 强: 100, 中: 60, 弱: 30 };
 const FLAVOR_ORDER = ['酸', '甜', '苦', '烈', '清爽'];
 
@@ -58,8 +57,8 @@ Page({
     // §6 / §7：navigationEntryId（每次进入详情唯一，去重 detail_view）+ Mixing 会话幂等
     navEntryId: '',
     mixSessionId: '',
-    makeCompleted: false
-  },
+        makeCompleted: false
+    },
 
   onLoad(query: any) {
     const id = (query && query.id) || 'whiskey-sour';

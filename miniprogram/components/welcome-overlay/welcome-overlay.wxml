@@ -1,5 +1,9 @@
 <!-- 首次启动引导（AI Visible Once）：仅出现一次，不宣称自由 NL、不伪装 LLM -->
 <view wx:if="{{visible}}" class="overlay">
+  <view class="glows glows--modal">
+    <view class="glow-top"></view>
+    <view class="glow-bottom"></view>
+  </view>
   <view class="sheet">
     <view class="title serif">{{title}}</view>
     <view class="body t-body">{{body}}</view>

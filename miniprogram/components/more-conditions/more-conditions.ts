@@ -6,7 +6,6 @@
 import { countFiltered } from '../../utils/filter';
 import { setTabBarHidden } from '../../utils/ui-bus';
 import { recordEvent } from '../../utils/behavior';
-
 const SCENES = ['在家', '聚会', '户外', '餐后'];
 const ACID = ['偏酸', '均衡', '偏甜'];
 const BITTER = ['不苦', '微苦'];

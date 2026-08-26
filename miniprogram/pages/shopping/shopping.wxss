@@ -9,7 +9,7 @@
   margin: 0 -31rpx 24rpx;
   padding: 24rpx 31rpx 20rpx;
   background: linear-gradient(180deg, rgba(217, 139, 43, 0.07) 0%, rgba(243, 240, 234, 0) 100%);
-  border-bottom: 1rpx solid var(--border);
+  border-bottom: 1rpx solid var(--amber-stroke-25);
 }
 
 /* 返回按钮行 */
@@ -47,6 +47,9 @@
 .shop-item {
   padding: 31rpx 27rpx;
   margin-bottom: 16rpx;
+  background: var(--surface-card);
+  border: 1rpx solid var(--amber-stroke);
+  box-shadow: none;
 }
 .shop-item__head {
   display: flex;
@@ -57,9 +60,12 @@
 .shop-item__name {
   font-weight: 600;
   color: var(--ink);
+  font-family: var(--font-serif);
 }
 .shop-item__count {
-  color: var(--amber-ink);
+  color: var(--amber-soft);
+  font-size: 25rpx;
+  text-align: right;
   flex-shrink: 0;
   margin-left: 16rpx;
 }

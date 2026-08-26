@@ -4,6 +4,7 @@ const drinks_1 = require("../../utils/drinks");
 const tokens_1 = require("../../utils/tokens");
 const filter_1 = require("../../utils/filter");
 const filter_store_1 = require("../../utils/filter-store");
+const icons_1 = require("../../utils/icons");
 function drinkVM(d) {
     const g = tokens_1.LIQUID[d.liquid];
     return {
@@ -53,7 +54,8 @@ Page({
         total: drinks_1.DRINKS.length,
         activeCollection: '',
         clearable: false,
-        activeFilters: []
+        activeFilters: [],
+        searchIcon: icons_1.SEARCH
     },
     onLoad() {
         const collections = drinks_1.DISCOVERY_COLLECTIONS.map((title) => ({

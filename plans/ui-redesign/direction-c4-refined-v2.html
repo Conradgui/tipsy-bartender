@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>微醺烛光 · 精修版 — 降刺眼 / 补氛围 / 破单调</title>
+<style>
+/* ═══════════════════════════════════════════════════
+   精修版 Token：核心动作 = 金色降明度降饱和 + 面积收敛
+   对照 C++：gold #D9A855→#A87F3F（暗 25%）、gold-hi #F2CD8A→#CBB282（柔化）
+   ═══════════════════════════════════════════════════ */
+:root{
+  --bg:#100D08;            /* 更深一度的暖夜底 */
+  --s1:#191510;            /* 卡片与底色差距缩小（层级靠光不靠对比） */
+  --s2:#201A11;
+  --s3:#2A2216;
+  --ink:#EDE5D3;
+  --sub:#998D77;           /* 次文字再暗半档，减少“亮斑” */
+  --place:#635A49;
+  --line:rgba(232,214,175,.08);
+  --line-soft:rgba(232,214,175,.14);
+  --gold:#A87F3F;          /* 古铜金：主强调（暗、浊、稳） */
+  --gold-hi:#CBB282;       /* 柔金：仅极小面积（kicker/指示点/关键数字） */
+  --gold-deep:#7A5E2E;     /* 深金：描边/渐变收尾 */
+  --gold-soft:rgba(168,127,63,.10);
+  --on-gold:#1C1407;
+  --serif:"Songti SC","STSong","Noto Serif SC",serif;
+  --hand:"Snell Roundhand","Savoye LET","Songti SC",cursive;
+  --kai:"Kaiti SC","STKaiti","KaiTi",serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+body{background:#0A0806;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.65}
+
+/* ── 页面布局：左注解 / 右手机 ── */
+.wrap{max-width:1120px;margin:0 auto;padding:48px 36px 72px;display:grid;grid-template-columns:340px 1fr;gap:48px;align-items:start}
+@media (max-width:900px){.wrap{grid-template-columns:1fr;padding:28px 16px}}
+.notes h1{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:1px;margin-bottom:2px}
+.notes .hand{font-family:var(--hand);font-size:15px;color:var(--gold);margin-bottom:18px}
+.note-item{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.note-item .ni-t{font-size:12px;font-weight:700;color:var(--gold-hi);letter-spacing:1px;margin-bottom:6px}
+.note-item .ni-b{font-size:12px;color:var(--sub);line-height:1.75}
+.note-item .ni-b b{color:var(--ink);font-weight:600}
+.legend{font-size:11px;color:var(--place);margin-top:18px;line-height:1.8}
+
+/* ── 手机框 ── */
+.phone{width:320px;margin:0 auto}
+.frame{background:var(--bg);border-radius:40px;height:664px;overflow:hidden;display:flex;flex-direction:column;position:relative;border:1px solid #282114;box-shadow:0 28px 70px rgba(0,0,0,.75)}
+
+/* 氛围层 ①：顶部烛光——比 C++ 更暗更柔（opacity 0.22→0.13），呼吸更慢（5s→7s） */
+.amb{position:absolute;top:-56px;left:50%;transform:translateX(-50%);width:380px;height:240px;background:radial-gradient(50% 55% at 50% 30%,rgba(200,140,60,.13),rgba(168,127,63,.05) 55%,transparent 75%);pointer-events:none;z-index:0;animation:breathe 7s ease-in-out infinite;transform-origin:center 30%}
+@keyframes breathe{0%,100%{opacity:.7;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.05)}}
+/* 氛围层 ②：四角暗角（vignette）——收敛视线到中央，氛围感最廉价有效的一招 */
+.vignette{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(120% 90% at 50% 42%,transparent 55%,rgba(6,5,3,.5) 100%)}
+/* 氛围层 ③：极弱颗粒（3% 透明度 SVG 噪点），纸质肌理 */
+.grain{position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E")}
+
+.statusbar{display:flex;justify-content:space-between;padding:14px 24px 4px;font-size:11px;font-weight:600;position:relative;z-index:2}
+.screen{flex:1;overflow:hidden;display:flex;flex-direction:column;position:relative;z-index:2}
+
+/* ═══ 优化点 1 · 标题系统 ═══
+   大标题回归暖白（不用金），金色只留 kicker 小字；
+   背景水印大字用蒙版渐隐（mask-image），只做“氛围”不抢阅读 */
+.dhead{position:relative;padding:6px 22px 0;margin-bottom:22px}
+.dhead .wm{position:absolute;top:-14px;left:8px;font-family:var(--serif);font-size:74px;font-weight:600;letter-spacing:6px;color:transparent;-webkit-text-stroke:1px rgba(203,178,130,.10);pointer-events:none;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.9),transparent 85%);mask-image:linear-gradient(180deg,rgba(0,0,0,.9),transparent 85%)}
+.dhead .hand{position:relative;font-family:var(--hand);font-size:13px;color:var(--gold);margin-bottom:2px}
+.dhead .big{position:relative;font-family:var(--serif);font-size:27px;font-weight:600;letter-spacing:1px;
+  background:linear-gradient(180deg,#F4EDDC 30%,#D8CCAF 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.dhead .sub{position:relative;font-size:10.5px;color:var(--sub);margin-top:3px}
+.dhead .date{position:absolute;right:22px;top:8px;writing-mode:vertical-rl;font-size:9px;letter-spacing:3px;color:var(--place);border-left:1px solid var(--line-soft);padding-left:8px;height:62px}
+
+/* Hero 输入胶囊：描边金降浊，去外发光 */
+.hero-in{margin:0 22px;display:flex;align-items:center;gap:7px;background:linear-gradient(150deg,var(--s2),var(--s1));border:1px solid rgba(168,127,63,.28);border-radius:999px;padding:12px 16px;font-size:11px;color:var(--place);box-shadow:inset 0 1px 0 rgba(203,178,130,.08)}
+.hero-in .ar{margin-left:auto;color:var(--gold)}
+
+/* 间距节奏：段落间距拉开档位（22 / 34 / 40），不再均匀 */
+.moodscroll{display:flex;gap:8px;overflow:hidden;padding:0 22px;margin-top:34px}
+.mcap{flex-shrink:0;display:flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;border:1px solid var(--line-soft);font-size:10px;color:var(--sub)}
+.mcap .em{font-size:13px;opacity:.7}
+.mcap.on{border-color:rgba(168,127,63,.55);background:var(--gold-soft);color:var(--gold-hi);font-weight:600;box-shadow:0 0 10px rgba(168,127,63,.12)}
+.mcap.on .em{opacity:1}
+.mcap.ghost{opacity:.45}
+
+/* 舞台卡：光区压暗，名字区金色仅留英文小字 */
+.stage{margin:26px 22px 0;background:linear-gradient(170deg,var(--s2),var(--s1) 45%);border:1px solid var(--line);border-radius:22px;overflow:hidden;position:relative}
+.stage::before{content:'';position:absolute;top:0;left:16%;right:16%;height:1px;background:linear-gradient(90deg,transparent,rgba(203,178,130,.28),transparent);z-index:3}
+.stage-hero{height:104px;position:relative;display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(90% 100% at 50% 108%,rgba(200,140,60,.20),rgba(168,127,63,.05) 55%,transparent 78%)}
+.stage-hero .bloom{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:150px;height:54px;background:radial-gradient(50% 50% at 50% 50%,rgba(203,178,130,.28),transparent 70%);filter:blur(6px);animation:flicker 5.5s ease-in-out infinite}
+@keyframes flicker{0%,100%{opacity:.85}50%{opacity:1}}
+.glass{width:58px;height:44px;border-radius:8px 8px 12px 12px;background:linear-gradient(160deg,#A87F3F,#6E521f 70%,#503A12);position:relative;box-shadow:0 8px 20px rgba(0,0,0,.5),inset 0 4px 8px rgba(230,200,140,.3);overflow:hidden;z-index:2;margin-bottom:16px}
+.glass .liq{position:absolute;top:-40%;bottom:-40%;left:0;width:30px;background:linear-gradient(90deg,transparent,rgba(245,230,200,.28),transparent);animation:liquid 7s ease-in-out infinite}
+@keyframes liquid{0%{transform:translateX(-140%) rotate(12deg)}55%,100%{transform:translateX(260%) rotate(12deg)}}
+.stage-name{margin-top:-22px;position:relative;z-index:2;text-align:center}
+.stage-name .zh{font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:2px;color:var(--ink);text-shadow:0 2px 14px rgba(16,13,8,.9)}
+.stage-name .en{font-family:var(--hand);font-size:12px;color:var(--gold);margin-top:1px}
+.stage-body{padding:0 15px 15px}
+.stage-meta{display:flex;justify-content:center;gap:6px;margin:8px 0 10px}
+.pill{display:inline-flex;background:var(--s3);color:var(--sub);font-size:9.5px;padding:3px 10px;border-radius:999px}
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;border:1px solid rgba(168,127,63,.45);color:var(--gold-hi);font-size:9.5px;font-weight:600}
+.stage-reasons{background:rgba(10,8,6,.5);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.stage-reasons .rl{font-size:9px;font-weight:600;color:var(--gold);letter-spacing:2px;margin-bottom:4px}
+.stage-reasons .rr{font-size:9.5px;line-height:1.6;color:var(--ink)}
+
+/* ═══ 优化点 2 · 按钮系统 ═══
+   主按钮：古铜金渐变（明度整体下移一档），去强发光改微弱内高光+淡投影；
+   视觉重量与“暖白大标题”平衡，不再全场最亮 */
+.stage-act{display:flex;align-items:center;gap:9px}
+.btn-p{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;flex:1;height:38px;font-size:11.5px;font-weight:700;letter-spacing:1px;color:var(--on-gold);border-radius:999px;
+  background:linear-gradient(160deg,#BE9A55,#A87F3F 55%,#8A682E);
+  box-shadow:0 3px 12px rgba(0,0,0,.4),inset 0 1px 0 rgba(240,225,190,.35)}
+.btn-p .shim{position:absolute;top:-30%;bottom:-30%;left:0;width:22px;background:linear-gradient(90deg,transparent,rgba(250,240,215,.35),transparent);animation:shimmer 9s ease-in-out infinite}
+@keyframes shimmer{0%{transform:translateX(-130%) skewX(-18deg)}14%,100%{transform:translateX(380%) skewX(-18deg)}}
+.btn-t{font-size:11px;font-weight:600;color:var(--sub);padding:0 6px}
+.fav-ic{width:38px;height:38px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line-soft);border-radius:99px;color:var(--sub);font-size:14px;background:rgba(232,214,175,.03)}
+.fav-ic.on{color:var(--gold-hi);border-color:rgba(168,127,63,.5)}
+
+/* ═══ 优化点 3 · 空间节奏 ═══
+   精选集与上方拉开 40px 大留白 + 细分隔线，形成“段落呼吸” */
+.sec-row{display:flex;align-items:center;gap:12px;padding:0 22px;margin-top:40px;margin-bottom:12px}
+.sec{font-size:12px;font-weight:600;letter-spacing:2.5px}
+.sec-ln{flex:1;height:1px;background:var(--line)}
+.sec-more{font-size:9.5px;color:var(--place)}
+.colscroll{display:flex;gap:9px;overflow:hidden;padding:0 22px}
+.colc{flex-shrink:0;width:158px;border-radius:16px;padding:13px;position:relative;overflow:hidden;border:1px solid var(--line);background:linear-gradient(150deg,var(--s2),var(--s1))}
+.colc .no{font-family:var(--serif);font-size:16px;font-weight:600;color:var(--gold)}
+.colc .t{font-size:11.5px;font-weight:700;margin-top:3px}
+.colc .n{font-size:9px;color:var(--sub);margin-top:4px}
+.colc .wm{position:absolute;right:-4px;bottom:-12px;font-family:var(--serif);font-size:42px;font-weight:600;color:transparent;-webkit-text-stroke:1px rgba(203,178,130,.10);line-height:1}
+
+/* tabBar：激活文字柔金，金线缩短变含蓄 */
+.tabbar{display:flex;border-top:1px solid var(--line);background:rgba(16,13,8,.92);backdrop-filter:blur(10px);padding:9px 6px 11px;position:relative;z-index:2;margin-top:auto}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9.5px;color:var(--place)}
+.tab .ic{font-size:15px;line-height:1;opacity:.8}
+.tab.on{color:var(--gold-hi);font-weight:600}
+.tab.on .ic{opacity:1}
+.tab .bar{width:10px;height:2px;border-radius:99px;background:transparent}
+.tab.on .bar{background:var(--gold);box-shadow:0 0 6px rgba(168,127,63,.5)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- ── 注解栏 ── -->
+  <div class="notes">
+    <h1>精修版说明</h1>
+    <div class="hand">refinement notes</div>
+    <div class="note-item"><div class="ni-t">① 标题系统</div><div class="ni-b"><b>金色退出大标题</b>——大标题改暖白+纵向渐变（顶亮底暗，模拟烛光自上而下）；金色只留 kicker 与手写英文小字。背景水印"微醺"用 <b>mask-image 蒙版</b>向下渐隐，只造氛围不抢阅读。</div></div>
+    <div class="note-item"><div class="ni-t">② 按钮系统</div><div class="ni-b">主按钮从亮金渐变改为<b>古铜金渐变</b>（#BE9A55→#8A682E），去掉大面积发光投影，改微弱内高光+黑色淡投影——按钮仍然最重，但不再是"全场最亮的灯"。</div></div>
+    <div class="note-item"><div class="ni-t">③ 空间节奏</div><div class="ni-b">段落间距从均匀改为<b>档位化（22/34/40px）</b>；"随便逛逛"前 40px 大留白+细分隔线形成段落呼吸；金色总面积下降约 40%，视线落点集中到舞台卡。</div></div>
+    <div class="note-item"><div class="ni-t">氛围三层</div><div class="ni-b">顶部烛光（更暗更柔，7s 慢呼吸）＋ 四角暗角 vignette（收敛视线）＋ 5% 颗粒噪点（纸质肌理）。三层叠加即"氛围感"的工程配方。</div></div>
+    <div class="legend">交互逻辑零改动：所有按钮、入口、数据与交互契约 58 条一一对应，本页仅演示视觉与排版。配套学习文档见 learning-guide.md。</div>
+  </div>
+
+  <!-- ── 手机演示 ── -->
+  <div class="phone"><div class="frame">
+    <div class="amb"></div><div class="vignette"></div><div class="grain"></div>
+    <div class="statusbar"><span>9:41</span><span>调酒灵感</span><span>●●●</span></div>
+    <div class="screen">
+      <div class="dhead">
+        <div class="wm">微醺</div>
+        <div class="hand">good evening</div>
+        <div class="big">晚上好</div>
+        <div class="sub">今晚想喝点什么？</div>
+        <div class="date">八月十四 · 夜</div>
+      </div>
+      <div class="hero-in">✨ 说说今晚的心情…<span class="ar">→</span></div>
+      <div class="moodscroll">
+        <div class="mcap on"><span class="em">🎉</span>庆祝</div>
+        <div class="mcap"><span class="em">😌</span>放松</div>
+        <div class="mcap"><span class="em">🌙</span>独处</div>
+        <div class="mcap"><span class="em">👯</span>聚会</div>
+        <div class="mcap"><span class="em">🥂</span>微醺</div>
+        <div class="mcap ghost"><span class="em">😮‍💨</span>解压</div>
+      </div>
+      <div class="stage">
+        <div class="stage-hero"><div class="bloom"></div><div class="glass"><div class="liq"></div></div></div>
+        <div class="stage-name"><div class="zh">金汤力</div><div class="en">Gin &amp; Tonic</div></div>
+        <div class="stage-body">
+          <div class="stage-meta"><span class="pill">经典长饮</span><span class="badge">匹配 92%</span></div>
+          <div class="stage-reasons">
+            <div class="rl">为什么推荐这杯</div>
+            <div class="rr">· 契合「庆祝」：气泡干净利落<br>· 你酒柜里的金酒正好派上用场</div>
+          </div>
+          <div class="stage-act"><span class="btn-p">看看这杯<span class="shim"></span></span><span class="btn-t">换一杯</span><span class="fav-ic on">♥</span></div>
+        </div>
+      </div>
+      <div class="sec-row"><span class="sec">随便逛逛</span><span class="sec-ln"></span><span class="sec-more">滑动 ›</span></div>
+      <div class="colscroll">
+        <div class="colc"><div class="no">壹</div><div class="t">经典入门</div><div class="n">18 款 · 从零开始 ›</div><div class="wm">经典</div></div>
+        <div class="colc"><div class="no">贰</div><div class="t">低度微醺</div><div class="n">20 款 · 轻负担 ›</div><div class="wm">微醺</div></div>
+        <div class="colc" style="width:80px;opacity:.5"><div class="no">叁</div><div class="t">挑战</div></div>
+      </div>
+    </div>
+    <div class="tabbar">
+      <div class="tab on"><span class="ic">✦</span>发现<span class="bar"></span></div>
+      <div class="tab"><span class="ic">⚲</span>筛选<span class="bar"></span></div>
+      <div class="tab"><span class="ic">▤</span>资料库<span class="bar"></span></div>
+      <div class="tab"><span class="ic">♥</span>酒柜<span class="bar"></span></div>
+    </div>
+  </div></div>
+</div>
+</body>
+</html>

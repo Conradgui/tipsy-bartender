@@ -263,7 +263,7 @@
       "required": ["summary", "reasons", "story", "altText", "collectionIds"],
       "description": "Tier-1 · 文案内容。reasons 为结构化编辑性理由（可带 rationale/confidence 版本，见 Reason）。collectionIds 可扩展为数组。",
       "properties": {
-        "summary": { "type": "string", "minLength": 1, "description": "Above-the-Fold 推荐语。" },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 36, "description": "Above-the-Fold 推荐语。长度硬约束：≤36 字（发现页卡片 .t-body 28rpx 字号下≈2 行；超过会被 -webkit-line-clamp:2 截断）。短于 2 行（<19 字，仅 1 行）允许，UI 用 min-height:3.2em 预留 2 行高度以保持卡片高度一致。新增/修改文案必须落在此范围，不得凭空拉长或缩写失真。" },
         "reasons": {
           "type": "array", "minItems": 1, "maxItems": 3,
           "items": { "$ref": "#/definitions/Reason" },

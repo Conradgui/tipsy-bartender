@@ -2,15 +2,17 @@ import { DRINKS, getDrinkById, DISCOVERY_COLLECTIONS } from '../../utils/drinks'
 import { LIQUID } from '../../utils/tokens';
 import { hasSeenIntro, markSeenIntro, isFavorite, toggleFavorite, getFavorites } from '../../utils/storage';
 import { setAppliedFilter, setDraftFilter } from '../../utils/filter-store';
-import { recordEvent, getMakeCompleteCount, pickMatchCopy, isColdUser } from '../../utils/behavior';
+import { recordEvent, getMakeCompleteCount, pickMatchCopy } from '../../utils/behavior';
 import { setContext, getContext, consumePendingReroll } from '../../utils/context-store';
 import { buildExplorationBand, RankedDrink } from '../../utils/recommend';
 import { collectHaveIngredients } from '../../utils/buying-analysis';
 import { setTabBarHidden } from '../../utils/ui-bus';
+import { MOOD, CABINET, SPARKLE } from '../../utils/icons';
 
 interface RecVM {
   id: string;
   name: string;
+  enName: string;
   category: string;
   summary: string;
   glass: string;
@@ -21,6 +23,13 @@ interface RecVM {
   reasons: string[];
 }
 
+// 心情标签项：UI label（庆祝/开心/…）+ 图标 + canonical value（热闹/开心/… 匹配现有 moodTags 数据）
+interface MoodItem {
+  label: string;
+  icon: string;
+  value: string;
+}
+
 // 由 RankedDrink 构建展示 VM（含杯型渐变色与收藏态）
 function buildRec(r: RankedDrink): RecVM {
   const d = getDrinkById(r.id)!;
@@ -28,6 +37,7 @@ function buildRec(r: RankedDrink): RecVM {
   return {
     id: d.id,
     name: d.name,
+    enName: d.enName || '',
     category: d.category,
     summary: d.summary,
     glass: d.glass,
@@ -39,11 +49,14 @@ function buildRec(r: RankedDrink): RecVM {
   };
 }
 
-const MOODS = [
-  { emoji: '😌', label: '放松' },
-  { emoji: '😄', label: '开心' },
-  { emoji: '🥂', label: '热闹' },
-  { emoji: '🌙', label: '安静' }
+// 画布 54:5：6 个心情标签（UI label → canonical value，后者仍匹配现有 moodTags 数据）
+const MOODS: MoodItem[] = [
+  { ...MOOD.celebrate, value: '热闹' },
+  { ...MOOD.relax, value: '放松' },
+  { ...MOOD.alone, value: '安静' },
+  { ...MOOD.party, value: '开心' },
+  { ...MOOD.tipsy, value: '放松' },
+  { ...MOOD.destress, value: '放松' }
 ];
 
 // Hero B+ Quick Preference Sheet · 酒感（映射 drink.flavor.烈：轻盈=弱 / 平衡=中 / 浓烈=强）
@@ -61,14 +74,15 @@ function uid(prefix: string): string {
 Page({
   data: {
     greeting: '晚上好',
-    subtitle: '说说今晚的心情，我帮你挑一杯。',
+    greetingEn: 'good evening',   /* 画布 59:1：问候标题上方的英文 italic 点缀 */
+    subtitle: '今晚想喝点什么？',
     moods: MOODS,
     feels: FEELS,
     rec: {} as RecVM,
     // 高分探索带（算法产出，按 score 排序后旋转随机起点），换一杯在带内轮转
     recBand: [] as RankedDrink[],
     recBandPtr: 0,
-    collections: [] as { title: string; drinks: any[] }[],
+    collections: [] as { title: string; displayTitle: string; drinks: any[] }[],
     showIntro: false,
     introTitle: '微醺的调酒师',
     introBody: '选一个今晚的状态，我帮你挑一杯合适的。',
@@ -78,34 +92,43 @@ Page({
     cabinetMode: false,       // 买点信号开关：按收藏配料推荐
     // B4 / B9：心情原地推荐 + Session 内保留高亮
     thinking: false,
-    selectedMood: '',
+    selectedMood: '',       // UI label（庆祝/开心/...）
+    selectedMoodValue: '',  // canonical value（热闹/开心/...）
     // Hero B+ Quick Preference Sheet（Cold Mode 引导 / Warm 亦可复用）
-    heroPh: '不知道喝什么？我问你两个问题。',
+    heroPh: '说说今晚的心情…',
     showQuickPref: false,
-    qpMood: '',
-    qpFeel: ''
+    qpMood: '',             // UI label
+    qpMoodValue: '',        // canonical value
+    qpFeel: '',
+    /* 画布手绘 SVG vector 图标（替代系统 emoji） */
+    sparkleIcon: SPARKLE,
+    cabinetIconOff: CABINET,
+    cabinetIconOn: CABINET
   },
 
   onLoad() {
     const h = new Date().getHours();
     const greeting = h < 11 ? '早上好' : h < 18 ? '下午好' : '晚上好';
+    const greetingEn = h < 11 ? 'good morning' : h < 18 ? 'good afternoon' : 'good evening';
+    const COLLECTION_DISPLAY: Record<string, string> = {
+      '经典必喝': '经典入门',
+      '清爽易饮': '微醺时刻',
+      '风味进阶': '在家调酒'
+    };
     const collections = DISCOVERY_COLLECTIONS.map((title) => ({
       title,
+      displayTitle: COLLECTION_DISPLAY[title] || title,
       drinks: DRINKS.filter((d) => d.collection === title).map((d) => {
         const g = LIQUID[d.liquid];
-        return { id: d.id, name: d.name, glass: d.glass, c1: g.c1, c2: g.c2 };
+        return { id: d.id, name: d.name, enName: d.enName || '', glass: d.glass, c1: g.c1, c2: g.c2 };
       })
     }));
-    // Hero B+：Cold/Warm 自适应文案（阈值集中 → isColdUser）
-    const heroPh = isColdUser()
-      ? '不知道喝什么？我问你两个问题。'
-      : '按你近期的口味，挑一杯。';
     // 冷启动（无偏好）→ 多样带随机起点，给一杯真实存在的酒
     const first = this.rebuildBand(undefined, undefined);
     this.setData({
       greeting,
+      greetingEn,
       collections,
-      heroPh,
       hasFav: getFavorites().length > 0,
       matchCopy: pickMatchCopy({ made: getMakeCompleteCount(first.id) }),
       rec: buildRec(first)
@@ -125,9 +148,12 @@ Page({
     if (consumePendingReroll()) {
       this.reroll();
     }
-    // B9：恢复 Session 内保留的 mood 高亮
+    // B9：恢复 Session 内保留的 mood 高亮（以 canonical value 反查 UI label）
     const ctx = getContext();
-    if (ctx.mood) this.setData({ selectedMood: ctx.mood });
+    if (ctx.mood) {
+      const m = MOODS.find((item) => item.value === ctx.mood);
+      this.setData({ selectedMood: m ? m.label : ctx.mood, selectedMoodValue: ctx.mood });
+    }
     // 同步收藏态与酒柜开关可见性
     this.setData({
       hasFav: getFavorites().length > 0,
@@ -186,17 +212,24 @@ Page({
   onOpenQuickPref() {
     const ctx = getContext();
     setTabBarHidden(true); // 隐藏自定义 tabBar，避免其压在 QP 弹层之上造成叠层遮挡
+    const m = MOODS.find((item) => item.value === ctx.mood);
     this.setData({
       showQuickPref: true,
-      qpMood: ctx.mood || '',
+      qpMood: m ? m.label : (ctx.mood || ''),
+      qpMoodValue: ctx.mood || '',
       qpFeel: ctx.feel || ''
     });
   },
 
-  // Quick Preference Sheet：单选 Mood / Feel
+  // Quick Preference Sheet：单选 Mood（dataset 传 UI label，内部映射为 canonical value）
   onQpMood(e: any) {
-    const mood = e.currentTarget.dataset.mood;
-    this.setData({ qpMood: this.data.qpMood === mood ? '' : mood });
+    const label = e.currentTarget.dataset.mood;
+    const item = MOODS.find((m) => m.label === label);
+    const already = this.data.qpMood === label;
+    this.setData({
+      qpMood: already ? '' : label,
+      qpMoodValue: already ? '' : (item ? item.value : label)
+    });
   },
   onQpFeel(e: any) {
     const feel = e.currentTarget.dataset.feel;
@@ -204,12 +237,12 @@ Page({
   },
   onQpClose() {
     setTabBarHidden(false);
-    this.setData({ showQuickPref: false, qpMood: '', qpFeel: '' });
+    this.setData({ showQuickPref: false, qpMood: '', qpMoodValue: '', qpFeel: '' });
   },
 
   // 确认：写入 recommendationContext（不污染 filterState），组合 mood+feel 生成候选
   onQpConfirm() {
-    const mood = this.data.qpMood;
+    const mood = this.data.qpMoodValue;
     const feel = this.data.qpFeel;
     if (!mood && !feel) return; // 至少选一项才生效
     setContext({ mood: mood || undefined, feel: feel || undefined });
@@ -219,7 +252,14 @@ Page({
       recordEvent({ type: 'mood_select', mood, feel: feel || undefined, source: 'discover' });
     }
     setTabBarHidden(false);
-    this.setData({ showQuickPref: false, selectedMood: mood || '' });
+    this.setData({
+      showQuickPref: false,
+      selectedMood: this.data.qpMood,
+      selectedMoodValue: mood,
+      qpMood: '',
+      qpMoodValue: '',
+      qpFeel: ''
+    });
     const first = this.rebuildBand(mood, feel);
     this.applyRec(first, true);
   },
@@ -227,19 +267,22 @@ Page({
   // 直接推荐（Warm 用户跳过两问；复用当前 context.mood）
   onQpSkip() {
     setTabBarHidden(false);
-    this.setData({ showQuickPref: false, qpMood: '', qpFeel: '' });
+    this.setData({ showQuickPref: false, qpMood: '', qpMoodValue: '', qpFeel: '' });
     const first = this.rebuildBand(getContext().mood, getContext().feel);
     this.applyRec(first, false);
   },
 
+  // 直接点心情标签：dataset 传 UI label，内部映射为 canonical value 写入 context
   onPickMood(e: any) {
-    const mood = e.currentTarget.dataset.mood;
+    const label = e.currentTarget.dataset.mood;
+    const item = MOODS.find((m) => m.label === label);
+    const mood = item ? item.value : label;
     recordEvent({ type: 'mood_select', mood, source: 'discover' });
     // B4：原地推荐，不跳 Filter；B9：写入 Session 上下文
     setContext({ mood });
     // C5：同步写入 Filter 草稿，使筛选页打开即预选该 Mood（跨页继承）
     setDraftFilter({ mood });
-    this.setData({ selectedMood: mood });
+    this.setData({ selectedMood: label, selectedMoodValue: mood });
     const first = this.rebuildBand(mood, undefined);
     this.applyRec(first, true);
   },
@@ -276,7 +319,8 @@ Page({
       recBandPtr: ptr,
       rec: buildRec(r),
       matchCopy: pickMatchCopy({ made: getMakeCompleteCount(r.id), mood: ctx.mood }),
-      selectedMood: ctx.mood || ''
+      selectedMood: this.data.selectedMood,
+      selectedMoodValue: ctx.mood || ''
     });
     recordEvent({ type: 'recommendation_impression', drinkId: r.id, source: 'discover', presentationId: uid('pres') });
   },

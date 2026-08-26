@@ -4,7 +4,7 @@
   align-items: center;
   height: 40rpx;
   padding: 0 18rpx;
-  border: 1rpx solid var(--amber-ink);
+  border: 1rpx solid var(--amber-soft);
   border-radius: 999rpx;
   background: transparent;
 }
@@ -13,6 +13,6 @@
   font-size: 22rpx;
   font-weight: 600;
   letter-spacing: 0.3rpx;
-  color: var(--amber-ink);
+  color: var(--amber-soft);
   line-height: 1;
 }

@@ -10,6 +10,7 @@
     bindtap="switchTab"
   >
     <view class="tab {{selected === index ? 'tab--active' : ''}}">
+      <text class="tab__icon">{{item.icon}}</text>
       <text class="tab__label">{{item.text}}</text>
     </view>
   </view>

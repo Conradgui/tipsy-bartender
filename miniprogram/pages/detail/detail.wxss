@@ -1,20 +1,22 @@
 /* 顶栏由 page-shell 统一提供；详情页仅在 nav-extra 放推荐徽标与收藏 */
 
 .fav-top {
-  width: 64rpx;
-  height: 64rpx;
+  width: 52rpx;
+  height: 52rpx;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 38rpx;
-  color: var(--sub);
-  background: var(--white);
+  font-family: var(--font-sans);
+  font-size: 34rpx;
+  line-height: 1;
+  color: rgba(204, 179, 130, 0.5);   /* 未收藏：暗金，降低辨识度 */
+  background: var(--surface-fav);
   border-radius: 999rpx;
-  border: 1rpx solid var(--border);
+  border: 1rpx solid var(--amber-stroke);
 }
 .fav-top--on {
-  color: var(--amber-ink);
-  border-color: var(--amber-ink);
+  border-color: var(--amber-soft);
+  color: var(--amber-soft);          /* 已收藏：亮金实心 */
 }
 
 /* 程序化 Hero */
@@ -90,19 +92,19 @@
 /* BF4 · 用户可见「已调 N 次」（与分类胶囊同区，不挤占 3 条 Quick Facts） */
 .made-pill {
   display: inline-block;
-  background: var(--amber-tint);
-  color: var(--amber-ink);
+  background: rgba(168, 128, 64, 0.18);
+  color: var(--amber-soft);
   font-size: 22rpx;
   font-weight: 600;
   padding: 6rpx 18rpx;
   border-radius: 999rpx;
 }
 
-/* 分类胶囊 / Quick Facts */
+/* 分类胶囊 / Quick Facts（画布 54:86：琥珀色 tint + 金文字） */
 .cat-pill {
   display: inline-block;
-  background: var(--teal-tint);
-  color: var(--teal);
+  background: rgba(168, 128, 64, 0.18);
+  color: var(--amber-soft);
   font-size: 22rpx;
   font-weight: 600;
   padding: 6rpx 18rpx;
@@ -115,17 +117,21 @@
   margin-bottom: 23rpx;
 }
 
-/* AI 摘要卡 */
+/* AI 摘要卡（画布 54:89：深色半透底 + 金描边） */
 .summary-card {
-  background: var(--cream);
+  background: var(--surface-card);
+  border: 1rpx solid var(--amber-stroke);
   border-radius: 28rpx;
   padding: 36rpx 38rpx;
   margin-bottom: 27rpx;
+  position: relative;
+  overflow: hidden;
 }
 .summary-text {
   color: var(--ink);
   line-height: 1.75;
   letter-spacing: 0.5rpx;
+  font-family: var(--font-italic);  /* 摘要带 italic 装饰 */
 }
 /* 下滑提示 */
 .scroll-hint {
@@ -146,10 +152,17 @@
   margin-bottom: 16rpx;
 }
 .reason__check {
-  color: var(--teal);
-  font-weight: 700;
-  font-size: 30rpx;
-  line-height: 1.6;
+  width: 30rpx;
+  height: 30rpx;
+  margin-top: 4rpx;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-size: 26rpx;
+  line-height: 1;
+  color: var(--amber-soft);
 }
 .reason__text {
   flex: 1;
@@ -172,13 +185,13 @@
 .flavor-track {
   flex: 1;
   height: 16rpx;
-  background: var(--border);
+  background: rgba(15, 13, 8, 1);
   border-radius: 999rpx;
   overflow: hidden;
 }
 .flavor-fill {
   height: 100%;
-  background: var(--teal);
+  background: var(--amber-soft);
   border-radius: 999rpx;
 }
 .flavor-val {
@@ -195,24 +208,29 @@
   gap: 16rpx;
 }
 .scene-pill {
-  background: var(--teal-tint);
-  color: var(--teal);
+  background: rgba(168, 128, 64, 0.18);
+  color: var(--amber-soft);
   font-size: 26rpx;
   font-weight: 500;
   padding: 12rpx 24rpx;
   border-radius: 999rpx;
 }
 
-/* 配方 */
+/* 配方（画布 54:104：深色半透底 + 金描边） */
 .recipe-card {
+  background: var(--surface-card);
+  border: 1rpx solid var(--amber-stroke);
+  border-radius: 28rpx;
   padding: 8rpx 31rpx;
+  position: relative;
+  overflow: hidden;
 }
 .recipe-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 23rpx 0;
-  border-bottom: 1rpx solid var(--border);
+  border-bottom: 1rpx solid var(--amber-stroke);
 }
 .recipe-row:last-child {
   border-bottom: none;
@@ -235,11 +253,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--teal-tint);
-  color: var(--teal);
+  background: rgba(168, 128, 64, 0.18);
+  color: var(--amber-soft);
   font-weight: 600;
   font-size: 26rpx;
   border-radius: 999rpx;
+  border: 1rpx solid rgba(204, 179, 130, 0.6);
 }
 .step__text {
   flex: 1;
@@ -276,8 +295,8 @@
   align-items: center;
   gap: 16rpx;
   padding: 16rpx 31rpx;
-  background: var(--white);
-  border-top: 1rpx solid var(--border);
+  background: var(--surface-fav);
+  border-top: 1rpx solid var(--amber-stroke);
   z-index: 100;
 }
 .sticky-main {
@@ -347,7 +366,8 @@
 }
 .done-sheet {
   width: 100%;
-  background: var(--white);
+  background: var(--surface-fav);
+  border: 1rpx solid var(--amber-stroke);
   border-radius: 44rpx;
   padding: 48rpx 40rpx 40rpx;
   display: flex;
@@ -375,12 +395,24 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 10rpx;
   background: var(--teal-tint);
   color: var(--teal);
   font-size: 28rpx;
   font-weight: 600;
   border-radius: var(--radius-inner);
   margin-top: 16rpx;
+}
+.done-status__icon {
+  width: 28rpx;
+  height: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-size: 24rpx;
+  line-height: 1;
+  color: var(--teal);
 }
 .done-link {
   width: 100%;
@@ -413,9 +445,9 @@
   border-radius: 999rpx;
   font-size: 30rpx;
   font-weight: 600;
-  background: var(--white);
+  background: var(--surface-fav);
   color: var(--sub);
-  border: 1rpx solid var(--border);
+  border: 1rpx solid var(--amber-stroke);
 }
 .mix-step-prev,
 .mix-step-exit {
@@ -423,7 +455,7 @@
   flex-shrink: 0;
 }
 .mix-step-exit {
-  color: var(--amber-ink);
+  color: var(--amber-soft);
   border-color: var(--amber-tint-2);
 }
 .mix-step-exit:active {
@@ -443,7 +475,8 @@
 }
 .exit-sheet {
   width: 100%;
-  background: var(--white);
+  background: var(--surface-fav);
+  border: 1rpx solid var(--amber-stroke);
   border-radius: 44rpx;
   padding: 48rpx 40rpx 40rpx;
   display: flex;

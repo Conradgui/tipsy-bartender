@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Hero 高度策略模拟器</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #f5f5f3; color: #2c2c2a; padding: 20px 16px 40px; }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
+  .lead { font-size: 13px; color: #5f5e5a; line-height: 1.6; margin-bottom: 20px; }
+  .btns { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+  .btns button { padding: 9px 16px; border: 1px solid #d3d1c7; border-radius: 10px; background: #fff; font-size: 13px; color: #2c2c2a; cursor: pointer; transition: all .15s; }
+  .btns button.active { background: #eaf3de; border-color: #639922; color: #27500a; font-weight: 600; }
+  .slider-row { margin-bottom: 22px; }
+  .slider-row label { font-size: 13px; color: #5f5e5a; display: block; margin-bottom: 6px; }
+  .slider-row label strong { color: #2c2c2a; font-size: 15px; }
+  input[type=range] { width: 100%; accent-color: #ba7517; height: 28px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
+  .card { border-radius: 12px; padding: 14px 12px; text-align: center; }
+  .card .lab { font-size: 11px; color: #5f5e5a; margin-bottom: 6px; }
+  .card .val { font-size: 24px; font-weight: 600; }
+  .card .bar { margin-top: 10px; border-radius: 6px; transition: height .2s; }
+  .c-gray { background: #f1efe8; }
+  .c-green { background: #eaf3de; border: 2px solid #639922; }
+  .c-blue { background: #f1efe8; }
+  .phone { display: flex; justify-content: center; margin-bottom: 20px; }
+  .phone-frame { width: 200px; border: 1px solid #b4b2a9; border-radius: 22px; overflow: hidden; background: #14181a; box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+  .phone-top { background: #22262a; padding: 9px 12px; text-align: center; font-size: 11px; color: #9aa6a2; }
+  .phone-screen { height: 360px; position: relative; padding: 8px; }
+  .hero-bar { position: absolute; left: 8px; right: 8px; top: 8px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; transition: height .2s, background .2s, color .2s; }
+  .content-area { position: absolute; left: 8px; right: 8px; bottom: 8px; background: #2c3136; border: 1px solid #3a4145; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #9aa6a2; transition: all .2s; }
+  .note { padding: 14px; background: #faeeda; border-radius: 12px; font-size: 12px; color: #854f0b; line-height: 1.7; }
+  .note b { color: #633806; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Hero 高度策略模拟器</h1>
+  <p class="lead">当前推荐写法：<code>clamp(280px, 42vh, 360px)</code>。平时按屏幕高度 42% 等比走；屏幕太小（如 SE）被地板 280px 托住，屏幕太大（如 Pro Max）被天花板 360px 压住。拖动滑块或点机型按钮观察变化。</p>
+
+  <div class="btns">
+    <button id="btnSE" onclick="setDevice('se')">iPhone SE (667)</button>
+    <button id="btn14" onclick="setDevice('14')">iPhone 14 (844)</button>
+    <button id="btn14P" onclick="setDevice('14p')">14 Pro (852)</button>
+    <button id="btnPM" onclick="setDevice('pm')">14 Pro Max (926)</button>
+    <button id="btnCustom" onclick="setDevice('custom')">自定义</button>
+  </div>
+
+  <div class="slider-row">
+    <label>屏幕高度：<strong id="hVal">844</strong> px</label>
+    <input type="range" id="hSlider" min="667" max="932" value="844" step="1" oninput="onSlide()">
+  </div>
+
+  <div class="cards">
+    <div class="card c-gray">
+      <div class="lab">纯比例 (42vh)</div>
+      <div class="val" id="valVH" style="color:#ba7517;">354px</div>
+      <div class="bar" id="barVH" style="height:88px;background:#ef9f27;"></div>
+    </div>
+    <div class="card c-green">
+      <div class="lab" style="color:#3b6d11;font-weight:600;">clamp 推荐</div>
+      <div class="val" id="valClamp" style="color:#1d9e75;">354px</div>
+      <div class="bar" id="barClamp" style="height:88px;background:#1d9e75;"></div>
+    </div>
+    <div class="card c-blue">
+      <div class="lab">内容区剩余</div>
+      <div class="val" id="valRest" style="color:#185fa5;">490px</div>
+      <div class="bar" id="barRest" style="height:90px;background:#e6f1fb;border:1px solid #b5d4f4;"></div>
+    </div>
+  </div>
+
+  <div class="phone">
+    <div class="phone-frame">
+      <div class="phone-top" id="phoneLabel">iPhone 14 (844px)</div>
+      <div class="phone-screen">
+        <div class="hero-bar" id="heroBar">Hero 区域</div>
+        <div class="content-area" id="contentArea">推荐卡 + 探索区</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>怎么看：</b>拖到 <b>SE(667px)</b> → Hero 被地板托在 280px（不再变小，避免小屏显小）；拖到 <b>Pro Max(926px)</b> → Hero 被天花板压在 360px（不再变大，避免大屏过高挤内容）；中间机型（14/14Pro）按真实 42% 比例。若想调整 280/360 上下限，告诉我即可。
+  </div>
+</div>
+
+<script>
+const devices = { se: 667, 14: 844, 14p: 852, pm: 926 };
+const FLOOR = 280, CEIL = 360, RATIO = 0.42;
+let currentH = 844;
+
+function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+function update() {
+  const vhVal = Math.round(currentH * RATIO);
+  const clamped = clamp(vhVal, FLOOR, CEIL);
+  const rest = Math.round(currentH - 100 - clamped);
+
+  document.getElementById('hVal').textContent = currentH;
+  document.getElementById('valVH').textContent = vhVal + 'px';
+  document.getElementById('valClamp').textContent = clamped + 'px';
+  document.getElementById('valRest').textContent = rest + 'px';
+
+  const scale = 100 / 400;
+  document.getElementById('barVH').style.height = Math.max(20, vhVal * scale) + 'px';
+  document.getElementById('barClamp').style.height = Math.max(20, clamped * scale) + 'px';
+  document.getElementById('barRest').style.height = Math.max(20, Math.min(rest * scale, 100)) + 'px';
+
+  const mockupH = 360;
+  const heroPx = Math.round(clamped * (mockupH / currentH));
+  const contentTop = 8 + heroPx + 8;
+  const hb = document.getElementById('heroBar');
+  hb.style.height = heroPx + 'px';
+  const ca = document.getElementById('contentArea');
+  ca.style.top = contentTop + 'px';
+  ca.style.height = Math.max(40, mockupH - contentTop - 8) + 'px';
+
+  if (vhVal !== clamped) {
+    document.getElementById('valClamp').style.color = vhVal < clamped ? '#0f6e56' : '#ba7517';
+    hb.style.background = vhVal < clamped
+      ? 'linear-gradient(135deg, rgba(29,158,117,.45), rgba(29,158,117,.7))'
+      : 'linear-gradient(135deg, rgba(186,117,23,.45), rgba(186,117,23,.7))';
+    hb.style.color = '#fff';
+  } else {
+    document.getElementById('valClamp').style.color = '#1d9e75';
+    hb.style.background = 'linear-gradient(135deg, rgba(217,139,43,.28), rgba(217,139,43,.5))';
+    hb.style.color = '#e8a94b';
+  }
+}
+
+function setDevice(d) {
+  if (d === 'custom') { document.getElementById('hSlider').focus(); return; }
+  currentH = devices[d];
+  document.getElementById('hSlider').value = currentH;
+  const labels = { se:'iPhone SE (667px)', 14:'iPhone 14 (844px)', 14p:'14 Pro (852px)', pm:'14 Pro Max (926px)' };
+  document.getElementById('phoneLabel').textContent = labels[d];
+  ['SE','14','14P','PM','Custom'].forEach(k => {
+    const el = document.getElementById('btn' + k);
+    const on = (k === d.charAt(0).toUpperCase() + d.slice(1));
+    el.classList.toggle('active', on);
+  });
+  update();
+}
+
+function onSlide() {
+  currentH = parseInt(document.getElementById('hSlider').value);
+  document.getElementById('phoneLabel').textContent = '自定义 (' + currentH + 'px)';
+  ['SE','14','14P','PM','Custom'].forEach(k => document.getElementById('btn' + k).classList.remove('active'));
+  document.getElementById('btnCustom').classList.add('active');
+  update();
+}
+update();
+</script>
+</body>
+</html>

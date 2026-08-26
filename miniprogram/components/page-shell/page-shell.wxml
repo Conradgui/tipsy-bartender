@@ -1,4 +1,9 @@
-<!-- 统一页面外壳：固定顶栏（状态栏/胶囊避让）+ 可滚动 body -->
+<!-- 统一页面外壳：固定顶栏（状态栏/胶囊避让）+ 可滚动 body + 画布辉光层 -->
+<view class="glows" wx:if="{{glows !== 'none'}}">
+  <view wx:if="{{glows === 'bg-bottom'}}" class="glow-bg"></view>
+  <view wx:else class="glow-top"></view>
+  <view class="glow-bottom"></view>
+</view>
 <view class="shell" style="{{styleVars}}">
   <view class="nav" style="height:var(--page-top);padding-top:var(--status-bar-height);">
     <view wx:if="{{showBack}}" class="nav__back" bindtap="onBack">‹</view>

@@ -1,19 +1,21 @@
 <page-shell tab="{{true}}">
   <view class="page">
-    <!-- 顶部问候（情绪与邀请） -->
+    <!-- 顶部问候（情绪与邀请，画布 54:3 + 59:1 英文 italic 点缀） -->
     <view class="hero-head">
-      <view class="t-display greeting">{{greeting}}</view>
-      <view class="t-sub subtitle">{{subtitle}}</view>
+      <text class="greeting-en">{{greetingEn}}</text>
+      <view class="greeting">{{greeting}}</view>
+      <view class="subtitle">{{subtitle}}</view>
     </view>
 
-    <!-- Hero 输入卡（Hero B+：点按打开 Quick Preference Sheet，问两个问题帮我挑一杯） -->
+    <!-- Hero 输入卡（Hero B+：点按打开 Quick Preference Sheet，画布 54:4 + 54:541 顶光） -->
     <view class="hero-card" bindtap="onOpenQuickPref">
-      <text class="sparkle">✨</text>
+      <view class="card-top-light"></view>
+      <image class="hero__sparkle" src="{{sparkleIcon}}" mode="aspectFit"></image>
       <text class="hero-ph">{{heroPh}}</text>
-      <text class="arrow">→</text>
+      <text class="hero-arrow">→</text>
     </view>
 
-    <!-- 心情快捷区 -->
+    <!-- 心情快捷区（画布 54:5：手绘 SVG vector 图标，替代系统 emoji） -->
     <view class="mood-row">
       <view
         wx:for="{{moods}}"
@@ -22,42 +24,51 @@
         data-mood="{{item.label}}"
         bindtap="onPickMood"
       >
-        <text class="mood__emoji">{{item.emoji}}</text>
+        <image class="mood__icon" src="{{item.icon}}" mode="aspectFit"></image>
         <text class="mood__label">{{item.label}}</text>
       </view>
     </view>
 
-    <!-- 买点信号开关：按收藏配料推荐（有收藏才显示） -->
-    <view wx:if="{{hasFav}}" class="cabinet-toggle {{cabinetMode ? 'cabinet-toggle--on' : ''}}" bindtap="onCabinetToggle">
-      <text class="cabinet-toggle__icon">{{cabinetMode ? '🥃' : '🗄'}}</text>
+    <!-- 买点信号开关：按收藏配料推荐（画布 54:6：抽屉 SVG，始终显示引导位） -->
+    <view class="cabinet-toggle {{cabinetMode ? 'cabinet-toggle--on' : ''}}" bindtap="onCabinetToggle">
+      <image class="cabinet__icon" src="{{cabinetMode ? cabinetIconOn : cabinetIconOff}}" mode="aspectFit"></image>
       <text class="cabinet-toggle__label">按我的酒柜推荐</text>
     </view>
 
-    <!-- 推荐区（无 section label，卡片紧贴上方内容） -->
+    <!-- 推荐区（画布 54:7 + 54:542 顶光） -->
     <view wx:if="{{thinking}}" class="rec-thinking">为你挑一杯…</view>
     <view class="rec-card card" data-id="{{rec.id}}" bindtap="onOpenDrink">
+      <view class="card-top-light"></view>
       <view class="rec-top">
         <view class="kicker">今晚这一杯</view>
         <match-badge text="{{matchCopy}}"></match-badge>
       </view>
-      <view class="rec-name t-h2">{{rec.name}}</view>
+      <view class="rec-name">
+        <text>{{rec.name}}</text>
+        <text wx:if="{{rec.enName}}" class="rec-name__en rec-en">{{rec.enName}}</text>
+      </view>
       <view class="rec-summary t-body">{{rec.summary}}</view>
       <view wx:if="{{rec.reasons.length}}" class="rec-reasons">
         <view class="rec-reasons__header">
-          <view class="rec-reasons__label t-meta">为什么推荐这杯</view>
+          <view class="rec-reasons__label">为什么推荐这杯</view>
           <view class="cat-pill">{{rec.category}}</view>
         </view>
         <view wx:for="{{rec.reasons}}" wx:key="index" wx:if="{{index < 2}}" class="rec-reason">· {{item}}</view>
       </view>
       <view class="rec-actions">
         <view class="btn-primary rec-view" catchtap="onOpenDrink" data-id="{{rec.id}}">看看这杯</view>
-        <view class="btn-text rec-swap" catchtap="onSwap">换一杯</view>
-        <view class="fav-btn {{rec.fav ? 'fav-btn--on' : ''}}" catchtap="onToggleFav">{{rec.fav ? '♥' : '♡'}}</view>
+        <view class="rec-swap" catchtap="onSwap">换一杯</view>
+        <view class="fav-btn {{rec.fav ? 'fav-btn--on' : ''}}" catchtap="onToggleFav">
+          <text class="fav-btn__heart">♥</text>
+        </view>
       </view>
     </view>
 
     <!-- 探索区（3 个策展入口全部直接可见，点击 → 资料库按精选集筛选，修 P0-E / A2） -->
-    <view class="section-label t-section">随便逛逛</view>
+    <view class="section-header">
+      <view class="section-label t-section">随便逛逛</view>
+      <text class="section-label-en">Browse</text>
+    </view>
     <view class="col-grid">
       <view
         wx:for="{{collections}}"
@@ -66,7 +77,7 @@
         bindtap="onOpenCollection"
         data-collection="{{item.title}}"
       >
-        <view class="col-card__title t-sub">{{item.title}}</view>
+        <view class="col-card__title t-sub">{{item.displayTitle}}</view>
         <view class="col-card__count t-meta">{{item.drinks.length}} 款 ›</view>
       </view>
     </view>
@@ -86,6 +97,10 @@
 
 <!-- Hero B+ Quick Preference Sheet（底部弹层：Mood + Feel 轻量引导，写入 recommendationContext） -->
 <view wx:if="{{showQuickPref}}" class="qp-mask" bindtap="onQpClose">
+  <view class="glows glows--modal">
+    <view class="glow-top"></view>
+    <view class="glow-bottom"></view>
+  </view>
   <view class="qp-sheet" catchtap="noop">
     <view class="qp-grab"></view>
     <view class="qp-title t-h2">今晚想喝什么感觉？</view>
@@ -101,7 +116,6 @@
           data-mood="{{item.label}}"
           bindtap="onQpMood"
         >
-          <text class="qp-chip__emoji">{{item.emoji}}</text>
           <text class="qp-chip__label">{{item.label}}</text>
         </view>
       </view>

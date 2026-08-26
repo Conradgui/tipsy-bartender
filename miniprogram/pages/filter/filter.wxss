@@ -4,7 +4,8 @@
 .group__label {
   margin-bottom: 23rpx;
   font-weight: 600;
-  color: var(--ink);
+  color: var(--amber-soft);
+  font-family: var(--font-serif);
 }
 .chips {
   display: flex;
@@ -19,19 +20,21 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: var(--white);
-  border: 1rpx solid var(--border);
+  background: rgba(33, 26, 18, 0.25);
+  border: 1rpx solid var(--amber-stroke);
   border-radius: 28rpx;
   padding: 31rpx;
   transition: background 0.12s ease, transform 0.12s ease;
 }
 .more__row:active {
-  background: var(--cream);
+  background: rgba(33, 26, 18, 0.45);
   transform: scale(var(--press-scale));
 }
 .more__arrow {
-  font-size: 36rpx;
-  color: var(--place);
+  font-family: var(--font-sans);
+  font-size: 30rpx;
+  line-height: 1;
+  color: var(--amber-soft);
 }
 
 .cta-fixed {
@@ -40,7 +43,8 @@
   right: 0;
   bottom: calc(var(--tabbar-height) + env(safe-area-inset-bottom));
   padding: 16rpx 31rpx;
-  background: var(--cream);
+  background: var(--bg);
+  border-top: 1rpx solid var(--amber-stroke);
   z-index: 200; /* 高于自定义 tabBar(100)，避免入场时被遮挡 */
 }
 .cta-btn {
@@ -53,8 +57,22 @@
 
 /* B8：清除全部入口 */
 .clear-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
   margin-top: 26rpx;
-  text-align: center;
   font-size: 26rpx;
-  color: var(--amber-ink);
+  color: var(--amber-soft);
+}
+.clear-link__icon {
+  width: 24rpx;
+  height: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-size: 22rpx;
+  line-height: 1;
+  color: var(--amber-soft);
 }

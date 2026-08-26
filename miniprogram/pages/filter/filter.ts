@@ -4,12 +4,12 @@ import { setAppliedFilter, getAppliedFilter, getDraftFilter, setDraftFilter, cle
 import { setContext } from '../../utils/context-store';
 import { recordEvent } from '../../utils/behavior';
 
-interface ChipVM { label: string; on: boolean; }
+interface ChipVM { label: string; value?: string; on: boolean; }
 interface GroupVM { key: string; label: string; chips: ChipVM[]; }
 
-function selOf(groups: GroupVM[], key: string): string[] {
+function selOf(groups: GroupVM[], key: string, field: 'label' | 'value' = 'label'): string[] {
   const g = groups.find((gr) => gr.key === key);
-  return g ? g.chips.filter((c) => c.on).map((c) => c.label) : [];
+  return g ? g.chips.filter((c) => c.on).map((c) => (field === 'value' ? (c.value || c.label) : c.label)) : [];
 }
 
 Page({
@@ -33,10 +33,12 @@ Page({
         key: 'mood',
         label: '心情',
         chips: [
-          { label: '放松', on: false },
-          { label: '开心', on: false },
-          { label: '热闹', on: false },
-          { label: '安静', on: false }
+          { label: '庆祝', value: '热闹', on: false },
+          { label: '放松', value: '放松', on: false },
+          { label: '独处', value: '安静', on: false },
+          { label: '聚会', value: '开心', on: false },
+          { label: '微醺', value: '放松', on: false },
+          { label: '解压', value: '放松', on: false }
         ]
       },
       {
@@ -67,8 +69,8 @@ Page({
   restoreDraft() {
     const d = getDraftFilter();
     const groups = this.data.groups.map((g) => {
-      const onLabels = g.key === 'base' ? d.bases : g.key === 'feel' ? d.feels : g.key === 'mood' ? (d.mood ? [d.mood] : []) : (d.condPref ? [d.condPref] : []);
-      return { ...g, chips: g.chips.map((c) => ({ ...c, on: onLabels.indexOf(c.label) >= 0 })) };
+      const onValues = g.key === 'base' ? d.bases : g.key === 'feel' ? d.feels : g.key === 'mood' ? (d.mood ? [d.mood] : []) : (d.condPref ? [d.condPref] : []);
+      return { ...g, chips: g.chips.map((c) => ({ ...c, on: onValues.indexOf(g.key === 'mood' ? (c.value || c.label) : c.label) >= 0 })) };
     });
     this.setData({ groups, 'more.scene': d.scene, 'more.acidPref': d.acidPref, 'more.bitterPref': d.bitterPref || '', 'more.bodyPref': d.bodyPref || '' });
   },
@@ -79,7 +81,7 @@ Page({
     setDraftFilter({
       bases: selOf(groups, 'base'),
       feels: selOf(groups, 'feel'),
-      mood: selOf(groups, 'mood').slice(-1)[0] || '',
+      mood: selOf(groups, 'mood', 'value').slice(-1)[0] || '',
       condPref: condChip.length ? condChip[0].label : '',
       scene: this.data.more.scene,
       acidPref: this.data.more.acidPref,
@@ -94,7 +96,7 @@ Page({
     const sel: FilterSel = {
       bases: selOf(groups, 'base'),
       feels: selOf(groups, 'feel'),
-      mood: selOf(groups, 'mood').slice(-1)[0] || '',
+      mood: selOf(groups, 'mood', 'value').slice(-1)[0] || '',
       condPref: condChip.length ? condChip[0].label : '',
       scene: this.data.more.scene,
       acidPref: this.data.more.acidPref,
@@ -172,7 +174,7 @@ Page({
     const sel: FilterSel = {
       bases: selOf(groups, 'base'),
       feels: selOf(groups, 'feel'),
-      mood: selOf(groups, 'mood').slice(-1)[0] || '',
+      mood: selOf(groups, 'mood', 'value').slice(-1)[0] || '',
       condPref: condChip.length ? condChip[0].label : '',
       scene: this.data.more.scene,
       acidPref: this.data.more.acidPref,

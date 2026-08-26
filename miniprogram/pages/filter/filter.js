@@ -5,9 +5,10 @@ var filter_1 = require("../../utils/filter");
 var filter_store_1 = require("../../utils/filter-store");
 var context_store_1 = require("../../utils/context-store");
 var behavior_1 = require("../../utils/behavior");
-function selOf(groups, key) {
+function selOf(groups, key, field) {
+    if (field === void 0) { field = 'label'; }
     var g = groups.find(function (gr) { return gr.key === key; });
-    return g ? g.chips.filter(function (c) { return c.on; }).map(function (c) { return c.label; }) : [];
+    return g ? g.chips.filter(function (c) { return c.on; }).map(function (c) { return field === 'value' ? (c.value || c.label) : c.label; }) : [];
 }
 Page({
     data: {
@@ -30,10 +31,12 @@ Page({
                 key: 'mood',
                 label: '心情',
                 chips: [
-                    { label: '放松', on: false },
-                    { label: '开心', on: false },
-                    { label: '热闹', on: false },
-                    { label: '安静', on: false }
+                    { label: '庆祝', value: '热闹', on: false },
+                    { label: '放松', value: '放松', on: false },
+                    { label: '独处', value: '安静', on: false },
+                    { label: '聚会', value: '开心', on: false },
+                    { label: '微醺', value: '放松', on: false },
+                    { label: '解压', value: '放松', on: false }
                 ]
             },
             {
@@ -63,8 +66,8 @@ Page({
     restoreDraft() {
         var d = (0, filter_store_1.getDraftFilter)();
         var groups = this.data.groups.map(function (g) {
-            var onLabels = g.key === 'base' ? d.bases : g.key === 'feel' ? d.feels : g.key === 'mood' ? (d.mood ? [d.mood] : []) : (d.condPref ? [d.condPref] : []);
-            return Object.assign({}, g, { chips: g.chips.map(function (c) { return Object.assign({}, c, { on: onLabels.indexOf(c.label) >= 0 }); }) });
+            var onValues = g.key === 'base' ? d.bases : g.key === 'feel' ? d.feels : g.key === 'mood' ? (d.mood ? [d.mood] : []) : (d.condPref ? [d.condPref] : []);
+            return Object.assign({}, g, { chips: g.chips.map(function (c) { return Object.assign({}, c, { on: onValues.indexOf(g.key === 'mood' ? (c.value || c.label) : c.label) >= 0 }); }) });
         });
         this.setData({ groups: groups, 'more.scene': d.scene, 'more.acidPref': d.acidPref, 'more.bitterPref': d.bitterPref || '', 'more.bodyPref': d.bodyPref || '' });
     },
@@ -74,7 +77,7 @@ Page({
         (0, filter_store_1.setDraftFilter)({
             bases: selOf(groups, 'base'),
             feels: selOf(groups, 'feel'),
-            mood: selOf(groups, 'mood').slice(-1)[0] || '',
+            mood: selOf(groups, 'mood', 'value').slice(-1)[0] || '',
             condPref: condChip.length ? condChip[0].label : '',
             scene: this.data.more.scene,
             acidPref: this.data.more.acidPref,
@@ -88,7 +91,7 @@ Page({
         var sel = {
             bases: selOf(groups, 'base'),
             feels: selOf(groups, 'feel'),
-            mood: selOf(groups, 'mood').slice(-1)[0] || '',
+            mood: selOf(groups, 'mood', 'value').slice(-1)[0] || '',
             condPref: condChip.length ? condChip[0].label : '',
             scene: this.data.more.scene,
             acidPref: this.data.more.acidPref,
@@ -159,7 +162,7 @@ Page({
         var sel = {
             bases: selOf(groups, 'base'),
             feels: selOf(groups, 'feel'),
-            mood: selOf(groups, 'mood').slice(-1)[0] || '',
+            mood: selOf(groups, 'mood', 'value').slice(-1)[0] || '',
             condPref: condChip.length ? condChip[0].label : '',
             scene: this.data.more.scene,
             acidPref: this.data.more.acidPref,

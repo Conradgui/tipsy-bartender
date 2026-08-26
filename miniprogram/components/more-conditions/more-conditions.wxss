@@ -8,11 +8,17 @@
   z-index: 999;
 }
 
+/* 弹层内辉光：fixed → absolute，限制在遮罩范围内 */
+.glows--modal {
+  position: absolute;
+  inset: 0;
+}
+
 /* A4：Sheet 高约 72vh、内部纵向布局：Header 固定 / Body 滚动 / Footer 吸底 */
 .sheet {
   width: 100%;
   max-height: 72vh;
-  background: var(--white);
+  background: var(--surface-card);
   border-radius: 44rpx 44rpx 0 0;
   display: flex;
   flex-direction: column;
@@ -33,9 +39,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 34rpx;
-  color: var(--sub);
-  background: var(--cream);
+  font-family: var(--font-sans);
+  font-size: 30rpx;
+  line-height: 1;
+  color: var(--amber-soft);
+  background: var(--surface-hero);
+  border: 1rpx solid var(--amber-stroke);
   border-radius: 999rpx;
 }
 
@@ -51,7 +60,9 @@
 .grp__label {
   margin: 23rpx 0 16rpx;
   font-weight: 600;
-  color: var(--ink);
+  font-size: 32rpx;
+  color: var(--amber-ink);
+  letter-spacing: 1rpx;
 }
 
 .chips {
@@ -63,16 +74,19 @@
 .mc-chip {
   padding: 16rpx 28rpx;
   border-radius: 999rpx;
-  background: var(--white);
-  border: 1rpx solid var(--border);
+  background: var(--surface-hero);
+  border: 1rpx solid var(--amber-stroke);
   font-size: 28rpx;
-  color: var(--sub);
+  color: var(--ink);
   line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .mc-chip--on {
-  background: var(--amber-fill);
-  color: var(--on-amber);
-  border-color: var(--amber-fill);
+  background: var(--surface-fav);
+  color: var(--amber-soft);
+  border-color: var(--amber-stroke-25);
   font-weight: 600;
 }
 
@@ -88,7 +102,7 @@
   align-items: center;
   gap: 16rpx;
   padding: 23rpx 31rpx calc(23rpx + env(safe-area-inset-bottom));
-  border-top: 1rpx solid var(--border);
+  border-top: 1rpx solid var(--amber-stroke-25);
 }
 /* 重置 = Ghost / Outline Secondary（左，明确触控但弱于 Primary） */
 .sheet__reset {
@@ -98,12 +112,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--white);
-  border: 1rpx solid var(--border);
+  background: var(--surface-hero);
+  border: 1rpx solid var(--amber-stroke);
   border-radius: var(--radius-btn);
-  font-size: 30rpx;
+  font-size: 32rpx;
   font-weight: 600;
-  color: var(--sub);
+  color: var(--amber-soft);
 }
 .sheet__reset:active {
   background: var(--cream);
@@ -113,4 +127,5 @@
 .sheet__apply {
   flex: 1;
   height: 88rpx;
+  font-size: 32rpx;
 }

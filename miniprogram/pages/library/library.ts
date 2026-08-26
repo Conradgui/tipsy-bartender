@@ -2,6 +2,7 @@ import { DRINKS, DISCOVERY_COLLECTIONS, BASE_SPIRITS } from '../../utils/drinks'
 import { LIQUID } from '../../utils/tokens';
 import { filterDrinks, FilterSel } from '../../utils/filter';
 import { getAppliedFilter, setAppliedFilter, clearAppliedFilter, AppliedFilter } from '../../utils/filter-store';
+import { SEARCH } from '../../utils/icons';
 
 function drinkVM(d: any) {
   const g = LIQUID[d.liquid];
@@ -32,7 +33,8 @@ Page({
     total: DRINKS.length,
     activeCollection: '',
     clearable: false,
-    activeFilters: [] as string[]
+    activeFilters: [] as string[],
+    searchIcon: SEARCH
   },
 
   onLoad() {

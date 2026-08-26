@@ -1,10 +1,10 @@
-<page-shell tab="{{true}}">
+<page-shell tab="{{true}}" glows="bg-bottom">
   <view class="page">
     <view class="t-h2">今晚想逛逛哪一类？</view>
     <view class="t-sub">按心情、基酒或场合，挑一杯适合你的。</view>
 
     <view class="search">
-      <text class="search__icon">🔍</text>
+      <image class="search__icon" src="{{searchIcon}}" mode="aspectFit"></image>
       <input
         class="search__input"
         placeholder="搜索：金酒、威士忌、柠檬…"
@@ -29,7 +29,10 @@
       </view>
     </view>
 
-    <view wx:if="{{clearable}}" class="clear-link" bindtap="onClearFilters">清除筛选 ✕</view>
+    <view wx:if="{{clearable}}" class="clear-link" bindtap="onClearFilters">
+      <text>清除筛选</text>
+      <text class="clear-link__icon">✕</text>
+    </view>
 
     <view class="section-label t-section">按基酒挑</view>
     <view class="chips">
@@ -58,12 +61,13 @@
         data-id="{{item.id}}"
         bindtap="onOpenDrink"
       >
+        <view class="card-top-light"></view>
         <mini-drink-visual glass="{{item.glass}}" c1="{{item.c1}}" c2="{{item.c2}}" assetPath="{{item.visual}}"></mini-drink-visual>
         <view class="drink-row__text">
           <view class="drink-row__name t-body">{{item.name}}</view>
           <view class="drink-row__en t-meta">{{item.enName}}</view>
         </view>
-        <text class="drink-row__arrow">›</text>
+        <text class="drink-row__arrow">→</text>
       </view>
     </view>
 
@@ -73,7 +77,7 @@
       <view wx:if="{{clearable}}" class="btn-secondary" style="margin-top:32rpx;" bindtap="onClearFilters">清除筛选</view>
     </view>
 
-    <view class="footnote link-teal" bindtap="onBackDiscover">没找到想喝的？回到发现页，我帮你挑 →</view>
+    <view class="footnote" bindtap="onBackDiscover">没找到想喝的？回到发现页，我帮你挑 →</view>
     <view class="footnote link-amber" bindtap="onMoodDiscover">换个心情再挑一批 →</view>
     <view class="drink-disclaimer">理性饮酒 · 鸡尾酒配方仅供 18 岁以上参考，请适量饮酒。</view>
   </view>

@@ -2,11 +2,12 @@ const { DRINKS, getDrinkById, DISCOVERY_COLLECTIONS } = require('../../utils/dri
 const { LIQUID } = require('../../utils/tokens');
 const { hasSeenIntro, markSeenIntro, isFavorite, toggleFavorite, getFavorites } = require('../../utils/storage');
 const { setAppliedFilter, setDraftFilter } = require('../../utils/filter-store');
-const { recordEvent, getMakeCompleteCount, pickMatchCopy, isColdUser } = require('../../utils/behavior');
+const { recordEvent, getMakeCompleteCount, pickMatchCopy } = require('../../utils/behavior');
 const { setContext, getContext, consumePendingReroll } = require('../../utils/context-store');
 const { buildExplorationBand } = require('../../utils/recommend');
 const { collectHaveIngredients } = require('../../utils/buying-analysis');
 const { setTabBarHidden } = require('../../utils/ui-bus');
+const { MOOD, CABINET, SPARKLE } = require('../../utils/icons');
 
 function buildRec(r) {
   const d = getDrinkById(r.id);
@@ -14,6 +15,7 @@ function buildRec(r) {
   return {
     id: d.id,
     name: d.name,
+    enName: d.enName || '',
     category: d.category,
     summary: d.summary,
     glass: d.glass,
@@ -25,11 +27,14 @@ function buildRec(r) {
   };
 }
 
+// 画布 54:5：6 个心情标签（UI label 对齐画布；value 仍用现有 moodTags 中文 canonical value）
 const MOODS = [
-  { emoji: '😌', label: '放松' },
-  { emoji: '😄', label: '开心' },
-  { emoji: '🥂', label: '热闹' },
-  { emoji: '🌙', label: '安静' }
+  { ...MOOD.celebrate, value: '热闹' },
+  { ...MOOD.relax, value: '放松' },
+  { ...MOOD.alone, value: '安静' },
+  { ...MOOD.party, value: '开心' },
+  { ...MOOD.tipsy, value: '放松' },
+  { ...MOOD.destress, value: '放松' }
 ];
 
 const FEELS = [
@@ -45,7 +50,8 @@ function uid(prefix) {
 Page({
   data: {
     greeting: '晚上好',
-    subtitle: '说说今晚的心情，我帮你挑一杯。',
+    greetingEn: 'good evening',   /* 画布 59:1：问候标题上方的英文 italic 点缀 */
+    subtitle: '今晚想喝点什么？',
     moods: MOODS,
     feels: FEELS,
     rec: {},
@@ -60,31 +66,41 @@ Page({
     hasFav: false,
     cabinetMode: false,
     thinking: false,
-    selectedMood: '',
-    heroPh: '不知道喝什么？我问你两个问题。',
+    selectedMood: '',       // UI label（庆祝/开心/...）
+    selectedMoodValue: '',  // canonical value（热闹/开心/...）
+    heroPh: '说说今晚的心情…',
     showQuickPref: false,
-    qpMood: '',
-    qpFeel: ''
+    qpMood: '',             // UI label
+    qpMoodValue: '',        // canonical value
+    qpFeel: '',
+    /* 画布手绘 SVG vector 图标（替代系统 emoji） */
+    sparkleIcon: SPARKLE,
+    cabinetIconOff: CABINET,
+    cabinetIconOn: CABINET
   },
 
   onLoad() {
     const h = new Date().getHours();
     const greeting = h < 11 ? '早上好' : h < 18 ? '下午好' : '晚上好';
+    const greetingEn = h < 11 ? 'good morning' : h < 18 ? 'good afternoon' : 'good evening';
+    const COLLECTION_DISPLAY = {
+      '经典必喝': '经典入门',
+      '清爽易饮': '微醺时刻',
+      '风味进阶': '在家调酒'
+    };
     const collections = DISCOVERY_COLLECTIONS.map((title) => ({
       title,
+      displayTitle: COLLECTION_DISPLAY[title] || title,
       drinks: DRINKS.filter((d) => d.collection === title).map((d) => {
         const g = LIQUID[d.liquid];
-        return { id: d.id, name: d.name, glass: d.glass, c1: g.c1, c2: g.c2 };
+        return { id: d.id, name: d.name, enName: d.enName || '', glass: d.glass, c1: g.c1, c2: g.c2 };
       })
     }));
-    const heroPh = isColdUser()
-      ? '不知道喝什么？我问你两个问题。'
-      : '按你近期的口味，挑一杯。';
     const first = this.rebuildBand(undefined, undefined);
     this.setData({
       greeting,
+      greetingEn,
       collections,
-      heroPh,
       hasFav: getFavorites().length > 0,
       matchCopy: pickMatchCopy({ made: getMakeCompleteCount(first.id) }),
       rec: buildRec(first)
@@ -102,7 +118,10 @@ Page({
       this.reroll();
     }
     const ctx = getContext();
-    if (ctx.mood) this.setData({ selectedMood: ctx.mood });
+    if (ctx.mood) {
+      const m = MOODS.find((item) => item.value === ctx.mood);
+      this.setData({ selectedMood: m ? m.label : ctx.mood, selectedMoodValue: ctx.mood });
+    }
     this.setData({
       hasFav: getFavorites().length > 0,
       ['rec.fav']: isFavorite(this.data.rec.id)
@@ -156,16 +175,23 @@ Page({
   onOpenQuickPref() {
     const ctx = getContext();
     setTabBarHidden(true); // 隐藏自定义 tabBar，避免其压在 QP 弹层之上造成叠层遮挡
+    const m = MOODS.find((item) => item.value === ctx.mood);
     this.setData({
       showQuickPref: true,
-      qpMood: ctx.mood || '',
+      qpMood: m ? m.label : (ctx.mood || ''),
+      qpMoodValue: ctx.mood || '',
       qpFeel: ctx.feel || ''
     });
   },
 
   onQpMood(e) {
-    const mood = e.currentTarget.dataset.mood;
-    this.setData({ qpMood: this.data.qpMood === mood ? '' : mood });
+    const label = e.currentTarget.dataset.mood;
+    const item = MOODS.find((m) => m.label === label);
+    const already = this.data.qpMood === label;
+    this.setData({
+      qpMood: already ? '' : label,
+      qpMoodValue: already ? '' : (item ? item.value : label)
+    });
   },
   onQpFeel(e) {
     const feel = e.currentTarget.dataset.feel;
@@ -173,11 +199,11 @@ Page({
   },
   onQpClose() {
     setTabBarHidden(false);
-    this.setData({ showQuickPref: false, qpMood: '', qpFeel: '' });
+    this.setData({ showQuickPref: false, qpMood: '', qpMoodValue: '', qpFeel: '' });
   },
 
   onQpConfirm() {
-    const mood = this.data.qpMood;
+    const mood = this.data.qpMoodValue;
     const feel = this.data.qpFeel;
     if (!mood && !feel) return;
     setContext({ mood: mood || undefined, feel: feel || undefined });
@@ -186,24 +212,33 @@ Page({
       recordEvent({ type: 'mood_select', mood, feel: feel || undefined, source: 'discover' });
     }
     setTabBarHidden(false);
-    this.setData({ showQuickPref: false, selectedMood: mood || '' });
+    this.setData({
+      showQuickPref: false,
+      selectedMood: this.data.qpMood,
+      selectedMoodValue: mood,
+      qpMood: '',
+      qpMoodValue: '',
+      qpFeel: ''
+    });
     const first = this.rebuildBand(mood, feel);
     this.applyRec(first, true);
   },
 
   onQpSkip() {
     setTabBarHidden(false);
-    this.setData({ showQuickPref: false, qpMood: '', qpFeel: '' });
+    this.setData({ showQuickPref: false, qpMood: '', qpMoodValue: '', qpFeel: '' });
     const first = this.rebuildBand(getContext().mood, getContext().feel);
     this.applyRec(first, false);
   },
 
   onPickMood(e) {
-    const mood = e.currentTarget.dataset.mood;
+    const label = e.currentTarget.dataset.mood;
+    const item = MOODS.find((m) => m.label === label);
+    const mood = item ? item.value : label;
     recordEvent({ type: 'mood_select', mood, source: 'discover' });
     setContext({ mood });
     setDraftFilter({ mood });
-    this.setData({ selectedMood: mood });
+    this.setData({ selectedMood: label, selectedMoodValue: mood });
     const first = this.rebuildBand(mood, undefined);
     this.applyRec(first, true);
   },
@@ -237,7 +272,8 @@ Page({
       recBandPtr: ptr,
       rec: buildRec(r),
       matchCopy: pickMatchCopy({ made: getMakeCompleteCount(r.id), mood: ctx.mood }),
-      selectedMood: ctx.mood || ''
+      selectedMood: this.data.selectedMood,
+      selectedMoodValue: ctx.mood || ''
     });
     recordEvent({ type: 'recommendation_impression', drinkId: r.id, source: 'discover', presentationId: uid('pres') });
   },

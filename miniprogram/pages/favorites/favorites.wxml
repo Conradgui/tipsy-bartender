@@ -11,7 +11,8 @@
       <view class="empty__main t-h2">{{emptyMain}}</view>
       <view class="empty__sub t-sub">{{emptySub}}</view>
       <view class="empty-cta" bindtap="onDiscover">
-        <text class="empty-cta__text">去发现一杯 →</text>
+        <text class="empty-cta__text">去发现一杯</text>
+        <text class="empty-cta__arrow">→</text>
       </view>
     </view>
 
@@ -25,7 +26,7 @@
       <view wx:if="{{hasFav}}" class="fav-row">
         <view class="section-label t-section">酒柜 · {{count}} 杯</view>
         <view class="fav-tools__btn" bindtap="onShopping">
-          <text class="fav-tools__icon">🛒</text>
+          <image class="fav-tools__icon" src="{{cartIcon}}" mode="aspectFit"></image>
           <text>生成采购清单</text>
         </view>
       </view>
@@ -39,7 +40,7 @@
           data-id="{{item.id}}"
           bindtap="onOpenDrink"
         >
-          <view class="fav-card__heart" catchtap="onUnfav" data-id="{{item.id}}">♥</view>
+          <text class="fav-card__heart" catchtap="onUnfav" data-id="{{item.id}}">♥</text>
           <mini-drink-visual glass="{{item.glass}}" c1="{{item.c1}}" c2="{{item.c2}}" assetPath="{{item.visual}}" size="{{96}}"></mini-drink-visual>
           <view class="fav-card__name t-body">{{item.name}}</view>
           <view wx:if="{{item.madeText}}" class="fav-card__made">{{item.madeText}}</view>

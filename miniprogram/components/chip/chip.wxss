@@ -4,8 +4,8 @@
   justify-content: center;
   min-height: 67rpx;            /* 视觉紧凑 ≈ 35px */
   padding: 0 30rpx;             /* 热区 ≥ 44px */
-  background: var(--white);
-  border: 1rpx solid var(--border);
+  background: var(--surface-hero);
+  border: 1rpx solid var(--amber-stroke);
   border-radius: 999rpx;
   box-sizing: border-box;
   transition: transform 0.12s ease, opacity 0.12s ease, border-color 0.12s ease;

@@ -18,13 +18,16 @@
       </view>
     </view>
 
-    <view wx:if="{{selCount > 0}}" class="clear-link" bindtap="onClearAll">清除全部筛选 ✕</view>
+    <view wx:if="{{selCount > 0}}" class="clear-link" bindtap="onClearAll">
+      <text>清除全部筛选</text>
+      <text class="clear-link__icon">✕</text>
+    </view>
 
     <view class="more" bindtap="onMoreTap">
       <view class="group__label t-sub">更多条件</view>
       <view class="more__row">
         <text class="more__text t-sub">{{moreText}}</text>
-        <text class="more__arrow">›</text>
+        <text class="more__arrow">→</text>
       </view>
     </view>
 

@@ -2,6 +2,7 @@ import { getDrinkById, buildInsight } from '../../utils/drinks';
 import { LIQUID } from '../../utils/tokens';
 import { getFavorites, toggleFavorite } from '../../utils/storage';
 import { getMakeCompleteCount, recordEvent, exportBehaviorStore } from '../../utils/behavior';
+import { CART } from '../../utils/icons';
 
 function drinkVM(d: any) {
   const g = LIQUID[d.liquid];
@@ -17,7 +18,8 @@ Page({
     hasFav: false,
     count: 0,
     insight: { label: '口味还在路上', body: '' },
-    grid: [] as any[]
+    grid: [] as any[],
+    cartIcon: CART
   },
 
   onShow() {

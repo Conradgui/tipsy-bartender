@@ -1,0 +1,156 @@
+/* ═══════════════════════════════════════════════════════════════
+   c4 设计替换 · 纯样式覆盖层（Phase Two 直接套用）
+   约束：本文件只含 字体 / 色彩 / 光影 / 动效 属性。
+        严禁出现 width/height/margin/padding/position/
+        flex/gap/border-radius/z-index 等任何布局属性。
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── 设计 Token（与 spec §2.1 对齐）── */
+:root{
+  --bg:#0F0C07;
+  --surface-1:#191510;
+  --surface-2:#221B11;
+  --surface-3:#2C2316;
+  --ink:#EFE7D6;
+  --sub:#9A8E78;
+  --place:#6A6050;
+  --line:rgba(232,214,175,.08);
+  --line-soft:rgba(232,214,175,.16);
+  --gold:#A87F3F;
+  --gold-hi:#CBB282;
+  --gold-deep:#7A5E2E;
+  --gold-soft:rgba(168,127,63,.10);
+  --on-gold:#1C1407;
+  --teal:#4C9A91;
+  --serif:"Songti SC","STSong","Noto Serif SC",serif;
+  --hand:"Snell Roundhand","Savoye LET","Songti SC",cursive;
+  --kai:"Kaiti SC","STKaiti","KaiTi",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+
+/* ── 字体角色绑定（仅 font-family，不动布局）── */
+.dhead .big,
+.dhead .wm,
+.stage-name .zh,
+.colc .no,
+.notes h1{ font-family:var(--serif); }
+
+.dhead .hand,
+.stage-name .en{ font-family:var(--hand); }
+
+.stage-reasons .rr,
+.hero-in,
+.pill,
+.sec-more,
+.tab{ font-family:var(--sans); }
+
+/* ── 主标题（Display）：暖白渐变 + 顶光 ── */
+.dhead .big{
+  font-weight:600;
+  background:linear-gradient(180deg,#F6EFDE 30%,#D6C9AC 100%);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:0 1px 0 rgba(255,245,220,.12);
+}
+
+/* ── 一级标题（H1）：酒中文名，暖光阴影保可读 ── */
+.stage-name .zh{
+  font-weight:600;
+  color:var(--ink);
+  text-shadow:0 2px 14px rgba(16,13,8,.9);
+}
+
+/* ── 二级标题（H2）：英文名柔金 / 中文小标题 ── */
+.stage-name .en{
+  font-weight:600;
+  color:var(--gold-hi);
+}
+.sec{ color:var(--ink); font-weight:600; letter-spacing:2.5px; }
+
+/* ── 水印：降存在感、退为氛围 ── */
+.dhead .wm{
+  color:transparent;
+  -webkit-text-stroke:1px rgba(203,178,130,.07);
+  opacity:.6;
+}
+.colc .wm{
+  color:transparent;
+  -webkit-text-stroke:1px rgba(203,178,130,.07);
+  opacity:.6;
+}
+
+/* ── 文字明度收敛（守住可读性）── */
+.dhead .sub{ color:var(--sub); }
+.dhead .date{ color:var(--sub); }
+.stage-reasons .rl{ color:var(--gold-hi); font-weight:600; }
+.stage-reasons .rr{ color:var(--ink); }
+.pill{ color:var(--sub); }
+.sec-more{ color:var(--sub); }
+.colc .n{ color:var(--sub); }
+.tab{ color:var(--place); }
+
+/* ── 金收编：选中 chip / 徽章 去填充底，改描边 ── */
+.mcap.on{
+  background:var(--gold-soft);
+  border-color:rgba(168,127,63,.5);
+  color:var(--gold-hi);
+  box-shadow:0 0 8px rgba(168,127,63,.08);
+}
+.badge{
+  background:transparent;
+  border-color:rgba(168,127,63,.45);
+  color:var(--gold-hi);
+}
+
+/* ── 精选卡序号：去填充感，改柔金 ── */
+.colc .no{ color:var(--gold-hi); }
+
+/* ── 光影：用光不用影 ── */
+/* 顶部烛光：双层（暖主光 + teal 冷补光） */
+.amb{
+  background:
+    radial-gradient(50% 55% at 50% 30%,rgba(200,140,60,.13),rgba(168,127,63,.05) 55%,transparent 75%),
+    radial-gradient(40% 40% at 60% 20%,rgba(76,154,145,.05),transparent 70%);
+  animation:breathe 7s ease-in-out infinite;
+}
+/* 暗角：底部加微暖提亮，避免压死 */
+.vignette{
+  background:
+    radial-gradient(120% 90% at 50% 42%,transparent 55%,rgba(6,5,3,.5) 100%),
+    radial-gradient(80% 30% at 50% 100%,rgba(168,127,63,.06),transparent 70%);
+}
+/* 舞台卡：顶光内高光 + 底部吧台反光 */
+.stage{
+  box-shadow:inset 0 1px 0 rgba(203,178,130,.10), 0 10px 30px rgba(0,0,0,.4);
+}
+.stage::before{
+  background:linear-gradient(90deg,transparent,rgba(203,178,130,.28),transparent);
+}
+/* 玻璃杯身：单侧受光（伦勃朗光） */
+.glass{
+  background:linear-gradient(160deg,#C9A85F 0%,#A87F3F 45%,#6E521f 75%,#503A12 100%);
+  box-shadow:0 8px 20px rgba(0,0,0,.5), inset 0 4px 8px rgba(230,200,140,.3), inset -6px 0 10px rgba(0,0,0,.35);
+}
+/* Hero 胶囊：顶光内高光 */
+.hero-in{
+  box-shadow:inset 0 1px 0 rgba(203,178,130,.10);
+}
+/* 舞台光晕：保留 flicker + 微冷补光 */
+.stage-hero .bloom{
+  background:radial-gradient(50% 50% at 50% 50%,rgba(203,178,130,.28),rgba(76,154,145,.05) 60%,transparent 70%);
+  animation:flicker 5.5s ease-in-out infinite;
+}
+
+/* ── 动效：入场 stagger + 氛围循环 + reduced-motion 兜底 ── */
+@keyframes breathe{0%,100%{opacity:.7;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.05)}}
+@keyframes flicker{0%,100%{opacity:.85}50%{opacity:1}}
+@keyframes liquid{0%{transform:translateX(-140%) rotate(12deg)}55%,100%{transform:translateX(260%) rotate(12deg)}}
+@keyframes shimmer{0%{transform:translateX(-130%) skewX(-18deg)}14%,100%{transform:translateX(380%) skewX(-18deg)}}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* 入场：首屏点亮（stagger 通过 animation-delay 在 Phase Two 落地点位时加） */
+.amb,.stage,.btn-p{ animation:enter .6s ease-out both; }
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation:none !important; transition:none !important; }
+}

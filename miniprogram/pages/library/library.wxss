@@ -9,16 +9,16 @@
 .search {
   display: flex;
   align-items: center;
-  background: var(--white);
-  border: 1rpx solid var(--border);
+  background: var(--surface-hero);
+  border: 1rpx solid var(--amber-stroke);
   border-radius: 28rpx;
   padding: 23rpx 31rpx;
   margin: 31rpx 0;
 }
 .search__icon {
-  font-size: 30rpx;
+  width: 30rpx;
+  height: 30rpx;
   margin-right: 16rpx;
-  color: var(--place);
 }
 .search__input {
   flex: 1;
@@ -32,6 +32,9 @@
 
 .section-label {
   margin: 31rpx 0 23rpx;
+  color: var(--amber-soft);
+  font-family: var(--font-serif);
+  font-size: 31rpx;
 }
 
 .collections {
@@ -41,30 +44,53 @@
 .col-card {
   flex: 1;
   padding: 31rpx 23rpx;
+  background: var(--surface-card-75);             /* 画布 54:32/33/34 实测 α.75 */
+  border: 1rpx solid rgba(204, 179, 130, 0.20);
+  border-radius: 22rpx;                            /* 画布 54:32 cornerRadius 22px ≈ 44rpx，适配两列分布折半 */
+  box-shadow: none;
   transition: background 0.12s ease, transform 0.12s ease;
+  position: relative;
+  overflow: hidden;
 }
 .col-card:active {
-  background: var(--cream);
+  background: var(--surface-fav);
   transform: scale(var(--press-scale));
 }
 .col-card--on {
-  border-color: var(--amber-ink);
-  box-shadow: 0 0 0 2rpx var(--amber-ink) inset;
+  border-color: var(--amber-soft);
+  box-shadow: 0 0 0 2rpx var(--amber-soft) inset;
 }
 .col-card__title {
-  font-weight: 600;
-  color: var(--ink);
+  font-family: var(--font-display);               /* 画布 54:60/62/64 用 ZCOOL XiaoWei */
+  font-weight: 400;
+  color: #F2EADD;                                  /* 画布浅奶油 */
+  font-size: 30rpx;
+  line-height: 1.25;
   margin-bottom: 8rpx;
 }
 .col-card__sub {
-  color: var(--place);
+  color: var(--sub-count);
 }
 
 .clear-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
   margin: 16rpx 0 8rpx;
   font-size: 26rpx;
-  color: var(--amber-ink);
+  color: var(--amber-soft);
   font-weight: 600;
+}
+.clear-link__icon {
+  width: 24rpx;
+  height: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-size: 22rpx;
+  line-height: 1;
+  color: var(--amber-soft);
 }
 
 .chips {
@@ -76,7 +102,7 @@
 .filter-banner {
   background: var(--paper-tint);
   border: 1rpx solid var(--paper-line);
-  border-left: 6rpx solid var(--amber-ink);
+  border-left: 6rpx solid var(--amber-soft);
   border-radius: 16rpx;
   padding: 20rpx 23rpx;
   margin: 23rpx 0 8rpx;
@@ -85,7 +111,7 @@
   display: block;
   font-size: 24rpx;
   font-weight: 600;
-  color: var(--amber-ink);
+  color: var(--amber-soft);
   margin-bottom: 12rpx;
 }
 .filter-banner__chips {
@@ -96,8 +122,8 @@
 .filter-banner__chip {
   font-size: 24rpx;
   color: var(--ink);
-  background: var(--white);
-  border: 1rpx solid var(--paper-line);
+  background: var(--surface-hero);
+  border: 1rpx solid var(--amber-stroke);
   border-radius: 24rpx;
   padding: 6rpx 18rpx;
 }
@@ -112,35 +138,47 @@
   align-items: center;
   gap: 23rpx;
   padding: 20rpx 31rpx;
+  background: var(--surface-card);
+  border: 1rpx solid var(--amber-stroke);
+  border-radius: 28rpx;
+  box-shadow: none;
   transition: background 0.12s ease;
-}
-.drink-row:active {
-  background: var(--cream);
-}
-.drink-row__text {
-  flex: 1;
+  position: relative;
+  overflow: hidden;
 }
 .drink-row__name {
+  font-family: var(--font-serif);
   font-weight: 600;
   color: var(--ink);
+  font-size: 36rpx;  /* 画布 22px ≈ 42rpx，用户要求再小 15% → 36rpx */
+  line-height: 1.2;
 }
 .drink-row__en {
-  color: var(--place);
+  color: var(--amber-soft);
+  font-family: var(--font-italic);  /* 画布 italic 伴标 */
+  font-style: italic;
+  font-weight: 400;
+  font-size: 23rpx;  /* 画布 14px ≈ 27rpx，用户要求再小 15% → 23rpx */
   margin-top: 4rpx;
+  opacity: 0.9;
 }
 .drink-row__arrow {
-  font-size: 40rpx;
-  color: var(--place);
+  font-family: var(--font-sans);
+  font-size: 30rpx;
+  line-height: 1;
+  color: var(--amber-soft);
+  flex-shrink: 0;
 }
 
 .footnote {
   margin: 38rpx 0;
   font-size: 28rpx;
+  color: var(--amber-soft);
 }
 
-/* B10：换心情链接，amber 强调 */
+/* B10：换心情链接（画布 54:295 实测 #D98B2B 旧琥珀，保留其更亮的橙调） */
 .link-amber {
-  color: var(--amber-ink);
+  color: #D98B2B;
 }
 
 .drink-disclaimer {

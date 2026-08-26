@@ -16,3 +16,7 @@ automation/
 
 # ===== Logs =====
 *.log
+
+# ===== Isolated local font binaries (not loaded by mini program; kept for future CDN) =====
+fonts-archive/
+.font-backup/

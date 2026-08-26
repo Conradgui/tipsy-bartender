@@ -138,6 +138,24 @@ button, .btn-primary, .btn-secondary, .chip, .mc-chip, .tab__label, .mood__label
   border-color: var(--neutral-line);
 }
 
+/* 文本按钮（无背景无边框，纯文字，用于次级操作如"换一杯"） */
+.btn-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  color: var(--sub);
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1;
+  background: transparent;
+  border: none;
+}
+.btn-text::after { border: none; }
+.btn-text:active {
+  opacity: 0.65;
+}
+
 /* 内容强调色（Teal）链接 */
 .link-teal { color: var(--teal); font-weight: 600; }
 
@@ -507,6 +525,8 @@ button, .btn-primary, .btn-secondary, .chip, .mc-chip, .tab__label, .mood__label
 .body--tab {
   display: flex;
   flex-direction: column;
+  flex: 1;
+  min-height: 0;
   padding-bottom: calc(var(--tabbar-height) + env(safe-area-inset-bottom));
   min-height: calc(100vh - var(--page-top));
 }
@@ -779,6 +799,7 @@ button, .btn-primary, .btn-secondary, .chip, .mc-chip, .tab__label, .mood__label
 .rec-card {
   padding: 28px 26px;
   margin-bottom: 28px;
+  flex-shrink: 0;             /* 阻断 .card{overflow:hidden} 触发的 flex 最小高度归零 */
 }
 .rec-top {
   display: flex;

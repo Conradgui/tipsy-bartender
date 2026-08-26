@@ -4,17 +4,19 @@
    ============================================================ */
 page {
   /* Color Tokens — Dark Theme (Layer 0) */
-  --cream: #22262A;          /* 页面最底背景（深炭，带墨绿底调） */
+  --bg: #0F0D08;             /* 画布统一页面背景（54:x 实测 rgb(.06,.05,.03)） */
+  --cream: #22262A;          /* 兼容旧名：深炭，带墨绿底调 */
   --white: #2C3136;          /* 卡片 / 浮层表面（比底略亮） */
-  --amber-fill: #D98B2B;     /* 实心按钮（恒定，配 --on-amber 深色字） */
+  --amber-fill: #A88040;     /* 实心主按钮（对齐画布 54:1 古铜金 rgb(.66,.5,.25)） */
   --amber-ink: #ECB35E;      /* 深色背景上的琥珀强调字 / 描边 / Link / Badge */
+  --amber-soft: #CCB382;     /* 区块分组标签的 muted 金（画布 54:213 实测 rgb(.8,.7,.51)） */
   --on-amber: #1E2724;       /* 琥珀填充上的文字（恒定深色，不随主题变） */
   --brass: #C29C5E;
   --teal: #54A89E;           /* 深色背景上提亮的 Teal（文字 / 细条） */
   --teal-deep: #2F6F68;      /* 深 Teal（填充徽标底，配白字保证对比） */
   --ink: #ECE9E3;            /* 主文字（浅） */
-  --sub: #AEB4B0;            /* 次级文字 */
-  --place: #828A86;          /* 占位 / 弱文字 */
+  --sub: #BDB09E;            /* 次级文字（画布暖灰 rgb(.74,.69,.62)） */
+  --place: #847862;          /* 占位 / 弱文字（画布暖灰 rgb(.518,.471,.404)） */
   --border: #3A4145;         /* 描边 */
   --border-strong: #4C555A;  /* 强描边（激活态） */
 
@@ -27,15 +29,34 @@ page {
   --paper-tint: #20282B;     /* 纸纹卡片底（深） */
   --paper-line: #3A4348;     /* 纸纹卡片描边（深） */
   --cup-stroke: #98A19D;     /* 程序化杯型描边（深底上提亮） */
-  --sub-soft: #8A938F;       /* 免责声明柔化副文 */
+  --sub-soft: #847862;       /* 免责声明柔化副文（画布暖灰） */
+
+  /* Surface (canvas-matched, 对齐 54:1 深色半透系统) */
+  --surface-hero: rgba(33, 26, 18, 0.55);       /* Hero 输入卡底（金描边 18%） */
+  --surface-card: rgba(33, 26, 18, 0.80);       /* 推荐卡 / 详情卡底（金描边 18–20%） */
+  --surface-card-75: rgba(33, 26, 18, 0.75);    /* 策展卡底（画布 54:32/33/34 实测 α.75，比 --surface-card 更透） */
+  --surface-fav: #211A12;                       /* 收藏心形 / 次按钮实色深 */
+  --reasons-bg: #1A140F;                        /* 推荐理由块底 */
+  --amber-stroke: rgba(204, 179, 130, 0.18);    /* 卡片描边（muted 金 #CCB382 18%，对齐画布 54:1） */
+  --amber-stroke-25: rgba(204, 179, 130, 0.25); /* 分隔线（muted 金 #CCB382 25%） */
+  --amber-stroke-60: rgba(204, 179, 130, 0.60); /* 酒柜开关激活描边（画布 54:6 实测 α.60） */
+  --amber-tint-deep: rgba(168, 128, 64, 0.18);  /* 酒柜开关激活填充（画布 54:6 实测 amber-fill #A88040 α.18） */
+  --sub-count: #847862;                         /* 策展卡数量（弱灰，非金） */
 
   /* Typography
-     Android 字体审计：Noto Sans/Serif SC 在本项目未通过 wx.loadFontFace 真正加载
-     （app.ts 中 url 为空且已 guard），故 CSS 绝不能把缺失字体作为首位。
-     Sans 以真实存在的系统字体打头，并以 sans-serif 收尾，杜绝 Android 回退到书法体。
-     Serif 仅用于 Hero / Drink Name（允许）。 */
+     字体策略（2026-08-26 修正）：wx.loadFontFace 仅支持远程 http(s) URL，
+     无法加载包内本地 woff2（模拟器实测报 invalid url），故统一改用系统字体栈。
+     - Display: 系统楷体 STKaiti / KaiTi（承接画布 ZCOOL XiaoWei 的细楷调）
+     - Italic: Times New Roman（英文点缀斜体）
+     - Body/Label: 系统楷体 STKaiti / KaiTi（承接画布 LXGW WenKai）
+     - Serif: 系统宋体 Songti SC（承接画布 Noto Serif SC）
+     - Sans: 系统苹方 PingFang SC（承接画布 Noto Sans SC）
+     包内 woff2 已隔离到 fonts-archive/（见 .gitignore），后续如需还原可走 CDN。 */
   --font-serif: "Songti SC", "STSong", "Source Han Serif SC", serif;
-  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Heiti SC", "Source Han Sans SC", "Noto Sans CJK SC", sans-serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Heiti SC", "Source Han Sans SC", sans-serif;
+  --font-wenkai: "STKaiti", "KaiTi", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  --font-display: "STKaiti", "KaiTi", "Songti SC", serif;
+  --font-italic: "Times New Roman", "Songti SC", serif;
 
   /* Radius */
   --radius-card: 44rpx;   /* 22px */
@@ -57,9 +78,9 @@ page {
   --shadow-btn: 0 8rpx 18rpx rgba(217, 139, 43, 0.30);   /* 主按钮琥珀投影（保留） */
   --shadow-pop: 0 18rpx 48rpx rgba(0, 0, 0, 0.55);       /* 弹窗 / 半屏 */
   --press-scale: 0.97;                                    /* 按压微缩 */
-  --tabbar-height: 84rpx;                                 /* 自定义 tabBar 高度（与 page-shell / tabBar 组件一致） */
+  --tabbar-height: 100rpx;                                /* 自定义 tabBar 高度（画布 54:10 实测 50px = 100rpx，对齐基） */
 
-  background-color: var(--cream);
+  background-color: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 28rpx;
@@ -74,12 +95,23 @@ view, text, scroll-view, button, input, image {
 .serif { font-family: var(--font-serif); }
 .sans { font-family: var(--font-sans); }
 
-/* Android 字体审计：交互文本强制 Sans，杜绝 Body/Button/Chip/Tab 回退到书法体 */
-button, .btn-primary, .btn-secondary, .chip, .mc-chip, .tab__label, .mood__label,
-.kicker, .cat-pill, .scene-pill, .col-card__title, .rail-card__name, .fav-card__name,
-.fav-btn, .rec-swap, .empty-cta__text, .sheet__reset, .sheet__apply {
+/* 画布字体映射（54:1 事实源）：按元素职能回各自字体变量，避免 Android 回退书法体 */
+.tab__label { font-family: var(--font-serif); font-weight: 500; }
+.mood__label, .kicker, .cabinet-toggle__label, .rec-summary, .rec-reason,
+.rec-reasons__label, .subtitle, .qp-chip__label, .qp-label, .qp-sub, .qp-skip {
+  font-family: var(--font-wenkai);
+}
+.btn-primary, .rec-swap, .sheet__apply, .sheet__reset, .empty-cta__text, .fav-card__name {
+  font-family: var(--font-serif);
+  font-weight: 500;
+}
+.cat-pill, .chip, .mc-chip, .scene-pill, .search__input, .hero-ph {
   font-family: var(--font-sans);
 }
+.col-card__title, .section-label, .greeting, .rec-name, .t-section {
+  font-family: var(--font-display);
+}
+.greeting-en, .rec-en { font-family: var(--font-italic); }
 
 /* 文本层级 */
 .t-display { font-family: var(--font-serif); font-weight: 400; font-size: 56rpx; line-height: 1.25; letter-spacing: 1rpx; color: var(--ink); }
@@ -90,12 +122,36 @@ button, .btn-primary, .btn-secondary, .chip, .mc-chip, .tab__label, .mood__label
 .t-meta { font-size: 24rpx; color: var(--sub); letter-spacing: 0.3rpx; }
 .t-place { font-size: 28rpx; color: var(--place); }
 
+/* 画布 54:1/54:3 装饰用排版：
+   .greeting-en — 问候标题上方的英文 italic 点缀（muted 金 α.9）
+   .rec-en — 酒名右侧伴标的英文 italic（muted 金 α.9） */
+.greeting-en {
+  display: block;
+  font-family: var(--font-italic);
+  font-style: italic;
+  font-size: 28rpx;          /* 画布 59:1 14px → 28rpx */
+  letter-spacing: 1rpx;
+  color: var(--amber-soft);
+  opacity: 0.9;
+  line-height: 1.3;
+}
+.rec-en {
+  font-family: var(--font-italic);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 38rpx;          /* 画布 59:2 19px → 38rpx */
+  color: var(--amber-soft);
+  opacity: 0.9;
+  line-height: 1;
+  letter-spacing: 0.5rpx;
+}
+
 /* 卡片 */
 .card {
-  background: var(--white);
+  background: var(--surface-card);          /* 暖色卡面，对齐画布 54:1 深色半透系统 */
   border-radius: var(--radius-card);
-  border: 1rpx solid var(--border);
-  box-shadow: var(--shadow-card);
+  border: 1rpx solid var(--amber-stroke);   /* muted 金 18% 描边 */
+  box-shadow: none;                         /* 画布卡片平铺，无冷色投影 */
   overflow: hidden;
 }
 
@@ -104,7 +160,7 @@ button, .btn-primary, .btn-secondary, .chip, .mc-chip, .tab__label, .mood__label
   display: inline-block;
   font-size: 22rpx;
   letter-spacing: 0.3rpx;
-  color: var(--amber-ink);
+  color: var(--amber-soft);
   font-weight: 600;
 }
 
@@ -142,7 +198,7 @@ button, .btn-primary, .btn-secondary, .chip, .mc-chip, .tab__label, .mood__label
   font-weight: 600;
   font-size: 30rpx;
   border-radius: var(--radius-btn);
-  border: 2rpx solid var(--border-strong);  /* 加粗描边，与背景同色但更亮 */
+  border: 2rpx solid var(--amber-stroke-25);  /* 次按钮：深色填充 + muted 金描边（对齐画布 54:1 次按钮） */
   line-height: 1;
   box-shadow: 0 3rpx 10rpx rgba(0,0,0,0.32), 0 1rpx 0 rgba(255,255,255,0.05) inset;
   transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
@@ -185,4 +241,75 @@ button, .btn-primary, .btn-secondary, .chip, .mc-chip, .tab__label, .mood__label
   flex: 1;
   min-height: 0;
   padding: 0 31rpx;
+}
+
+/* ============================================================
+   画布辉光层（Aurora Glow）：每个页面背景固定两层琥珀径向光晕
+   顶部 + 底部两层，用 NORMAL blend + 高 alpha 保证小程序真机可见
+   （mix-blend-mode: screen 在部分基础库/深色背景上增益不稳定，已弃用）
+   ============================================================ */
+.glows {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.glows--below-tabbar {
+  bottom: var(--tabbar-height);
+}
+/* 顶部主光晕：画布 58:1 巨型径向，琥珀 #D98B2B → 亮金 #E8A94B */
+.glow-top {
+  position: absolute;
+  top: -120rpx;
+  left: 50%;
+  width: 220%;
+  height: 1000rpx;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse 60% 50% at 50% 15%, rgba(232, 169, 75, 0.45), rgba(217, 139, 43, 0.22) 40%, transparent 70%);
+  opacity: 1;
+}
+/* 顶部核心亮斑：让光晕有一个明确的"光源" */
+.glow-top::after {
+  content: '';
+  position: absolute;
+  top: 60rpx;
+  left: 50%;
+  width: 60%;
+  height: 240rpx;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse 50% 40% at 50% 30%, rgba(255, 200, 120, 0.22), transparent 70%);
+}
+.glow-bottom {
+  position: absolute;
+  bottom: -100rpx;
+  left: 50%;
+  width: 220%;
+  height: 700rpx;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse 70% 60% at 50% 85%, rgba(217, 139, 43, 0.42), rgba(217, 139, 43, 0.18) 45%, transparent 72%);
+}
+.glow-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 130% 90% at 50% 35%, rgba(217, 139, 43, 0.18), transparent 65%);
+}
+
+/* 卡片顶光（画布 54:541 / 54:542 等所有暗卡的 8px 顶部径向高光）
+   模拟「卡片边缘受顶部光晕照射」——视觉上把卡面从纯平面变成立体微浮 */
+.card-top-light {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8rpx;
+  pointer-events: none;
+  background: radial-gradient(ellipse 80% 100% at 50% 0%, rgba(237, 234, 227, 0.35), transparent 70%);
+  z-index: 1;
+}
+
+/* 页面内容层需要叠在 glow 之上 */
+.shell, .page {
+  position: relative;
+  z-index: 1;
 }

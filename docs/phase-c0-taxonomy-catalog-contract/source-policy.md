@@ -115,3 +115,30 @@ search (AI 检索)
 **新候选初始状态（强制）：** `reviewStatus=draft`（= 未批准，不得进 catalog.v1.json；Schema 无 `canonical` 属性，禁止写 `canonical=false/true`）· 未知字段 = `null` / `needsReview`。
 
 **环境降级（无联网能力时）：** 不得声称完成搜索；仅生成候选酒池 + 检索任务包（列明待搜索字段与来源要求），等待外部检索结果。
+
+---
+
+## 8. 文案长度纪律（Editorial Copy Length · 发现页 Above-the-Fold）
+
+**适用范围**：`content.summary`（发现页推荐卡的 Above-the-Fold 推荐语）。其余自由文案（story / altText / barNotes）暂不限长。
+
+**硬约束（与 Schema `maxLength: 36` 对齐）**：
+
+| 维度 | 规则 | 理由 |
+|------|------|------|
+| **上限** | `summary` ≤ **36 字** | 发现页卡片 `.rec-summary` 用 `.t-body`（28rpx / 行高 1.6），约 18 字/行；超过 2 行会被 `-webkit-line-clamp: 2` 截断，丢失信息。 |
+| **下限** | 不强制 ≥2 行；**<19 字（仅 1 行）允许** | 短而经典的推荐语（如「斯汀格：白兰地兑白薄荷酒，一口清凉收尾」）保留原味；UI 用 `min-height: 3.2em` 预留 2 行高度，卡片高度仍恒定。 |
+| **目标区间** | 理想 **19–36 字（自然 2 行）** | 既不被截断，也不靠占位撑高，视觉最紧凑一致。 |
+
+**为什么有这条纪律**：发现页「换一杯」会切换不同酒的推荐卡。若 `summary` 长度从 1 行跳到 3 行，卡片高度随之变化 ~88rpx，下方「随便逛逛」区块跟着上下抖动，体感突兀。统一 2 行高度后，卡片高度**完全恒定**，换一杯零跳动。
+
+**编辑要求**：
+- 新增 / 修改任何一杯的 `summary`，必须落在 ≤36 字范围；**不得为凑长度凭空拉长，也不得为压缩而缩写失真**（如把「威士忌酸酒」缩成「威酸」）。
+- 长文案改写优先**删冗余修饰**而非砍核心信息；例：原 43 字 → 压缩到 33 字保留主意象。
+- 短文案**不强行扩写**到 2 行——空行由 UI 自动处理，文案保持精炼。
+- 提交 `catalog.v1.json` 前，确认该杯 `summary.length ≤ 36`；CI / `canonicalGuard` 应拦截超限（见 §8 落地项）。
+
+**落地关联**：
+- UI 实现：`pages/discover/discover.wxss` `.rec-summary` → `-webkit-line-clamp: 2` + `min-height: 3.2em`。
+- Schema 约束：`drinks.schema.proposed.json` `Content.summary.maxLength = 36`。
+- **待补（建议）**：在 `catalog-adapter.ts` 的 `canonicalGuard` 增加 `summary.length > 36` 的显式拦截，让超限在 Review 前就报错，而非依赖人工目检。
