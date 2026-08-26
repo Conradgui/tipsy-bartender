@@ -75,7 +75,7 @@ Page({
   data: {
     greeting: '晚上好',
     greetingEn: 'good evening',   /* 画布 59:1：问候标题上方的英文 italic 点缀 */
-    subtitle: '今晚想喝点什么？',
+    subtitle: '想喝点什么？',
     moods: MOODS,
     feels: FEELS,
     rec: {} as RecVM,
@@ -85,9 +85,9 @@ Page({
     collections: [] as { title: string; displayTitle: string; drinks: any[] }[],
     showIntro: false,
     introTitle: '微醺的调酒师',
-    introBody: '选一个今晚的状态，我帮你挑一杯合适的。',
+    introBody: '选一个状态，我帮你挑一杯合适的。',
     introCta: '开始',
-    matchCopy: '今晚推荐',
+    matchCopy: '为你精选',
     hasFav: false,            // 是否有收藏（决定是否显示「按酒柜推荐」开关）
     cabinetMode: false,       // 买点信号开关：按收藏配料推荐
     // B4 / B9：心情原地推荐 + Session 内保留高亮
@@ -95,7 +95,7 @@ Page({
     selectedMood: '',       // UI label（庆祝/开心/...）
     selectedMoodValue: '',  // canonical value（热闹/开心/...）
     // Hero B+ Quick Preference Sheet（Cold Mode 引导 / Warm 亦可复用）
-    heroPh: '说说今晚的心情…',
+    heroPh: '说说你的心情…',
     showQuickPref: false,
     qpMood: '',             // UI label
     qpMoodValue: '',        // canonical value
@@ -363,14 +363,14 @@ Page({
   onShareAppMessage() {
     const rec = this.data.rec as RecVM;
     return {
-      title: rec && rec.name ? `今晚推荐：${rec.name}` : '今晚喝什么？我帮你挑一杯',
+      title: rec && rec.name ? `为你精选：${rec.name}` : '想喝点什么？我帮你挑一杯',
       path: '/pages/discover/discover'
     };
   },
   onShareTimeline() {
     const rec = this.data.rec as RecVM;
     return {
-      title: rec && rec.name ? `今晚推荐：${rec.name}` : '今晚喝什么？我帮你挑一杯',
+      title: rec && rec.name ? `为你精选：${rec.name}` : '想喝点什么？我帮你挑一杯',
       query: ''
     };
   }

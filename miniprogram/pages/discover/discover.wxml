@@ -40,7 +40,7 @@
     <view class="rec-card card" data-id="{{rec.id}}" bindtap="onOpenDrink">
       <view class="card-top-light"></view>
       <view class="rec-top">
-        <view class="kicker">今晚这一杯</view>
+        <view class="kicker">这一杯</view>
         <match-badge text="{{matchCopy}}"></match-badge>
       </view>
       <view class="rec-name">
@@ -103,7 +103,7 @@
   </view>
   <view class="qp-sheet" catchtap="noop">
     <view class="qp-grab"></view>
-    <view class="qp-title t-h2">今晚想喝什么感觉？</view>
+    <view class="qp-title t-h2">想喝点什么感觉？</view>
     <view class="qp-sub t-sub">两个问题，帮你挑一杯。</view>
 
     <view class="qp-group">

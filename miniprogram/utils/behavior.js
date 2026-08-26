@@ -13,8 +13,8 @@ exports.isColdUser = isColdUser;
 exports.incrementMakeComplete = incrementMakeComplete;
 exports.recordEvent = recordEvent;
 const MATCH_COPIES = {
-    tonight: '今晚推荐',
-    fit: '很适合今晚',
+    tonight: '为你精选',
+    fit: '很适合此刻',
     state: '符合你当前状态'
 };
 exports.MATCH_COPIES = MATCH_COPIES;

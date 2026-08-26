@@ -16,7 +16,7 @@
 
 .sheet {
   width: 100%;
-  background: var(--surface-card);
+  background: var(--surface-fav);           /* 底部操作面板需遮挡底层文字，用实色替代 80% 透明 surface-card */
   border-top: 1rpx solid var(--amber-stroke);
   border-radius: 44rpx 44rpx 0 0;
   padding: 20rpx 31rpx 0;

@@ -16,7 +16,7 @@ var FALLBACK_DRINKS = [
     liquid: 'classic',
     moodTags: ['放松', '安静'],
     quickFacts: ['5 分钟', '酸甜平衡', '新手友好'],
-    summary: '今晚这杯，酸甜平衡又清爽，刚好配你的心情。',
+    summary: '这一杯，酸甜平衡又清爽，刚好配你的心情。',
     reasons: [
       '威士忌的醇厚被柠檬的酸感托住，喝起来利落不黏。',
       '蛋清带来绵密口感，入口柔、收尾干净。',
@@ -53,7 +53,7 @@ var FALLBACK_DRINKS = [
     liquid: 'citrus',
     moodTags: ['热闹', '开心'],
     quickFacts: ['3 分钟', '清爽气泡', '零门槛'],
-    summary: '气泡在舌尖跳，柑橘香慢慢散开——很适合今晚的轻松场子。',
+    summary: '气泡在舌尖跳，柑橘香慢慢散开——很适合此刻的轻松场子。',
     reasons: [
       '金酒的杜松子香和汤力水天然合拍。',
       '高杯加冰，喝起来通透不压胃。',

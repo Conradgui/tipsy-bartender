@@ -17,6 +17,13 @@
 .fav-top--on {
   border-color: var(--amber-soft);
   color: var(--amber-soft);          /* 已收藏：亮金实心 */
+  animation: fav-pop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes fav-pop {
+  0%   { transform: scale(1); }
+  45%  { transform: scale(1.35); }
+  75%  { transform: scale(0.9); }
+  100% { transform: scale(1); }
 }
 
 /* 程序化 Hero */
@@ -270,10 +277,17 @@
   border-radius: 20rpx;
   padding: 16rpx;
   margin: -16rpx 0 4rpx;
+  transition: background 0.25s ease;
 }
 .step--current .step__no {
   background: var(--teal-deep);
   color: #FFFFFF;
+  animation: step-pulse 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes step-pulse {
+  0%   { transform: scale(0.6); }
+  60%  { transform: scale(1.18); }
+  100% { transform: scale(1); }
 }
 
 .story, .alt {

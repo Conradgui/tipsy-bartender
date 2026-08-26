@@ -89,16 +89,27 @@
 .mood--on .mood__icon {
   opacity: 1;
   transform: scale(1.12);
+  animation: mood-bounce 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes mood-bounce {
+  0%   { transform: scale(0.78); }
+  55%  { transform: scale(1.28); }
+  100% { transform: scale(1.12); }
 }
 .mood--on .mood__label {
   color: var(--amber-soft);
   font-weight: 600;
 }
-/* B4：思考态提示 */
+/* B4：思考态提示（呼吸闪烁，暗示"正在想"） */
 .rec-thinking {
   font-size: 26rpx;
   color: var(--place);
   margin-bottom: 18rpx;
+  animation: breathe 1.4s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%, 100% { opacity: 0.45; }
+  50%      { opacity: 1; }
 }
 
 /* 区块标签 */
@@ -160,6 +171,11 @@
   flex-shrink: 0;             /* 阻断 .card{overflow:hidden} 触发的 flex 最小高度归零——否则 actions 行会被压掉 */
   position: relative;          /* 容纳 .card-top-light 顶光 */
   overflow: hidden;
+  animation: card-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(26rpx); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 .rec-top {
   display: flex;

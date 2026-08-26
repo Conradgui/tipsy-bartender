@@ -14,7 +14,7 @@ function uid(prefix) {
 Page({
     data: {
         id: 'whiskey-sour',
-        kicker: '属于今晚的这一杯',
+        kicker: '属于你的这一杯',
         name: '',
         enName: '',
         category: '',
@@ -31,7 +31,7 @@ Page({
         c1: '#E8B04B',
         c2: '#C8772A',
         fav: false,
-        matchCopy: '今晚推荐',
+        matchCopy: '为你精选',
         madeLine: '',
         // 制作流程状态机（修 P0-D）：idle → preparing → mixing → completed
         mixState: 'idle',
@@ -80,7 +80,7 @@ Page({
         }));
         this.setData({
             id: d.id,
-            kicker: '属于今晚的这一杯',
+            kicker: '属于你的这一杯',
             name: d.name,
             enName: d.enName,
             category: d.category,
@@ -148,7 +148,10 @@ Page({
             makeCompleted: false
         });
         (0, behavior_1.recordEvent)({ type: 'make_start', drinkId: this.data.id, source: 'detail', correlationId: mixSessionId });
-        wx.pageScrollTo({ selector: '#steps-section', duration: 300 });
+        // 延迟滚到做法区：setData 后 prep-sheet 卸载 + 布局稳定前，selector 版 pageScrollTo 易失效
+        setTimeout(() => {
+            wx.pageScrollTo({ selector: '#steps-section', duration: 300 });
+        }, 60);
     },
     onPrepClose() {
         this.setData({ mixState: 'idle', showPrep: false, makeCompleted: false, mixSessionId: '' });
@@ -225,14 +228,14 @@ Page({
     onShareAppMessage() {
         const id = this.data.id, name = this.data.name;
         return {
-            title: name || '今晚喝什么？我帮你挑一杯',
+            title: name || '想喝点什么？我帮你挑一杯',
             path: `/pages/detail/detail?id=${id}&source=discover`
         };
     },
     onShareTimeline() {
         const id = this.data.id, name = this.data.name;
         return {
-            title: name || '今晚喝什么？我帮你挑一杯',
+            title: name || '想喝点什么？我帮你挑一杯',
             query: `id=${id}`
         };
     }

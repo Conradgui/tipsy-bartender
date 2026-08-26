@@ -1,6 +1,6 @@
 <page-shell tab="{{true}}" glows="bg-bottom">
   <view class="page">
-    <view class="t-h2">今晚想逛逛哪一类？</view>
+    <view class="t-h2">想逛逛哪一类？</view>
     <view class="t-sub">按心情、基酒或场合，挑一杯适合你的。</view>
 
     <view class="search">

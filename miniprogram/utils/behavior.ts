@@ -345,8 +345,8 @@ export function recordEvent(entry: BehaviorEventInput): void {
 
 // BF5 · 临时文案（禁止 Decorative Precision，禁止 %）
 export const MATCH_COPIES = {
-  tonight: '今晚推荐',
-  fit: '很适合今晚',
+  tonight: '为你精选',
+  fit: '很适合此刻',
   state: '符合你当前状态'
 } as const;
 
