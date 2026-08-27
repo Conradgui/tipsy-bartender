@@ -6,5 +6,6 @@
     "tab-library": "/components/tab-library/index",
     "tab-favorites": "/components/tab-favorites/index"
   },
-  "navigationStyle": "custom"
+  "navigationStyle": "custom",
+  "backgroundColor": "#14181A"
 }

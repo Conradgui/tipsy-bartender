@@ -187,6 +187,14 @@ Component({
     // B10：页脚「换一批心情 →」——回到发现页用心情重新挑
     onMoodDiscover() {
       goTab('discover');
+    },
+
+    // 分享数据：hub 统一分享回调按当前 tab 调用（迁移自原 library 页）
+    getShare() {
+      return {
+        title: '我的调酒灵感酒柜 · 共 ' + DRINKS.length + ' 杯',
+        timeline: '调酒灵感 · 共 ' + DRINKS.length + ' 杯精选'
+      };
     }
   }
 });

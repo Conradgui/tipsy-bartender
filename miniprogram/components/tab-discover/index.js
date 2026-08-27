@@ -339,6 +339,13 @@ Component({
       const now = toggleFavorite(id);
       recordEvent({ type: now ? 'favorite_add' : 'favorite_remove', drinkId: id });
       this.setData({ ['rec.fav']: now });
+    },
+
+    // 分享数据：hub 统一 onShareAppMessage/onShareTimeline 按当前 tab 调用（迁移自原 discover 页）
+    getShare() {
+      const rec = this.data.rec;
+      const title = rec && rec.name ? '为你精选：' + rec.name : '想喝点什么？我帮你挑一杯';
+      return { title: title, timeline: title };
     }
   }
 });
