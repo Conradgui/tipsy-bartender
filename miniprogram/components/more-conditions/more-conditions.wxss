@@ -1,7 +1,7 @@
 .mask {
   position: fixed;
   inset: 0;
-  background: rgba(30, 39, 36, 0.42);
+  background: rgba(15, 13, 8, 0.78);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -18,12 +18,12 @@
 .sheet {
   width: 100%;
   max-height: 72vh;
-  background: var(--surface-card);
+  background: rgba(15, 13, 8, 0.96);
   border-radius: 44rpx 44rpx 0 0;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  box-shadow: 0 -20rpx 60rpx rgba(30, 39, 36, 0.18);
+  box-shadow: 0 -20rpx 60rpx rgba(0, 0, 0, 0.45);
 }
 
 .sheet__head {
