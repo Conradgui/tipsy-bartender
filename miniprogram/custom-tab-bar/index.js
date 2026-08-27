@@ -2,8 +2,10 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const ui_bus_1 = require("../utils/ui-bus");
 Component({
+    properties: {
+        selected: { type: Number, value: 0 }
+    },
     data: {
-        selected: 0,
         hidden: false,
         list: [
             { pagePath: '/pages/discover/discover', text: '发现', icon: '✦' },
@@ -20,8 +22,9 @@ Component({
     },
     methods: {
         switchTab(e) {
-            const path = e.currentTarget.dataset.path;
-            wx.switchTab({ url: path });
+            const index = e.currentTarget.dataset.index;
+            // hub 架构下不再直接 switchTab，改为通知宿主页切 swiper
+            this.triggerEvent('tabtap', { index });
         }
     }
 });

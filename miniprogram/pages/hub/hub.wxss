@@ -1,0 +1,12 @@
+/* hub 单页容器：全屏，swiper 占满，底栏由 custom-tab-bar 组件自行定位 */
+.hub {
+  width: 100vw;
+  height: 100vh;
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+.hub__swiper {
+  width: 100%;
+  height: 100%;
+}

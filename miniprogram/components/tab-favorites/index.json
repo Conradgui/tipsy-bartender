@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "page-shell": "/components/page-shell/page-shell",
+    "mini-drink-visual": "/components/mini-drink-visual/mini-drink-visual"
+  },
+  "navigationStyle": "custom",
+  "backgroundColor": "#14181A"
+}

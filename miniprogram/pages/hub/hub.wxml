@@ -1,0 +1,10 @@
+<!-- 单页容器：swiper 承载 4 个 tab 内容，支持左右滑动切换；底部 custom-tab-bar 手动引用 -->
+<view class="hub">
+  <swiper class="hub__swiper" current="{{tabIndex}}" bindchange="onSwipe" duration="280">
+    <swiper-item><tab-discover active="{{tabIndex === 0}}"/></swiper-item>
+    <swiper-item><tab-filter active="{{tabIndex === 1}}"/></swiper-item>
+    <swiper-item><tab-library active="{{tabIndex === 2}}"/></swiper-item>
+    <swiper-item><tab-favorites active="{{tabIndex === 3}}"/></swiper-item>
+  </swiper>
+  <custom-tab-bar selected="{{tabIndex}}" bind:tabtap="onTabTap"/>
+</view>

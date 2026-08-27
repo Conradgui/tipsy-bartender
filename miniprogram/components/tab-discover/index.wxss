@@ -1,0 +1,440 @@
+/* 发现页主容器：flex 弹性列，自动适配不同屏幕高度 */
+.page {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0; /* 关键：允许 flex 子项收缩，将滚动权交还给 .body--tab 的 overflow-y:auto */
+}
+
+.hero-head {
+  margin-bottom: 24rpx;
+  position: relative;
+}
+/* 问候标题：ZCOOL XiaoWei 承接画布 54:14（系统兜底为 STKaiti/KaiTi，仍是细宋楷调） */
+.greeting {
+  margin-bottom: 6rpx;        /* 收紧与英文点缀的间距 */
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 64rpx;            /* 画布 32px → 64rpx，更接近且不溢出 */
+  letter-spacing: 1rpx;
+  line-height: 1.2;
+  color: #F2EADD;              /* 画布 rgb(.95,.92,.87) 浅奶油 */
+}
+.subtitle {
+  letter-spacing: 0.3rpx;
+  color: #A89B84;              /* 画布 54:15 副标题暖灰 rgb(.66,.61,.52) */
+  font-size: 26rpx;
+}
+
+/* Hero 输入卡 */
+.hero-card {
+  display: flex;
+  align-items: center;
+  background: var(--surface-hero);
+  border: 1rpx solid var(--amber-stroke);
+  border-radius: 28rpx;
+  padding: 22rpx 26rpx;
+  margin-bottom: 22rpx;
+  box-shadow: none;
+  position: relative;
+  overflow: hidden;             /* 兜住 .card-top-light 不溢出 */
+}
+.hero__sparkle {               /* 画布 58:3 vector sparkle：4 角星 + 角星 */
+  width: 36rpx;
+  height: 36rpx;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+.hero-ph {
+  flex: 1;
+  font-size: 30rpx;
+  color: #807A66;              /* 画布 54:17 占位暖灰 rgb(.5,.46,.4)，比 --place 略冷但更协调 */
+}
+.hero-arrow {                  /* 画布 54:19 箭头为 Noto Sans SC 字符 →，非 SVG */
+  font-family: var(--font-sans);
+  font-size: 34rpx;
+  color: var(--amber-soft);
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+/* 心情快捷：画布 54:5 为 6 枚均分 */
+.mood-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+.mood {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  transition: transform 0.15s ease;
+}
+.mood:active {
+  transform: scale(var(--press-scale));
+}
+.mood__icon {                  /* 画布 54:5 vector icon：20×20 → 48rpx，使胶囊接近画布 54×48 正方比例 */
+  width: 48rpx;
+  height: 48rpx;
+  margin-bottom: 10rpx;
+  opacity: 0.72;               /* 未激活略压，避免 6 枚同色挤在一条 */
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.mood__label {
+  font-size: 22rpx;
+  color: var(--sub);
+}
+/* B9：当前 Session 选中的心情高亮 */
+.mood--on .mood__icon {
+  opacity: 1;
+  transform: scale(1.12);
+  animation: mood-bounce 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes mood-bounce {
+  0%   { transform: scale(0.78); }
+  55%  { transform: scale(1.28); }
+  100% { transform: scale(1.12); }
+}
+.mood--on .mood__label {
+  color: var(--amber-soft);
+  font-weight: 600;
+}
+/* B4：思考态提示（呼吸闪烁，暗示"正在想"） */
+.rec-thinking {
+  font-size: 26rpx;
+  color: var(--place);
+  margin-bottom: 18rpx;
+  animation: breathe 1.4s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%, 100% { opacity: 0.45; }
+  50%      { opacity: 1; }
+}
+
+/* 区块标签 */
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+.section-label {
+  margin-bottom: 0;
+}
+.section-label-en {
+  font-family: var(--font-italic);
+  font-size: 26rpx;
+  color: var(--amber-soft);
+  font-style: italic;
+}
+
+/* 买点信号开关：按我的酒柜推荐 */
+.cabinet-toggle {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  background: var(--surface-card);
+  border: 1rpx solid var(--amber-stroke);
+  border-radius: 999rpx;
+  padding: 20rpx 28rpx;
+  margin-bottom: 28rpx;
+  box-shadow: none;
+}
+/* 画布 54:6 激活态：填充 amber-fill #A88040 α.18（≠ --amber-tint 用 #D98B2B）+ 描边 muted 金 α.6 */
+.cabinet-toggle--on {
+  background: var(--amber-tint-deep);
+  border-color: var(--amber-stroke-60);
+}
+.cabinet__icon {                 /* 画布 54:67 vector 抽屉：20×20 → 36rpx */
+  width: 36rpx;
+  height: 36rpx;
+  flex-shrink: 0;
+}
+.cabinet-toggle__label {
+  flex: 1;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--ink);
+}
+.cabinet-toggle--on .cabinet-toggle__label {
+  color: var(--amber-soft);
+}
+
+/* 推荐卡：顶光高光（画布 54:542）+ surface-card 暖底 */
+.rec-card {
+  background: var(--surface-card);
+  border: 1rpx solid var(--amber-stroke);
+  box-shadow: none;
+  padding: 24rpx 22rpx;
+  margin-bottom: 24rpx;
+  flex-shrink: 0;             /* 阻断 .card{overflow:hidden} 触发的 flex 最小高度归零——否则 actions 行会被压掉 */
+  position: relative;          /* 容纳 .card-top-light 顶光 */
+  overflow: hidden;
+  animation: card-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(26rpx); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.rec-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+/* 酒名：ZCOOL XiaoWei（画布 54:28），右侧伴 Cormorant Garamond Italic 英文（画布 59:2） */
+.rec-name {
+  margin-bottom: 12rpx;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 56rpx;            /* 画布 54:28 酒名 30px ≈ 58rpx；从 60rpx 微收，降低卡片整体高度 */
+  line-height: 1.12;
+  color: #F2EADD;              /* 画布 54:28 浅奶油 rgb(.95,.92,.87) */
+  letter-spacing: 1rpx;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+.rec-name__en {
+  flex-shrink: 0;
+}
+/* 分类 pill 内嵌到理由块标题右侧（节省垂直空间） */
+.cat-pill {
+  display: inline-flex;
+  background: rgba(168, 128, 64, 0.22);   /* 画布 54:76 amber-fill α.22 */
+  color: var(--amber-soft);
+  font-size: 22rpx;
+  font-weight: 500;
+  padding: 6rpx 18rpx;
+  border-radius: 999rpx;
+  flex-shrink: 0;
+  font-family: var(--font-sans);
+}
+.rec-summary {
+  color: #BCB19E;              /* 画布 54:29 摘要 rgb(.74,.69,.62) */
+  line-height: 1.55;
+  margin-bottom: 14rpx;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  min-height: 3.1em; /* 预留 2 行高度：短摘要（1 行）自动空一行，保持卡片高度一致、不稀释文案 */
+}
+/* 算法可见：推荐理由块（画布 54:30 实心 #1A140F） */
+.rec-reasons {
+  background: var(--reasons-bg);
+  border-radius: 20rpx;
+  padding: 18rpx 22rpx;
+  margin-bottom: 18rpx;
+}
+.rec-reasons__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10rpx;
+}
+/* 画布 54:75：11.5px Noto Serif SC Medium #E6DCCC——本题页面里唯一用 Serif Medium 的标签 */
+.rec-reasons__label {
+  color: #E6DCCC;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 22rpx;
+  letter-spacing: 0.3rpx;
+}
+.rec-reason {
+  font-size: 24rpx;
+  color: #C9BFA8;              /* 画布 54:55/56 rgb(.79,.75,.66) */
+  line-height: 1.55;
+}
+.rec-actions {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+.rec-view {
+  flex: 1;
+  height: 76rpx;
+  padding: 0 32rpx;
+}
+/* 换一杯 = 深色金描边实心按钮（对齐画布 54:1 次按钮 64×44） */
+.rec-swap {
+  height: 76rpx;
+  padding: 0 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-fav);
+  border: 1rpx solid var(--amber-stroke-25);
+  border-radius: 24rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+  color: var(--amber-soft);
+}
+.rec-swap:active {
+  transform: scale(var(--press-scale));
+  filter: brightness(0.95);
+}
+.fav-btn {
+  width: 76rpx;
+  height: 76rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-fav);
+  border: 1rpx solid var(--amber-stroke);
+  border-radius: 24rpx;
+}
+.fav-btn__heart {             /* 画布 54:78 为实心金心；小程序用 Noto Sans SC 字符兜底 */
+  font-family: var(--font-sans);
+  font-size: 32rpx;
+  color: var(--amber-soft);
+  line-height: 1;
+}
+.fav-btn--on .fav-btn__heart {
+  color: var(--amber-soft);
+}
+.fav-btn--on {
+  border-color: var(--amber-soft);
+}
+
+/* 探索区：3 个策展入口全部直接可见（A2），极窄设备 wrap 为 2+1
+   画布 54:32/33/34：填充 α.75（比 .card 0.80 更透，露出背景光晕） */
+.col-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+.col-card {
+  width: calc((100% - 32rpx) / 3);
+  background: var(--surface-card-75);
+  border: 1rpx solid rgba(204, 179, 130, 0.20);   /* 画布 α.20 */
+  border-radius: 28rpx;
+  padding: 28rpx 22rpx;
+  box-shadow: none;
+}
+.col-card:active {
+  background: var(--surface-fav);
+}
+.col-card__title {
+  font-family: var(--font-display);     /* 画布 54:60/62/64 用 ZCOOL XiaoWei */
+  font-weight: 400;
+  font-size: 32rpx;                     /* 画布 16px → 32rpx */
+  color: #F2EADD;
+  line-height: 1.3;
+}
+.col-card__count {
+  margin-top: 8rpx;
+  font-family: var(--font-serif);       /* 画布 54:61 用 Noto Serif SC Regular */
+  color: var(--sub-count);
+  font-size: 24rpx;
+}
+/* 极窄设备（<360px）：2 列，第三个自然换行为 2+1，禁止隐藏 */
+@media (max-width: 360px) {
+  .col-card {
+    width: calc((100% - 16rpx) / 2);
+  }
+}
+
+/* 弹性底栏避让区：flex 吸收余量，短屏时缩到最小 */
+.tabbar-spacer {
+  min-height: 40rpx;
+}
+
+/* ── Hero B+ Quick Preference Sheet（底部弹层）── */
+.qp-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 39, 36, 0.42);
+  display: flex;
+  align-items: flex-end;
+  z-index: 50;
+}
+
+/* Quick Pref 弹层辉光 */
+.qp-mask .glows--modal {
+  position: absolute;
+  inset: 0;
+}
+.qp-sheet {
+  width: 100%;
+  background: var(--surface-card);
+  border-radius: 36rpx 36rpx 0 0;
+  padding: 20rpx 39rpx calc(46rpx + env(safe-area-inset-bottom));
+  box-shadow: 0 -8rpx 30rpx rgba(30, 39, 36, 0.12);
+}
+.qp-grab {
+  width: 72rpx;
+  height: 8rpx;
+  border-radius: 999rpx;
+  background: rgba(204, 179, 130, 0.30);
+  margin: 0 auto 28rpx;
+}
+.qp-title {
+  margin-bottom: 8rpx;
+}
+.qp-sub {
+  color: var(--sub);
+  margin-bottom: 31rpx;
+}
+.qp-group {
+  margin-bottom: 31rpx;
+}
+.qp-label {
+  margin-bottom: 16rpx;
+  color: var(--amber-ink);
+  font-weight: 600;
+}
+.qp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+.qp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  background: var(--surface-hero);
+  border: 1rpx solid var(--amber-stroke);
+  border-radius: 999rpx;
+  padding: 20rpx 32rpx;
+  font-size: 28rpx;
+  color: var(--sub);
+}
+.qp-chip--feel {
+  padding: 22rpx 40rpx;
+}
+.qp-chip--on {
+  background: var(--surface-fav);
+  border-color: var(--amber-stroke-25);
+  color: var(--amber-soft);
+  font-weight: 600;
+}
+.qp-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18rpx;
+}
+.qp-skip {
+  height: 96rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--amber-soft);
+  padding: 0 12rpx;
+}
+.qp-confirm {
+  flex: 1;
+  height: 96rpx;
+  margin-left: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.qp-confirm--off {
+  opacity: 0.45;
+}

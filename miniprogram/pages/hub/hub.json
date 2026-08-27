@@ -1,0 +1,10 @@
+{
+  "usingComponents": {
+    "custom-tab-bar": "/custom-tab-bar/index",
+    "tab-discover": "/components/tab-discover/index",
+    "tab-filter": "/components/tab-filter/index",
+    "tab-library": "/components/tab-library/index",
+    "tab-favorites": "/components/tab-favorites/index"
+  },
+  "navigationStyle": "custom"
+}

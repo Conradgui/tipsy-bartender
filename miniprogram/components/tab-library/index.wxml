@@ -1,0 +1,83 @@
+<page-shell tab="{{true}}" glows="bg-bottom">
+  <view class="page">
+    <view class="t-h2">想逛逛哪一类？</view>
+    <view class="t-sub">按心情、基酒或场合，挑一杯适合你的。</view>
+
+    <view class="search">
+      <image class="search__icon" src="{{searchIcon}}" mode="aspectFit"></image>
+      <input
+        class="search__input"
+        placeholder="搜索：金酒、威士忌、柠檬…"
+        placeholder-class="search__ph"
+        value="{{query}}"
+        bindinput="onSearch"
+        confirm-type="search"
+      />
+    </view>
+
+    <view class="section-label t-section">精选集</view>
+    <view class="collections">
+      <view
+        wx:for="{{collections}}"
+        wx:key="title"
+        class="col-card card {{activeCollection === item.title ? 'col-card--on' : ''}}"
+        data-collection="{{item.title}}"
+        bindtap="onCollectionTap"
+      >
+        <view class="col-card__title t-body">{{item.title}}</view>
+        <view class="col-card__sub t-meta">{{item.sub}}</view>
+      </view>
+    </view>
+
+    <view wx:if="{{clearable}}" class="clear-link" bindtap="onClearFilters">
+      <text>清除筛选</text>
+      <text class="clear-link__icon">✕</text>
+    </view>
+
+    <view class="section-label t-section">按基酒挑</view>
+    <view class="chips">
+      <chip
+        wx:for="{{baseChips}}"
+        wx:key="label"
+        label="{{item.label}}"
+        selected="{{item.on}}"
+        bind:select="onBaseTap"
+      ></chip>
+    </view>
+
+    <view wx:if="{{activeFilters.length > 0}}" class="filter-banner">
+      <text class="filter-banner__title">当前生效的隐藏筛选</text>
+      <view class="filter-banner__chips">
+        <text wx:for="{{activeFilters}}" wx:key="*this" class="filter-banner__chip">{{item}}</text>
+      </view>
+    </view>
+
+    <view class="section-label t-section">全部酒单 · {{list.length}} 杯</view>
+    <view class="drink-list">
+      <view
+        wx:for="{{list}}"
+        wx:key="id"
+        class="drink-row card"
+        data-id="{{item.id}}"
+        bindtap="onOpenDrink"
+      >
+        <view class="card-top-light"></view>
+        <mini-drink-visual glass="{{item.glass}}" c1="{{item.c1}}" c2="{{item.c2}}" assetPath="{{item.visual}}"></mini-drink-visual>
+        <view class="drink-row__text">
+          <view class="drink-row__name t-body">{{item.name}}</view>
+          <view class="drink-row__en t-meta">{{item.enName}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{list.length === 0}}" style="padding:96rpx 48rpx;text-align:center;">
+      <view class="t-h2">没有匹配的酒</view>
+      <view class="t-sub" style="margin-top:16rpx;">试着放宽筛选条件，或清除当前筛选看看全部酒单。</view>
+      <view wx:if="{{clearable}}" class="btn-secondary" style="margin-top:32rpx;" bindtap="onClearFilters">清除筛选</view>
+    </view>
+
+    <view class="footnote" bindtap="onBackDiscover">没找到想喝的？回到发现页，我帮你挑</view>
+    <view class="footnote link-amber" bindtap="onMoodDiscover">换个心情再挑一批</view>
+    <view class="drink-disclaimer">理性饮酒 · 鸡尾酒配方仅供 18 岁以上参考，请适量饮酒。</view>
+  </view>
+</page-shell>
