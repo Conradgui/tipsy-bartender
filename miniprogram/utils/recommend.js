@@ -4,6 +4,7 @@
 
 const { DRINKS, getDrinkById } = require('./drinks');
 const { loadBehaviorStore } = require('./behavior');
+const { mirrorNeighbors, familyNeighbors } = require('./flavor-graph');
 
 const FLAVOR_NUM = { 弱: 1, 中: 2, 强: 3 };
 
@@ -129,7 +130,7 @@ function hasSignal(prefs, learned) {
   return !!(learned && learned.active);
 }
 
-function evaluate(d, prefs) {
+function evaluate(d, prefs, cabinet) {
   const signals = [];
   const push = (key, weight, hit, reason) => signals.push({ key, weight, hit, reason });
 
@@ -180,6 +181,7 @@ function evaluate(d, prefs) {
     push('easy', 10, easy, easy ? '材料与工具都不复杂，很好上手' : '');
   }
 
+  // §cabinet：owned 权重由 10 降至 5，避免「柜里都是朗姆→共享青柠/糖浆」把基酒锁死
   if (prefs.haveIngredients && prefs.haveIngredients.length) {
     const names = (d.recipe || []).map((r) => r.name);
     if (names.length) {
@@ -188,11 +190,21 @@ function evaluate(d, prefs) {
         const full = overlap >= names.length;
         push(
           'owned',
-          10,
+          5,
           true,
           full ? '你已集齐配料，现在就能调' : `你已有 ${overlap} 种配料，调起来更顺手`
         );
       }
+    }
+  }
+
+  // 风味图谱信号（仅 cabinet 模式、有收藏时）：纵向同族 + 横向跨界，打破配料锁死的同族茧房
+  if (cabinet) {
+    if (cabinet.familySpirits.has(d.baseSpirit)) {
+      push('family', 5, true, '和你酒柜里的' + d.baseSpirit + '同族，可以进阶');
+    }
+    if (cabinet.mirrorIds.has(d.id)) {
+      push('mirror', 6, true, '和酒柜风味相近、但换了' + d.baseSpirit + '，拓宽口味');
     }
   }
 
@@ -206,7 +218,17 @@ function evaluate(d, prefs) {
 }
 
 function scoreDrink(d, prefs, learned, globalModel) {
-  const r = evaluate(d, prefs);
+  // 酒柜模式：预计算风味图谱上下文（同族基酒集合 + 跨界候选 ID 集合），供 evaluate 加同族/跨界信号
+  var cabinet;
+  if (prefs.cabinetFavs && prefs.cabinetFavs.length >= 3) {
+    var favs = prefs.cabinetFavs.map(function (id) { return getDrinkById(id); }).filter(Boolean);
+    if (favs.length >= 3) {
+      var familySpirits = new Set(favs.map(function (f) { return f.baseSpirit; }));
+      var mirrorIds = new Set(mirrorNeighbors(favs, 50).map(function (m) { return m.id; }));
+      cabinet = { familySpirits: familySpirits, mirrorIds: mirrorIds };
+    }
+  }
+  const r = evaluate(d, prefs, cabinet);
   const score = r.maxW > 0 ? Math.round((r.earned / r.maxW) * 100) : 0;
 
   // 行为反哺：叠加在显式分之上，封顶 BEHAVIOR_WEIGHT，仅当 active
@@ -334,6 +356,30 @@ function buildExplorationBand(prefs, size = 8, useBehavior = true, globalModel) 
         if (pick) {
           const insertAt = 1 + Math.floor(Math.random() * (band.length - 1));
           band = band.slice(0, insertAt).concat(pick, band.slice(insertAt));
+        }
+      }
+    }
+  }
+
+  // 酒柜模式多样性：带内主导基酒占比 > 50% 时，强制掺入跨界(mirror)与同族进阶(family)候选
+  if (prefs.cabinetFavs && prefs.cabinetFavs.length >= 3) {
+    var favs = prefs.cabinetFavs.map(function (id) { return getDrinkById(id); }).filter(Boolean);
+    if (favs.length >= 3) {
+      var spiritCount = {};
+      band.forEach(function (rr) {
+        var d = getDrinkById(rr.id);
+        if (d) spiritCount[d.baseSpirit] = (spiritCount[d.baseSpirit] || 0) + 1;
+      });
+      var dominant = 0;
+      Object.keys(spiritCount).forEach(function (k) { if (spiritCount[k] > dominant) dominant = spiritCount[k]; });
+      if (dominant > band.length / 2) {
+        var mirrors = mirrorNeighbors(favs, 2).map(function (m) { return scoreDrink(m, prefs, learned, globalModel); });
+        var fams = familyNeighbors(favs, 1).map(function (m) { return scoreDrink(m, prefs, learned, globalModel); });
+        var inject = mirrors.concat(fams).filter(function (r) { return !band.some(function (b) { return b.id === r.id; }); });
+        if (inject.length) {
+          var keep = band.slice(0, 2);
+          var rest = band.slice(2).filter(function (r) { return !inject.some(function (i) { return i.id === r.id; }); });
+          band = keep.concat(rest).concat(inject).slice(0, Math.max(3, size));
         }
       }
     }

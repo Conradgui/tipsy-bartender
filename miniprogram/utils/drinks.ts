@@ -12,6 +12,7 @@ import { getFavorites } from './storage';
 import { getMakeCompleteCount } from './behavior';
 import { buildDrinks } from './catalog-adapter';
 import { FALLBACK_DRINKS } from './drinks-fallback';
+import { suggestFromFavorites } from './flavor-graph';
 
 export type FlavorLevel = '强' | '中' | '弱';
 
@@ -112,8 +113,24 @@ export function buildInsight(): TasteInsight {
       body: '你收下了这杯。多收几杯、或同一杯调过两次，我就能更确定你的偏好。'
     };
   }
+
+  // 已收下若干杯：给出具体可行动的口味归纳 + 一句推荐（即使尚未重复调成）。
+  // §9：收藏即证据，9 杯已足以看出基酒/风味倾向，不必等「重复调成」才给 actionable 文案。
+  const spiritTally: Record<string, number> = {};
+  for (const d of list) spiritTally[d.baseSpirit] = (spiritTally[d.baseSpirit] || 0) + 1;
+  const topSpirits = Object.keys(spiritTally)
+    .sort((a, b) => spiritTally[b] - spiritTally[a])
+    .slice(0, 2)
+    .map((s) => `${spiritTally[s]} 杯${s}`)
+    .join('、');
+  const lead = deriveLead(list);
+  const sug = suggestFromFavorites(ids);
+  const suggTxt = sug
+    ? `不如试试「${sug.name}」——${sug.reason}。`
+    : '可以挑同家族里更特别的款，或换一种基酒扩宽口味。';
+
   return {
     label: '口味轮廓正在成形',
-    body: '你已经有几杯收藏，偏好正在成形。再多调过一两杯不同的，我会看得更清楚。'
+    body: `你偏爱${lead}的风味，已收下 ${topSpirits}。${suggTxt}`
   };
 }

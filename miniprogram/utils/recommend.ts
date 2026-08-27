@@ -23,6 +23,7 @@
 import { DRINKS, Drink, getDrinkById } from './drinks';
 import { loadBehaviorStore } from './behavior';
 import type { GlobalModel } from './telemetry-bridge';
+import { mirrorNeighbors, familyNeighbors } from './flavor-graph';
 
 export interface RecPrefs {
   mood?: string;                 // 放松 / 开心 / 热闹 / 安静
@@ -34,6 +35,7 @@ export interface RecPrefs {
   scene?: string;                // 单选场景（在家/聚会/户外/餐后）
   easyOnly?: boolean;            // 直调 / 新手友好（零工具、难度≤1、≤5 分钟）
   haveIngredients?: string[];    // 买点信号：用户已拥有的配料名（来自收藏配方，显式输入）
+  cabinetFavs?: string[];        // 酒柜模式：收藏酒 ID 列表，驱动风味图谱同族/跨界信号
 }
 
 // 行为埋点反推的属性级偏好（区别于显式偏好：它来自"你实际调成/查看"的痕迹）
@@ -207,7 +209,12 @@ function hasSignal(prefs: RecPrefs, learned?: LearnedPrefs): boolean {
 }
 
 // 单杯评估（仅显式偏好信号）：返回获得分、满分权重、各信号明细
-function evaluate(d: Drink, prefs: RecPrefs): { earned: number; maxW: number; signals: Signal[] } {
+// cabinet：酒柜模式预计算的风味图谱上下文（同族基酒集合 + 跨界候选 ID 集合），用于同族/跨界加分
+interface CabinetCtx {
+  familySpirits: Set<string>;
+  mirrorIds: Set<string>;
+}
+function evaluate(d: Drink, prefs: RecPrefs, cabinet?: CabinetCtx): { earned: number; maxW: number; signals: Signal[] } {
   const signals: Signal[] = [];
   const push = (key: string, weight: number, hit: boolean, reason: string) =>
     signals.push({ key, weight, hit, reason });
@@ -268,6 +275,7 @@ function evaluate(d: Drink, prefs: RecPrefs): { earned: number; maxW: number; si
   }
 
   // 买点信号：用户已拥有的配料（来自收藏配方，显式输入）。仅在命中时加分，绝不惩罚未命中。
+  // §cabinet：权重由 10 降至 5，避免「柜里都是朗姆→共享青柠/糖浆」把基酒锁死。
   if (prefs.haveIngredients && prefs.haveIngredients.length) {
     const names = (d.recipe || []).map((r) => r.name);
     if (names.length) {
@@ -276,11 +284,22 @@ function evaluate(d: Drink, prefs: RecPrefs): { earned: number; maxW: number; si
         const full = overlap >= names.length;
         push(
           'owned',
-          10,
+          5,
           true,
           full ? '你已集齐配料，现在就能调' : `你已有 ${overlap} 种配料，调起来更顺手`
         );
       }
+    }
+  }
+
+  // 风味图谱信号（仅 cabinet 模式、有收藏时）：纵向同族 + 横向跨界，打破配料锁死的同族茧房。
+  // family 给同基酒进阶款的轻微加分；mirror 给「风味相近、不同基酒」的跨界款加分，使其能与同族款竞争。
+  if (cabinet) {
+    if (cabinet.familySpirits.has(d.baseSpirit)) {
+      push('family', 5, true, `和你酒柜里的${d.baseSpirit}同族，可以进阶`);
+    }
+    if (cabinet.mirrorIds.has(d.id)) {
+      push('mirror', 6, true, `和酒柜风味相近、但换了${d.baseSpirit}，拓宽口味`);
     }
   }
 
@@ -299,7 +318,18 @@ function evaluate(d: Drink, prefs: RecPrefs): { earned: number; maxW: number; si
 // 关键：行为分作为"显式分之上的封顶加成(≤12)"，NOT 参与归一化分母——
 //   这样无显式偏好时行为分最多 +12（诚实的软建议），有显式偏好时绝不反超（封顶）。
 export function scoreDrink(d: Drink, prefs: RecPrefs, learned?: LearnedPrefs, globalModel?: GlobalModel): RankedDrink {
-  const { earned, maxW, signals } = evaluate(d, prefs);
+  // 酒柜模式：预计算风味图谱上下文（同族基酒集合 + 跨界候选 ID 集合），供 evaluate 加同族/跨界信号。
+  // 仅当收藏 ≥3 杯时才启用，避免噪声；mirrorNeighbors 取阈值内全部候选（上限 50）用于集合判定。
+  let cabinet: CabinetCtx | undefined;
+  if (prefs.cabinetFavs && prefs.cabinetFavs.length >= 3) {
+    const favs = prefs.cabinetFavs.map((id) => getDrinkById(id)).filter(Boolean) as Drink[];
+    if (favs.length >= 3) {
+      const familySpirits = new Set(favs.map((f) => f.baseSpirit));
+      const mirrorIds = new Set(mirrorNeighbors(favs, 50).map((m) => m.id));
+      cabinet = { familySpirits, mirrorIds };
+    }
+  }
+  const { earned, maxW, signals } = evaluate(d, prefs, cabinet);
   const score = maxW > 0 ? Math.round((earned / maxW) * 100) : 0;
 
   // 行为反哺（埋点学习）：叠加在显式分之上，封顶 BEHAVIOR_WEIGHT，仅当 active（活跃度地板）
@@ -436,6 +466,30 @@ export function buildExplorationBand(prefs: RecPrefs, size = 8, useBehavior = tr
         if (pick) {
           const insertAt = 1 + Math.floor(Math.random() * (band.length - 1));
           band = band.slice(0, insertAt).concat(pick, band.slice(insertAt));
+        }
+      }
+    }
+  }
+
+  // 酒柜模式多样性：带内主导基酒占比 > 50% 时，强制掺入跨界(mirror)与同族进阶(family)候选，
+  // 打破「柜里都是朗姆 → 永远推朗姆」的茧房。保留带首 2 杯高相关，用候选替换尾部低相关杯。
+  if (prefs.cabinetFavs && prefs.cabinetFavs.length >= 3) {
+    const favs = prefs.cabinetFavs.map((id) => getDrinkById(id)).filter(Boolean) as Drink[];
+    if (favs.length >= 3) {
+      const spiritCount: Record<string, number> = {};
+      band.forEach((r) => {
+        const d = getDrinkById(r.id);
+        if (d) spiritCount[d.baseSpirit] = (spiritCount[d.baseSpirit] || 0) + 1;
+      });
+      const dominant = Math.max(0, ...Object.values(spiritCount));
+      if (dominant > band.length / 2) {
+        const mirrors = mirrorNeighbors(favs, 2).map((m) => scoreDrink(m, prefs, learned, globalModel));
+        const fams = familyNeighbors(favs, 1).map((m) => scoreDrink(m, prefs, learned, globalModel));
+        const inject = mirrors.concat(fams).filter((r) => !band.some((b) => b.id === r.id));
+        if (inject.length) {
+          const keep = band.slice(0, 2);
+          const rest = band.slice(2).filter((r) => !inject.some((i) => i.id === r.id));
+          band = keep.concat(rest).concat(inject).slice(0, Math.max(3, size));
         }
       }
     }

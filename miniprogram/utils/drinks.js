@@ -5,6 +5,7 @@ var getFavorites = require('./storage').getFavorites;
 var getMakeCompleteCount = require('./behavior').getMakeCompleteCount;
 var buildDrinks = require('./catalog-adapter').buildDrinks;
 var FALLBACK_DRINKS = require('./drinks-fallback').FALLBACK_DRINKS;
+var suggestFromFavorites = require('./flavor-graph').suggestFromFavorites;
 
 // 运行时数据：优先来自 catalog 同步副本，失败回退 Legacy 快照。
 var DRINKS = buildDrinks(FALLBACK_DRINKS);
@@ -60,9 +61,22 @@ function buildInsight() {
       body: '你收下了这杯。多收几杯、或同一杯调过两次，我就能更确定你的偏好。'
     };
   }
+  // §9：收藏即证据，已收下若干杯即给出具体可行动口味归纳 + 一句推荐。
+  var spiritTally = {};
+  list.forEach(function (d) { spiritTally[d.baseSpirit] = (spiritTally[d.baseSpirit] || 0) + 1; });
+  var topSpirits = Object.keys(spiritTally)
+    .sort(function (a, b) { return spiritTally[b] - spiritTally[a]; })
+    .slice(0, 2)
+    .map(function (s) { return spiritTally[s] + ' 杯' + s; })
+    .join('、');
+  var lead = deriveLead(list);
+  var sug = suggestFromFavorites(ids);
+  var suggTxt = sug
+    ? '不如试试「' + sug.name + '」——' + sug.reason + '。'
+    : '可以挑同家族里更特别的款，或换一种基酒扩宽口味。';
   return {
     label: '口味轮廓正在成形',
-    body: '你已经有几杯收藏，偏好正在成形。再多调过一两杯不同的，我会看得更清楚。'
+    body: '你偏爱' + lead + '的风味，已收下 ' + topSpirits + '。' + suggTxt
   };
 }
 

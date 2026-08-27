@@ -191,6 +191,7 @@ Component({
       const prefs: any = { mood: mood || undefined, feel: feel || undefined };
       if (this.data.cabinetMode) {
         prefs.haveIngredients = collectHaveIngredients(getFavorites());
+        prefs.cabinetFavs = getFavorites();
       }
       const band = buildExplorationBand(prefs);
       const first = band[0];
@@ -309,7 +310,10 @@ Component({
       let band = this.data.recBand;
       if (!band || band.length === 0) {
         const prefs: any = { mood: ctx.mood, feel: ctx.feel };
-        if (this.data.cabinetMode) prefs.haveIngredients = collectHaveIngredients(getFavorites());
+        if (this.data.cabinetMode) {
+          prefs.haveIngredients = collectHaveIngredients(getFavorites());
+          prefs.cabinetFavs = getFavorites();
+        }
         band = buildExplorationBand(prefs);
       }
       const ptr = band.length > 1 ? (this.data.recBandPtr + 1) % band.length : 0;
