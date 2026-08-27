@@ -30,7 +30,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 38rpx 31rpx 23rpx;
+  padding: 38rpx 39rpx 23rpx;
   flex-shrink: 0;
 }
 .sheet__close {
@@ -53,7 +53,7 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: 0 31rpx;
+  padding: 0 39rpx;
   -webkit-overflow-scrolling: touch;
 }
 
@@ -101,7 +101,7 @@
   display: flex;
   align-items: center;
   gap: 16rpx;
-  padding: 23rpx 31rpx calc(23rpx + env(safe-area-inset-bottom));
+  padding: 23rpx 39rpx calc(23rpx + env(safe-area-inset-bottom));
   border-top: 1rpx solid var(--amber-stroke-25);
 }
 /* 重置 = Ghost / Outline Secondary（左，明确触控但弱于 Primary） */

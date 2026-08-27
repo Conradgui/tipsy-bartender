@@ -31,7 +31,7 @@
   position: relative;
   height: 42vh; /* 兜底：旧基础库不支持 clamp 时回退为纯比例 */
   height: clamp(280px, 42vh, 360px); /* 介于「纯比例」与「绝对尺寸」之间：小屏封底 280px、大屏封顶 360px */
-  margin: 0 -31rpx 8rpx;
+  margin: 0 -39rpx 8rpx;
   background: radial-gradient(120% 90% at 50% 20%, var(--amber-tint) 0%, var(--amber-tint-2) 50%, rgba(243,240,234,0) 100%);
   display: flex;
   align-items: center;
@@ -308,7 +308,7 @@
   display: flex;
   align-items: center;
   gap: 16rpx;
-  padding: 16rpx 31rpx;
+  padding: 16rpx 39rpx;
   background: var(--surface-fav);
   border-top: 1rpx solid var(--amber-stroke);
   z-index: 100;

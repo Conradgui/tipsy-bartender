@@ -6,8 +6,8 @@
 }
 
 .shop-header {
-  margin: 0 -31rpx 24rpx;
-  padding: 24rpx 31rpx 20rpx;
+  margin: 0 -39rpx 24rpx;
+  padding: 24rpx 39rpx 20rpx;
   background: linear-gradient(180deg, rgba(217, 139, 43, 0.07) 0%, rgba(243, 240, 234, 0) 100%);
   border-bottom: 1rpx solid var(--amber-stroke-25);
 }
@@ -58,9 +58,9 @@
   margin-bottom: 14rpx;
 }
 .shop-item__name {
-  font-weight: 600;
+  font-weight: 400;
   color: var(--ink);
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
 }
 .shop-item__count {
   color: var(--amber-soft);
@@ -109,6 +109,5 @@
 }
 
 .tabbar-spacer {
-  flex: 1;
   min-height: 40rpx;
 }

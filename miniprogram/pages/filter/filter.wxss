@@ -42,7 +42,7 @@
   left: 0;
   right: 0;
   bottom: calc(var(--tabbar-height) + env(safe-area-inset-bottom));
-  padding: 16rpx 31rpx;
+  padding: 16rpx 39rpx;
   background: var(--bg);
   border-top: 1rpx solid var(--amber-stroke);
   z-index: 200; /* 高于自定义 tabBar(100)，避免入场时被遮挡 */

@@ -339,7 +339,6 @@
 
 /* 弹性底栏避让区：flex 吸收余量，短屏时缩到最小 */
 .tabbar-spacer {
-  flex: 1;
   min-height: 40rpx;
 }
 
@@ -362,7 +361,7 @@
   width: 100%;
   background: var(--surface-card);
   border-radius: 36rpx 36rpx 0 0;
-  padding: 20rpx 31rpx calc(46rpx + env(safe-area-inset-bottom));
+  padding: 20rpx 39rpx calc(46rpx + env(safe-area-inset-bottom));
   box-shadow: 0 -8rpx 30rpx rgba(30, 39, 36, 0.12);
 }
 .qp-grab {

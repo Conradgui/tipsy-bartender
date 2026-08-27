@@ -66,6 +66,23 @@ const FEELS = [
   { label: '浓烈' }
 ];
 
+/* 性能：精选集预计算——模块加载时算一次（50 杯 × 3 集合的 filter+map），
+   onLoad 直接引用缓存结果，避免每次进首页重算 ~150 次遍历。
+   数据源 DRINKS 为静态 catalog，运行期不变，缓存安全。 */
+const COLLECTION_DISPLAY: Record<string, string> = {
+  '经典必喝': '经典入门',
+  '清爽易饮': '微醺时刻',
+  '风味进阶': '在家调酒'
+};
+const COLLECTIONS = DISCOVERY_COLLECTIONS.map((title) => ({
+  title,
+  displayTitle: COLLECTION_DISPLAY[title] || title,
+  drinks: DRINKS.filter((d) => d.collection === title).map((d) => {
+    const g = LIQUID[d.liquid];
+    return { id: d.id, name: d.name, enName: d.enName || '', glass: d.glass, c1: g.c1, c2: g.c2 };
+  })
+}));
+
 // §4 / §7 轻量 ID 生成（presentation 关联用）
 function uid(prefix: string): string {
   return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
@@ -110,25 +127,12 @@ Page({
     const h = new Date().getHours();
     const greeting = h < 11 ? '早上好' : h < 18 ? '下午好' : '晚上好';
     const greetingEn = h < 11 ? 'good morning' : h < 18 ? 'good afternoon' : 'good evening';
-    const COLLECTION_DISPLAY: Record<string, string> = {
-      '经典必喝': '经典入门',
-      '清爽易饮': '微醺时刻',
-      '风味进阶': '在家调酒'
-    };
-    const collections = DISCOVERY_COLLECTIONS.map((title) => ({
-      title,
-      displayTitle: COLLECTION_DISPLAY[title] || title,
-      drinks: DRINKS.filter((d) => d.collection === title).map((d) => {
-        const g = LIQUID[d.liquid];
-        return { id: d.id, name: d.name, enName: d.enName || '', glass: d.glass, c1: g.c1, c2: g.c2 };
-      })
-    }));
     // 冷启动（无偏好）→ 多样带随机起点，给一杯真实存在的酒
     const first = this.rebuildBand(undefined, undefined);
     this.setData({
       greeting,
       greetingEn,
-      collections,
+      collections: COLLECTIONS,
       hasFav: getFavorites().length > 0,
       matchCopy: pickMatchCopy({ made: getMakeCompleteCount(first.id) }),
       rec: buildRec(first)

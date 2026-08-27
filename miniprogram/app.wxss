@@ -95,32 +95,38 @@ view, text, scroll-view, button, input, image {
 .serif { font-family: var(--font-serif); }
 .sans { font-family: var(--font-sans); }
 
-/* 画布字体映射（54:1 事实源）：按元素职能回各自字体变量，避免 Android 回退书法体 */
-.tab__label { font-family: var(--font-serif); font-weight: 500; }
-.mood__label, .kicker, .cabinet-toggle__label, .rec-summary, .rec-reason,
-.rec-reasons__label, .subtitle, .qp-chip__label, .qp-label, .qp-sub, .qp-skip {
-  font-family: var(--font-wenkai);
-}
-.btn-primary, .rec-swap, .sheet__apply, .sheet__reset, .empty-cta__text, .fav-card__name {
+/* 画布字体映射（54:1 事实源，逐节点 fontName 核对）：按元素职能回各自字体变量，避免 Android 回退书法体 */
+.tab__label { font-family: var(--font-sans); font-weight: 500; }                  /* tabBar 标签 → Noto Sans（画布 54:11/12/13） */
+.mood__label, .cabinet-toggle__label, .rec-summary,
+.qp-chip__label, .qp-label, .qp-sub, .qp-skip { font-family: var(--font-wenkai); }  /* 文楷正文（画布 54:15/26/29/55/56） */
+.kicker { font-family: var(--font-display); }                                    /* kicker → ZCOOL（画布 54:8） */
+.rec-reasons__label { font-family: var(--font-serif); font-weight: 500; }        /* 推荐理由标签 → Noto Serif（画布 54:75/77） */
+.rec-reason { font-family: var(--font-sans); }                                    /* 推荐理由正文 → Noto Sans（画布 54:78） */
+.subtitle { font-family: var(--font-wenkai); }                                    /* 副标题 → 文楷（画布 54:15/29） */
+.btn-primary, .rec-swap, .sheet__apply, .sheet__reset, .empty-cta__text {
   font-family: var(--font-serif);
   font-weight: 500;
 }
 .cat-pill, .chip, .mc-chip, .scene-pill, .search__input, .hero-ph {
   font-family: var(--font-sans);
 }
-.col-card__title, .section-label, .greeting, .rec-name, .t-section {
-  font-family: var(--font-display);
+.col-card__title, .greeting, .rec-name, .fav-card__name, .drink-row__name, .shop-item__name {
+  font-family: var(--font-display);                                              /* ZCOOL：大标题 / 酒名（画布 54:14/28/60/62/64 及列表/酒柜/采购清单） */
 }
 .greeting-en, .rec-en { font-family: var(--font-italic); }
 
 /* 文本层级 */
-.t-display { font-family: var(--font-serif); font-weight: 400; font-size: 56rpx; line-height: 1.25; letter-spacing: 1rpx; color: var(--ink); }
-.t-h2 { font-family: var(--font-serif); font-weight: 400; font-size: 48rpx; line-height: 1.3; letter-spacing: 0.5rpx; color: var(--ink); }
-.t-section { font-family: var(--font-sans); font-weight: 600; font-size: 36rpx; color: var(--ink); }
+.t-display { font-family: var(--font-display); font-weight: 400; font-size: 56rpx; line-height: 1.25; letter-spacing: 1rpx; color: var(--ink); }
+.t-h2 { font-family: var(--font-display); font-weight: 400; font-size: 48rpx; line-height: 1.3; letter-spacing: 0.5rpx; color: var(--ink); }
+.t-section { font-family: var(--font-serif); font-weight: 500; font-size: 36rpx; color: var(--ink); }  /* 区块标题 → Noto Serif（画布 block-title 54:77） */
 .t-body { font-size: 28rpx; color: var(--ink); line-height: 1.6; }
 .t-sub { font-size: 28rpx; color: var(--sub); line-height: 1.5; }
 .t-meta { font-size: 24rpx; color: var(--sub); letter-spacing: 0.3rpx; }
 .t-place { font-size: 28rpx; color: var(--place); }
+
+/* 具体类覆盖通用 t-section（置于其后，单类同优先级下胜出） */
+.block-title { font-family: var(--font-serif); font-weight: 500; }               /* 详情页区块标题 → Noto Serif */
+.section-label { font-family: var(--font-wenkai); }                              /* 分组标签 → LXGW WenKai（画布 54:26/55/56） */
 
 /* 画布 54:1/54:3 装饰用排版：
    .greeting-en — 问候标题上方的英文 italic 点缀（muted 金 α.9）
@@ -236,11 +242,12 @@ view, text, scroll-view, button, input, image {
 
 /* 通用页面容器（顶栏安全区由 page-shell 组件统一提供，见 components/page-shell）
    作为 page-shell .body(flex 列) 的唯一子项：flex:1 填满容器、min-height:0 抵消旧版
-   min-height:100vh 造成的「内容不足一屏仍幻影滚动」；水平内边距保留。 */
+   min-height:100vh 造成的「内容不足一屏仍幻影滚动」；
+   水平安全边距 39rpx（≈20px）：内容区四周留缓冲，避免贴边、整体更松弛（对齐行业惯例） */
 .page {
   flex: 1;
   min-height: 0;
-  padding: 0 31rpx;
+  padding: 0 39rpx;
 }
 
 /* ============================================================

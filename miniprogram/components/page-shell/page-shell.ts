@@ -31,8 +31,9 @@ Component({
         const toRpx = (px: number) => Math.round((px * 750) / winW);
         const statusBarRpx = toRpx(statusBar);
         const navBarRpx = toRpx((menu.top - statusBar) * 2 + menu.height);
+        // tab 页（无 title/showBack）的内容区顶部额外留出 32rpx 缓冲，避免问候/标题紧贴状态栏
         const pageTopRpx =
-          this.data.showBack || this.data.title ? statusBarRpx + navBarRpx : statusBarRpx + 16;
+          this.data.showBack || this.data.title ? statusBarRpx + navBarRpx : statusBarRpx + 32;
         const capsuleSafeRightRpx = toRpx(winW - menu.left);
         const vars =
           `--status-bar-height:${statusBarRpx}rpx;--nav-bar-height:${navBarRpx}rpx;` +

@@ -37,10 +37,10 @@
   line-height: 1;
 }
 
-/* 洞察卡 */
+/* 洞察卡：整体放大，标题优先级高于正文 */
 .insight {
-  padding: 38rpx 31rpx;
-  margin: 31rpx 0 46rpx;
+  padding: 46rpx 39rpx;
+  margin: 24rpx 0 46rpx;
   background: var(--surface-card);
   border: 1rpx solid var(--amber-stroke);
   border-radius: 28rpx;
@@ -48,10 +48,16 @@
   position: relative;
   overflow: hidden;
 }
+.insight .kicker {
+  display: block;
+  font-size: 33rpx;
+  margin-bottom: 20rpx;
+  color: var(--amber-soft);
+}
 .insight__body {
   color: var(--ink);
+  font-size: 30rpx;
   line-height: 1.7;
-  margin-top: 16rpx;
 }
 
 .section-label {
@@ -139,9 +145,9 @@
 }
 .fav-card__name {
   margin-top: 18rpx;
-  font-weight: 600;
+  font-weight: 400;
   color: var(--ink);
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 29rpx;
   text-align: center;
 }
@@ -156,14 +162,13 @@
 
 /* A6：Page Header Layer —— 极淡暖色渐变 + 细分隔线，区分页面身份与具体内容 */
 .fav-header {
-  margin: 0 -31rpx 31rpx;
-  padding: 31rpx 31rpx 24rpx;
+  margin: 0 -39rpx 20rpx;
+  padding: 39rpx 39rpx 24rpx;
   background: linear-gradient(180deg, rgba(217, 139, 43, 0.07) 0%, rgba(243, 240, 234, 0) 100%);
   border-bottom: 1rpx solid var(--amber-stroke-25);
 }
 
 /* 底部避让：弹性吸收余量，短屏时缩到最小；空态不再幻影滚动 */
 .tabbar-spacer {
-  flex: 1;
   min-height: 40rpx;
 }

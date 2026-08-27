@@ -67,7 +67,6 @@
           <view class="drink-row__name t-body">{{item.name}}</view>
           <view class="drink-row__en t-meta">{{item.enName}}</view>
         </view>
-        <text class="drink-row__arrow">→</text>
       </view>
     </view>
 
@@ -77,8 +76,8 @@
       <view wx:if="{{clearable}}" class="btn-secondary" style="margin-top:32rpx;" bindtap="onClearFilters">清除筛选</view>
     </view>
 
-    <view class="footnote" bindtap="onBackDiscover">没找到想喝的？回到发现页，我帮你挑 →</view>
-    <view class="footnote link-amber" bindtap="onMoodDiscover">换个心情再挑一批 →</view>
+    <view class="footnote" bindtap="onBackDiscover">没找到想喝的？回到发现页，我帮你挑</view>
+    <view class="footnote link-amber" bindtap="onMoodDiscover">换个心情再挑一批</view>
     <view class="drink-disclaimer">理性饮酒 · 鸡尾酒配方仅供 18 岁以上参考，请适量饮酒。</view>
   </view>
 </page-shell>

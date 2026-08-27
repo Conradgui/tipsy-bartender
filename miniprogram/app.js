@@ -6,6 +6,7 @@
 // 双文件纪律：本文件为运行时 .js，逻辑与 app.ts 完全一致。
 // 远程字体清单：family 名须与 app.wxss 各 --font-* 栈首项一致；
 // desc.weight 区分同 family 的 regular / medium；desc.style 标记 italic 变体。
+const { primeFavorites, getFavorites } = require('./utils/storage');
 const CDN = 'https://cdn.jsdelivr.net/gh/Conradgui/tipsy-bartender@fonts/fonts-archive';
 const FONTS = [
     { family: 'ZCOOL XiaoWei', url: `${CDN}/zcool-xiaowei.woff2` },
@@ -28,16 +29,19 @@ App({
         catch (e) {
             // ignore
         }
-        // 读取已收藏列表
+        // 性能：启动期一次性预热 favorites 内存缓存，
+        // 后续 getFavorites / isFavorite 全走模块级数组，不再读 storage。
+        primeFavorites();
+        // 同步 globalData.favorites 给其他不经过 storage 的消费者
         try {
-            const fav = wx.getStorageSync('favorites');
-            if (Array.isArray(fav))
-                this.globalData.favorites = fav;
+            this.globalData.favorites = getFavorites();
         }
         catch (e) {
             // ignore
         }
-        this.loadFonts();
+        // 字体加载推迟到首帧之后：wx.loadFontFace 在 DevTools 模拟器里会阻塞主线程约 1.3s，
+        // 直接在 onLaunch 调用会触发「模拟器长时间没有响应」的看门狗。先让首页渲染，再后台加载。
+        setTimeout(() => this.loadFonts(), 0);
     },
     // 远程字体加载：global = 页面间共享，只下载一次（基础库自带缓存）。
     // 任一字体失败均静默——页面继续用系统字体栈渲染，不阻塞启动、不弹错。

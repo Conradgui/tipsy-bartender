@@ -12,6 +12,7 @@
 }
 
 .chip__label {
+  font-family: var(--font-sans);
   font-size: 28rpx;
   font-weight: 500;
   color: var(--ink);

@@ -19,7 +19,7 @@
   background: var(--surface-fav);           /* 底部操作面板需遮挡底层文字，用实色替代 80% 透明 surface-card */
   border-top: 1rpx solid var(--amber-stroke);
   border-radius: 44rpx 44rpx 0 0;
-  padding: 20rpx 31rpx 0;
+  padding: 20rpx 39rpx 0;
   box-shadow: var(--shadow-pop);
   animation: sheet-up 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -44,7 +44,8 @@
 
 .grp__label {
   margin: 23rpx 0 16rpx;
-  font-weight: 600;
+  font-family: var(--font-serif);
+  font-weight: 500;
   color: var(--amber-ink);   /* 弹层分组标题 = 亮金（对齐 more-conditions .grp__label） */
 }
 

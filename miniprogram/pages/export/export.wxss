@@ -1,6 +1,6 @@
 .exp-header {
-  margin: 0 -31rpx 23rpx;
-  padding: 31rpx 31rpx 24rpx;
+  margin: 0 -39rpx 23rpx;
+  padding: 39rpx 39rpx 24rpx;
   background: linear-gradient(180deg, rgba(217, 139, 43, 0.07) 0%, rgba(243, 240, 234, 0) 100%);
   border-bottom: 1rpx solid var(--amber-stroke-25);
 }

@@ -11,6 +11,7 @@
   --tab-inactive: #7A7060;                   /* 未激活冷灰（54:37/38/39） */
   --on-amber: #1E2724;
   --font-serif: "Noto Serif SC", "Songti SC", "STSong", serif;
+  --font-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Heiti SC", sans-serif;
   /* 对齐画布 54:10：实心深底 + muted 金顶线，无磨砂 / 无白边 */
   background: var(--bg);
   border-top: 1rpx solid var(--amber-stroke);
@@ -61,6 +62,7 @@
 }
 
 .tab__label {
+  font-family: var(--font-sans);  /* 画布 54:11/12/13：tabBar 标签 = Noto Sans SC */
   font-size: 22rpx;             /* 画布 54:67 标签 14px ≈ 27rpx，略缩保可读 */
   font-weight: 600;
   color: var(--tab-inactive);  /* 未激活冷灰 #7A7060 */

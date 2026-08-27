@@ -33,7 +33,7 @@
 .section-label {
   margin: 31rpx 0 23rpx;
   color: var(--amber-soft);
-  font-family: var(--font-serif);
+  font-family: var(--font-wenkai);
   font-size: 31rpx;
 }
 
@@ -147,8 +147,8 @@
   overflow: hidden;
 }
 .drink-row__name {
-  font-family: var(--font-serif);
-  font-weight: 600;
+  font-family: var(--font-display);   /* 与精选集卡片、推荐卡酒名一致：ZCOOL XiaoWei */
+  font-weight: 400;
   color: var(--ink);
   font-size: 36rpx;  /* 画布 22px ≈ 42rpx，用户要求再小 15% → 36rpx */
   line-height: 1.2;
@@ -162,14 +162,6 @@
   margin-top: 4rpx;
   opacity: 0.9;
 }
-.drink-row__arrow {
-  font-family: var(--font-sans);
-  font-size: 30rpx;
-  line-height: 1;
-  color: var(--amber-soft);
-  flex-shrink: 0;
-}
-
 .footnote {
   margin: 38rpx 0;
   font-size: 28rpx;
@@ -190,6 +182,5 @@
 }
 
 .tabbar-spacer {
-  flex: 1;
   min-height: 40rpx;
 }
