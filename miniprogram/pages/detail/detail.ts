@@ -4,6 +4,7 @@ import { isFavorite, toggleFavorite } from '../../utils/storage';
 import { computeNextStep, nextStepLabel } from '../../utils/make-flow';
 import { recordEvent, getMakeCompleteCount, incrementMakeComplete, pickMatchCopy } from '../../utils/behavior';
 import { setPendingReroll } from '../../utils/context-store';
+import { goTab } from '../../utils/nav';
 const LEVEL_PCT: Record<string, number> = { 强: 100, 中: 60, 弱: 30 };
 const FLAVOR_ORDER = ['酸', '甜', '苦', '烈', '清爽'];
 
@@ -128,7 +129,7 @@ Page({
       wx.navigateBack();
     } else {
       const source = this.data.source || 'discover';
-      wx.switchTab({ url: `/pages/${source}/${source}` });
+      goTab(source);
     }
   },
 
@@ -212,13 +213,13 @@ Page({
   },
 
   onDoneDiscover() {
-    wx.switchTab({ url: '/pages/favorites/favorites' });
+    goTab('favorites');
   },
 
   onSwap() {
     // B5：换一杯 → 触发 pendingReroll（保留 context.mood），回 Discover 由 onShow 消费生成下一杯
     setPendingReroll(true);
-    wx.switchTab({ url: '/pages/discover/discover' });
+    goTab('discover');
   },
 
   // B7 · Mixing 上一步（mixing 态内，currentStep > 0 时回退）

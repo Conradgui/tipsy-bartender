@@ -6,6 +6,7 @@ const storage_1 = require("../../utils/storage");
 const make_flow_1 = require("../../utils/make-flow");
 const behavior_1 = require("../../utils/behavior");
 const context_store_1 = require("../../utils/context-store");
+const nav_1 = require("../../utils/nav");
 const LEVEL_PCT = { 强: 100, 中: 60, 弱: 30 };
 const FLAVOR_ORDER = ['酸', '甜', '苦', '烈', '清爽'];
 function uid(prefix) {
@@ -120,7 +121,7 @@ Page({
         }
         else {
             const source = this.data.source || 'discover';
-            wx.switchTab({ url: `/pages/${source}/${source}` });
+            (0, nav_1.goTab)(source);
         }
     },
     onToggleFav() {
@@ -195,12 +196,12 @@ Page({
         this.setData({ mixState: 'idle' });
     },
     onDoneDiscover() {
-        wx.switchTab({ url: '/pages/favorites/favorites' });
+        (0, nav_1.goTab)('favorites');
     },
     onSwap() {
         // B5：换一杯 → 触发 pendingReroll（保留 context.mood），回 Discover 由 onShow 消费生成下一杯
         (0, context_store_1.setPendingReroll)(true);
-        wx.switchTab({ url: '/pages/discover/discover' });
+        (0, nav_1.goTab)('discover');
     },
     // B7 · Mixing 上一步（mixing 态内，currentStep > 0 时回退）
     onPrevStep() {
