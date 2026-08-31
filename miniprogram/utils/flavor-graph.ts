@@ -16,7 +16,8 @@ import { Drink, getDrinkById, DRINKS } from './drinks';
 export type LinkKind = 'family' | 'mirror';
 
 // 风味等级 → 数值（弱<中<强），用于向量比较
-const FLAVOR_NUM: Record<string, number> = { 弱: 1, 中: 2, 强: 3 };
+// 导出供 taste-profile 复用（不重复定义）
+export const FLAVOR_NUM: Record<string, number> = { 弱: 1, 中: 2, 强: 3 };
 
 // 5 维风味向量：酸 / 甜 / 苦 / 烈 / 清爽
 function flavorVec(d: Drink): number[] {

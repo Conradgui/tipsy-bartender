@@ -52,6 +52,7 @@ Page({
         // B1：来源页（discover / library / favorites），用于来源返回
         source: 'discover',
         navEntryId: '',
+        detailShownAt: 0,
         mixSessionId: '',
         makeCompleted: false
     },
@@ -64,8 +65,18 @@ Page({
     },
     onShow() {
         const id = this.data.id;
-        this.setData({ fav: (0, storage_1.isFavorite)(id) });
+        this.setData({ fav: (0, storage_1.isFavorite)(id), detailShownAt: Date.now() });
         (0, behavior_1.recordEvent)({ type: 'detail_view', drinkId: id, source: 'detail', navigationEntryId: this.data.navEntryId });
+    },
+    onHide() {
+        const id = this.data.id;
+        const start = this.data.detailShownAt;
+        if (id && start) {
+            const dur = Date.now() - start;
+            if (dur > 0)
+                (0, behavior_1.recordDwell)(id, dur, 'detail');
+        }
+        this.setData({ detailShownAt: 0 });
     },
     loadDrink(id) {
         const d = (0, drinks_1.getDrinkById)(id);

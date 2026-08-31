@@ -2,8 +2,9 @@ import { DRINKS, getDrinkById, DISCOVERY_COLLECTIONS } from '../../utils/drinks'
 import { LIQUID } from '../../utils/tokens';
 import { hasSeenIntro, markSeenIntro, isFavorite, toggleFavorite, getFavorites } from '../../utils/storage';
 import { setAppliedFilter, setDraftFilter } from '../../utils/filter-store';
-import { recordEvent, getMakeCompleteCount, pickMatchCopy } from '../../utils/behavior';
+import { recordEvent, recordDwell, getMakeCompleteCount, pickMatchCopy } from '../../utils/behavior';
 import { setContext, getContext, consumePendingReroll } from '../../utils/context-store';
+import { loadRecPrefs, saveRecPrefs } from '../../utils/rec-prefs'; // 显式筛选持久化（跨会话保留 + 供分析语联动）
 import { buildExplorationBand, RankedDrink } from '../../utils/recommend';
 import { collectHaveIngredients } from '../../utils/buying-analysis';
 import { setTabBarHidden } from '../../utils/ui-bus';
@@ -100,8 +101,9 @@ Component({
     moods: MOODS,
     feels: FEELS,
     rec: {} as RecVM,
-    recBand: [] as RankedDrink[],
-    recBandPtr: 0,
+    recBand: [] as RankedDrink[],     // 待展示队列（已展示的会从队首弹出）
+    sessionSeen: [] as string[],      // 本次会话已展示过的 drinkId（去重集）
+    dwellStartTs: 0,                  // 当前卡片开始停留的时间戳（用于停留埋点）
     collections: [] as any[],
     showIntro: false,
     introTitle: '微醺的调酒师',
@@ -133,13 +135,17 @@ Component({
   pageLifetimes: {
     show() {
       this.onVisible();
+    },
+    hide() {
+      this.flushDwell();
     }
   },
 
-  // 切到本 tab（swiper current 变化）时刷新收藏态
+  // 切到本 tab（swiper current 变化）时刷新收藏态；切走时结算停留
   observers: {
     'active': function (this: any, v: boolean) {
       if (v) this.onVisible();
+      else this.flushDwell();
     }
   },
 
@@ -149,16 +155,21 @@ Component({
       const h = new Date().getHours();
       const greeting = h < 11 ? '早上好' : h < 18 ? '下午好' : '晚上好';
       const greetingEn = h < 11 ? 'good morning' : h < 18 ? 'good afternoon' : 'good evening';
-      const first = this.rebuildBand(undefined, undefined);
       this.setData({
         greeting,
         greetingEn,
         collections: COLLECTIONS,
-        hasFav: getFavorites().length > 0,
-        matchCopy: pickMatchCopy({ made: getMakeCompleteCount(first.id) }),
-        rec: buildRec(first)
+        hasFav: getFavorites().length > 0
       });
-      recordEvent({ type: 'recommendation_impression', drinkId: first.id, source: 'discover', presentationId: uid('pres') });
+      // 水合：把上次持久化的显式筛选恢复到跨会话上下文，并反映到 Hero 选中心情
+      const rp = loadRecPrefs();
+      if (rp.mood || rp.feel) {
+        setContext({ mood: rp.mood, feel: rp.feel });
+        const m = rp.mood ? MOODS.find((it) => it.value === rp.mood) : undefined;
+        this.setData({ selectedMood: m ? m.label : (rp.mood || ''), selectedMoodValue: rp.mood || '' });
+      }
+      // 首屏即启动一轮推荐会话（记录曝光 + 启动停留计时由 presentNext 完成）
+      this.rebuildBand(undefined, undefined, false);
     },
 
     // 对应原 onShow（去掉 getTabBar，由 hub swiper 同步底栏选中态）
@@ -178,6 +189,8 @@ Component({
         hasFav: getFavorites().length > 0,
         ['rec.fav']: isFavorite(this.data.rec.id)
       });
+      // 重新可见：当前卡片停留计时重置（reroll 已在内部重置，这里兜底）
+      this.setData({ dwellStartTs: Date.now() });
     },
 
     onCloseIntro() {
@@ -187,29 +200,52 @@ Component({
 
     noop() {},
 
-    rebuildBand(mood?: string, feel?: string): RankedDrink {
-      const prefs: any = { mood: mood || undefined, feel: feel || undefined };
+    // 当前偏好：以持久化的显式筛选为事实源（跨会话保留），酒柜模式再补派生字段
+    prefsNow(): any {
+      const rp = loadRecPrefs();
+      const prefs: any = { ...rp };
       if (this.data.cabinetMode) {
         prefs.haveIngredients = collectHaveIngredients(getFavorites());
         prefs.cabinetFavs = getFavorites();
       }
-      const band = buildExplorationBand(prefs);
-      const first = band[0];
-      this.setData({ recBand: band, recBandPtr: 0 });
-      return first;
+      return prefs;
     },
 
-    applyRec(first: RankedDrink, withThinking: boolean) {
+    // 补充待展示队列：优先排除本次会话已展示过的酒（去重）；若目录已全部展示则重置会话重新洗牌。
+    // 每次补队列都调用 buildExplorationBand → 实时反哺最新埋点（浏览/点击/停留/调成），实现持续动态优化。
+    fillQueue() {
+      const prefs = this.prefsNow();
+      const REFILL = 8;
+      // 当前正在展示的卡片作为关系图谱锚点(anchorId)：主流程实时结合图谱(当前卡邻居)，
+      // 让下一杯与当下语境相关联；冷启动(无当前卡)时不传锚点，图谱自然不生效。
+      const anchorId = this.data.rec && this.data.rec.id;
+      let band = buildExplorationBand(prefs, REFILL, true, undefined, this.data.sessionSeen, anchorId);
+      if (!band.length) {
+        this.setData({ sessionSeen: [] }); // 全目录已展示一遍：重置会话，开启新一轮（非原固定 8 张循环）
+        band = buildExplorationBand(prefs, REFILL, true, undefined, [], anchorId);
+      }
+      this.setData({ recBand: band });
+    },
+
+    // 弹出一盏新卡片：从队首取，记入 sessionSeen（去重），启动停留计时，并上报曝光。
+    presentNext(withThinking: boolean): RankedDrink | null {
+      if (!this.data.recBand.length) this.fillQueue();
+      const band = this.data.recBand;
+      if (!band || !band.length) return null;
+      const r = band[0];
+      const rest = band.slice(1);
+      const seen = this.data.sessionSeen.concat(r.id);
+      this.setData({ recBand: rest, sessionSeen: seen, dwellStartTs: Date.now() });
       const ctx = getContext();
       const commit = () => {
         this.setData({
-          rec: buildRec(first),
-          matchCopy: pickMatchCopy({ made: getMakeCompleteCount(first.id), mood: ctx.mood }),
+          rec: buildRec(r),
+          matchCopy: pickMatchCopy({ made: getMakeCompleteCount(r.id), mood: ctx.mood }),
           thinking: false
         });
         recordEvent({
           type: 'recommendation_impression',
-          drinkId: first.id,
+          drinkId: r.id,
           source: 'discover',
           mood: ctx.mood || undefined,
           feel: ctx.feel || undefined,
@@ -223,6 +259,25 @@ Component({
       } else {
         commit();
       }
+      return r;
+    },
+
+    // 结算当前卡片停留时长并上报（换一杯 / 离页 / 切走时调用）
+    flushDwell() {
+      const id = this.data.rec && this.data.rec.id;
+      const start = this.data.dwellStartTs;
+      if (id && start) {
+        const dur = Date.now() - start;
+        if (dur > 0) recordDwell(id, dur, 'recommendation');
+      }
+      this.setData({ dwellStartTs: 0 });
+    },
+
+    // 重置一轮推荐会话（心情 / 酒感 / 酒柜切换时调用）：清空已展示集、补队列、弹首杯
+    rebuildBand(mood?: string, feel?: string, withThinking?: boolean): RankedDrink | null {
+      this.setData({ sessionSeen: [], dwellStartTs: Date.now() });
+      this.fillQueue();
+      return this.presentNext(!!withThinking);
     },
 
     onOpenQuickPref() {
@@ -264,6 +319,7 @@ Component({
       if (mood) {
         recordEvent({ type: 'mood_select', mood, feel: feel || undefined, source: 'discover' });
       }
+      saveRecPrefs({ mood: mood || undefined, feel: feel || undefined }); // 持久化显式筛选
       setTabBarHidden(false);
       this.setData({
         showQuickPref: false,
@@ -273,15 +329,13 @@ Component({
         qpMoodValue: '',
         qpFeel: ''
       });
-      const first = this.rebuildBand(mood, feel);
-      this.applyRec(first, true);
+      this.rebuildBand(mood, feel, true);
     },
 
     onQpSkip() {
       setTabBarHidden(false);
       this.setData({ showQuickPref: false, qpMood: '', qpMoodValue: '', qpFeel: '' });
-      const first = this.rebuildBand(getContext().mood, getContext().feel);
-      this.applyRec(first, false);
+      this.rebuildBand(getContext().mood, getContext().feel, false);
     },
 
     onPickMood(e: any) {
@@ -291,47 +345,22 @@ Component({
       recordEvent({ type: 'mood_select', mood, source: 'discover' });
       setContext({ mood });
       setDraftFilter({ mood });
+      saveRecPrefs({ mood, feel: getContext().feel }); // 持久化显式筛选（保留当前 feel）
       this.setData({ selectedMood: label, selectedMoodValue: mood });
-      const first = this.rebuildBand(mood, undefined);
-      this.applyRec(first, true);
+      this.rebuildBand(mood, undefined, true);
     },
 
     onCabinetToggle() {
       const on = !this.data.cabinetMode;
       this.setData({ cabinetMode: on });
       const ctx = getContext();
-      const first = this.rebuildBand(ctx.mood, ctx.feel);
-      this.applyRec(first, false);
+      this.rebuildBand(ctx.mood, ctx.feel, false);
       recordEvent({ type: 'cabinet_toggle', on, source: 'discover' });
     },
 
-    nextFromBand(): { r: RankedDrink; ptr: number; band: RankedDrink[] } {
-      const ctx = getContext();
-      let band = this.data.recBand;
-      if (!band || band.length === 0) {
-        const prefs: any = { mood: ctx.mood, feel: ctx.feel };
-        if (this.data.cabinetMode) {
-          prefs.haveIngredients = collectHaveIngredients(getFavorites());
-          prefs.cabinetFavs = getFavorites();
-        }
-        band = buildExplorationBand(prefs);
-      }
-      const ptr = band.length > 1 ? (this.data.recBandPtr + 1) % band.length : 0;
-      return { r: band[ptr], ptr, band };
-    },
-
     reroll() {
-      const ctx = getContext();
-      const { r, ptr, band } = this.nextFromBand();
-      this.setData({
-        recBand: band,
-        recBandPtr: ptr,
-        rec: buildRec(r),
-        matchCopy: pickMatchCopy({ made: getMakeCompleteCount(r.id), mood: ctx.mood }),
-        selectedMood: this.data.selectedMood,
-        selectedMoodValue: ctx.mood || ''
-      });
-      recordEvent({ type: 'recommendation_impression', drinkId: r.id, source: 'discover', presentationId: uid('pres') });
+      this.flushDwell();
+      this.presentNext(false);
     },
 
     onOpenCollection(e: any) {
@@ -342,17 +371,11 @@ Component({
 
     onSwap() {
       const from = this.data.rec.id;
-      const ctx = getContext();
-      const { r, ptr, band } = this.nextFromBand();
-      recordEvent({ type: 'recommendation_swap', drinkIdFrom: from, drinkIdTo: r.id, source: 'discover' });
-      recordEvent({ type: 'recommendation_impression', drinkId: r.id, source: 'discover', presentationId: uid('pres') });
-      this.setData({
-        recBand: band,
-        recBandPtr: ptr,
-        rec: buildRec(r),
-        matchCopy: pickMatchCopy({ made: getMakeCompleteCount(r.id), mood: ctx.mood }),
-        selectedMood: ctx.mood || ''
-      });
+      this.flushDwell();
+      const r = this.presentNext(false);
+      if (r) {
+        recordEvent({ type: 'recommendation_swap', drinkIdFrom: from, drinkIdTo: r.id, source: 'discover' });
+      }
     },
 
     onOpenDrink(e: any) {

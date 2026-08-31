@@ -1,4 +1,4 @@
-/* 酒���页主容器：flex 弹性列，自动适配屏幕高度 */
+/* 酒柜页主容器：flex 弹性列，自动适配屏幕高度 */
 .page {
   display: flex;
   flex-direction: column;

@@ -2,8 +2,9 @@ const { DRINKS, getDrinkById, DISCOVERY_COLLECTIONS } = require('../../utils/dri
 const { LIQUID } = require('../../utils/tokens');
 const { hasSeenIntro, markSeenIntro, isFavorite, toggleFavorite, getFavorites } = require('../../utils/storage');
 const { setAppliedFilter, setDraftFilter } = require('../../utils/filter-store');
-const { recordEvent, getMakeCompleteCount, pickMatchCopy } = require('../../utils/behavior');
+const { recordEvent, recordDwell, getMakeCompleteCount, pickMatchCopy } = require('../../utils/behavior');
 const { setContext, getContext, consumePendingReroll } = require('../../utils/context-store');
+const { loadRecPrefs, saveRecPrefs } = require('../../utils/rec-prefs'); // 显式筛选持久化
 const { buildExplorationBand } = require('../../utils/recommend');
 const { collectHaveIngredients } = require('../../utils/buying-analysis');
 const { setTabBarHidden } = require('../../utils/ui-bus');
@@ -79,7 +80,8 @@ Component({
     feels: FEELS,
     rec: {},
     recBand: [],
-    recBandPtr: 0,
+    sessionSeen: [],
+    dwellStartTs: 0,
     collections: [],
     showIntro: false,
     introTitle: '微醺的调酒师',
@@ -111,13 +113,17 @@ Component({
   pageLifetimes: {
     show() {
       this.onVisible();
+    },
+    hide() {
+      this.flushDwell();
     }
   },
 
-  // 切到本 tab（swiper current 变化）时刷新收藏态
+  // 切到本 tab（swiper current 变化）时刷新收藏态；切走时结算停留
   observers: {
     'active': function (v) {
       if (v) this.onVisible();
+      else this.flushDwell();
     }
   },
 
@@ -127,16 +133,20 @@ Component({
       const h = new Date().getHours();
       const greeting = h < 11 ? '早上好' : h < 18 ? '下午好' : '晚上好';
       const greetingEn = h < 11 ? 'good morning' : h < 18 ? 'good afternoon' : 'good evening';
-      const first = this.rebuildBand(undefined, undefined);
       this.setData({
         greeting,
         greetingEn,
         collections: COLLECTIONS,
-        hasFav: getFavorites().length > 0,
-        matchCopy: pickMatchCopy({ made: getMakeCompleteCount(first.id) }),
-        rec: buildRec(first)
+        hasFav: getFavorites().length > 0
       });
-      recordEvent({ type: 'recommendation_impression', drinkId: first.id, source: 'discover', presentationId: uid('pres') });
+      // 水合：把上次持久化的显式筛选恢复到跨会话上下文，并反映到 Hero 选中心情
+      var rp = loadRecPrefs();
+      if (rp.mood || rp.feel) {
+        setContext({ mood: rp.mood, feel: rp.feel });
+        var m0 = rp.mood ? MOODS.find(function (it) { return it.value === rp.mood; }) : undefined;
+        this.setData({ selectedMood: m0 ? m0.label : (rp.mood || ''), selectedMoodValue: rp.mood || '' });
+      }
+      this.rebuildBand(undefined, undefined, false);
     },
 
     // 对应原 onShow（去掉 getTabBar，由 hub swiper 同步底栏选中态）
@@ -156,6 +166,7 @@ Component({
         hasFav: getFavorites().length > 0,
         ['rec.fav']: isFavorite(this.data.rec.id)
       });
+      this.setData({ dwellStartTs: Date.now() });
     },
 
     onCloseIntro() {
@@ -165,29 +176,47 @@ Component({
 
     noop() {},
 
-    rebuildBand(mood, feel) {
-      const prefs = { mood: mood || undefined, feel: feel || undefined };
+    prefsNow() {
+      const rp = loadRecPrefs();
+      const prefs = Object.assign({}, rp);
       if (this.data.cabinetMode) {
         prefs.haveIngredients = collectHaveIngredients(getFavorites());
         prefs.cabinetFavs = getFavorites();
       }
-      const band = buildExplorationBand(prefs);
-      const first = band[0];
-      this.setData({ recBand: band, recBandPtr: 0 });
-      return first;
+      return prefs;
     },
 
-    applyRec(first, withThinking) {
+    fillQueue() {
+      const prefs = this.prefsNow();
+      const REFILL = 8;
+      // 当前展示卡片作为关系图谱锚点：主流程实时结合图谱(当前卡邻居)；冷启动无锚点时图谱不生效
+      const anchorId = this.data.rec && this.data.rec.id;
+      let band = buildExplorationBand(prefs, REFILL, true, undefined, this.data.sessionSeen, anchorId);
+      if (!band.length) {
+        this.setData({ sessionSeen: [] });
+        band = buildExplorationBand(prefs, REFILL, true, undefined, [], anchorId);
+      }
+      this.setData({ recBand: band });
+    },
+
+    presentNext(withThinking) {
+      if (!this.data.recBand.length) this.fillQueue();
+      const band = this.data.recBand;
+      if (!band || !band.length) return null;
+      const r = band[0];
+      const rest = band.slice(1);
+      const seen = this.data.sessionSeen.concat(r.id);
+      this.setData({ recBand: rest, sessionSeen: seen, dwellStartTs: Date.now() });
       const ctx = getContext();
       const commit = () => {
         this.setData({
-          rec: buildRec(first),
-          matchCopy: pickMatchCopy({ made: getMakeCompleteCount(first.id), mood: ctx.mood }),
+          rec: buildRec(r),
+          matchCopy: pickMatchCopy({ made: getMakeCompleteCount(r.id), mood: ctx.mood }),
           thinking: false
         });
         recordEvent({
           type: 'recommendation_impression',
-          drinkId: first.id,
+          drinkId: r.id,
           source: 'discover',
           mood: ctx.mood || undefined,
           feel: ctx.feel || undefined,
@@ -201,6 +230,23 @@ Component({
       } else {
         commit();
       }
+      return r;
+    },
+
+    flushDwell() {
+      const id = this.data.rec && this.data.rec.id;
+      const start = this.data.dwellStartTs;
+      if (id && start) {
+        const dur = Date.now() - start;
+        if (dur > 0) recordDwell(id, dur, 'recommendation');
+      }
+      this.setData({ dwellStartTs: 0 });
+    },
+
+    rebuildBand(mood, feel, withThinking) {
+      this.setData({ sessionSeen: [], dwellStartTs: Date.now() });
+      this.fillQueue();
+      return this.presentNext(!!withThinking);
     },
 
     onOpenQuickPref() {
@@ -242,6 +288,7 @@ Component({
       if (mood) {
         recordEvent({ type: 'mood_select', mood, feel: feel || undefined, source: 'discover' });
       }
+      saveRecPrefs({ mood: mood || undefined, feel: feel || undefined }); // 持久化显式筛选
       setTabBarHidden(false);
       this.setData({
         showQuickPref: false,
@@ -251,15 +298,13 @@ Component({
         qpMoodValue: '',
         qpFeel: ''
       });
-      const first = this.rebuildBand(mood, feel);
-      this.applyRec(first, true);
+      this.rebuildBand(mood, feel, true);
     },
 
     onQpSkip() {
       setTabBarHidden(false);
       this.setData({ showQuickPref: false, qpMood: '', qpMoodValue: '', qpFeel: '' });
-      const first = this.rebuildBand(getContext().mood, getContext().feel);
-      this.applyRec(first, false);
+      this.rebuildBand(getContext().mood, getContext().feel, false);
     },
 
     onPickMood(e) {
@@ -269,47 +314,22 @@ Component({
       recordEvent({ type: 'mood_select', mood, source: 'discover' });
       setContext({ mood });
       setDraftFilter({ mood });
+      saveRecPrefs({ mood: mood, feel: getContext().feel }); // 持久化显式筛选（保留当前 feel）
       this.setData({ selectedMood: label, selectedMoodValue: mood });
-      const first = this.rebuildBand(mood, undefined);
-      this.applyRec(first, true);
+      this.rebuildBand(mood, undefined, true);
     },
 
     onCabinetToggle() {
       const on = !this.data.cabinetMode;
       this.setData({ cabinetMode: on });
       const ctx = getContext();
-      const first = this.rebuildBand(ctx.mood, ctx.feel);
-      this.applyRec(first, false);
+      this.rebuildBand(ctx.mood, ctx.feel, false);
       recordEvent({ type: 'cabinet_toggle', on, source: 'discover' });
     },
 
-    nextFromBand() {
-      const ctx = getContext();
-      let band = this.data.recBand;
-      if (!band || band.length === 0) {
-        const prefs = { mood: ctx.mood, feel: ctx.feel };
-        if (this.data.cabinetMode) {
-          prefs.haveIngredients = collectHaveIngredients(getFavorites());
-          prefs.cabinetFavs = getFavorites();
-        }
-        band = buildExplorationBand(prefs);
-      }
-      const ptr = band.length > 1 ? (this.data.recBandPtr + 1) % band.length : 0;
-      return { r: band[ptr], ptr, band };
-    },
-
     reroll() {
-      const ctx = getContext();
-      const { r, ptr, band } = this.nextFromBand();
-      this.setData({
-        recBand: band,
-        recBandPtr: ptr,
-        rec: buildRec(r),
-        matchCopy: pickMatchCopy({ made: getMakeCompleteCount(r.id), mood: ctx.mood }),
-        selectedMood: this.data.selectedMood,
-        selectedMoodValue: ctx.mood || ''
-      });
-      recordEvent({ type: 'recommendation_impression', drinkId: r.id, source: 'discover', presentationId: uid('pres') });
+      this.flushDwell();
+      this.presentNext(false);
     },
 
     onOpenCollection(e) {
@@ -320,17 +340,11 @@ Component({
 
     onSwap() {
       const from = this.data.rec.id;
-      const ctx = getContext();
-      const { r, ptr, band } = this.nextFromBand();
-      recordEvent({ type: 'recommendation_swap', drinkIdFrom: from, drinkIdTo: r.id, source: 'discover' });
-      recordEvent({ type: 'recommendation_impression', drinkId: r.id, source: 'discover', presentationId: uid('pres') });
-      this.setData({
-        recBand: band,
-        recBandPtr: ptr,
-        rec: buildRec(r),
-        matchCopy: pickMatchCopy({ made: getMakeCompleteCount(r.id), mood: ctx.mood }),
-        selectedMood: ctx.mood || ''
-      });
+      this.flushDwell();
+      const r = this.presentNext(false);
+      if (r) {
+        recordEvent({ type: 'recommendation_swap', drinkIdFrom: from, drinkIdTo: r.id, source: 'discover' });
+      }
     },
 
     onOpenDrink(e) {

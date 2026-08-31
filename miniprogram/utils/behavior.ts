@@ -12,7 +12,9 @@ import { getFavorites } from './storage';
 export type BehaviorEvent =
   | 'recommendation_impression'
   | 'recommendation_swap'
+  | 'recommendation_dwell'
   | 'detail_view'
+  | 'detail_dwell'
   | 'favorite_add'
   | 'favorite_remove'
   | 'preparation_open'
@@ -61,6 +63,8 @@ export interface DrinkStat {
   makeStartCount: number;
   makeCompleteCount: number;
   swapAwayCount: number;
+  dwellMsTotal: number;        // 累计停留时长（推荐卡停留 + 详情页停留）
+  dwellCount: number;          // 停留采样次数
   lastViewedAt: number;
   lastMadeAt: number;
 }
@@ -122,6 +126,8 @@ function defaultStat(): DrinkStat {
     makeStartCount: 0,
     makeCompleteCount: 0,
     swapAwayCount: 0,
+    dwellMsTotal: 0,
+    dwellCount: 0,
     lastViewedAt: 0,
     lastMadeAt: 0
   };
@@ -153,6 +159,8 @@ function normalizeDrinkStat(raw: any): DrinkStat {
     makeStartCount: toNonNegInt(raw.makeStartCount),
     makeCompleteCount: toNonNegInt(raw.makeCompleteCount),
     swapAwayCount: toNonNegInt(raw.swapAwayCount),
+    dwellMsTotal: toNonNegInt(raw.dwellMsTotal),
+    dwellCount: toNonNegInt(raw.dwellCount),
     lastViewedAt: toNonNegInt(raw.lastViewedAt),
     lastMadeAt: toNonNegInt(raw.lastMadeAt)
   };
@@ -340,6 +348,24 @@ export function recordEvent(entry: BehaviorEventInput): void {
   if (log.length > EVENT_LOG_CAP) log.splice(0, log.length - EVENT_LOG_CAP);
   store.events = log;
 
+  persist(store);
+}
+
+// 停留(时长)埋点：推荐卡停留 / 详情页停留。累计到 DrinkStat（dwellMsTotal / dwellCount），并写审计事件日志。
+// scope='recommendation' → recommendation_dwell；scope='detail' → detail_dwell。单次采样封顶 10 分钟，防后台挂机虚高。
+export function recordDwell(drinkId: string, ms: number, scope: 'recommendation' | 'detail'): void {
+  if (!drinkId || !(ms > 0)) return;
+  const capped = Math.min(ms, 10 * 60 * 1000);
+  const store = getStore();
+  const s = isPlainObject(store.stats[drinkId]) ? normalizeDrinkStat(store.stats[drinkId]) : defaultStat();
+  s.dwellMsTotal += capped;
+  s.dwellCount += 1;
+  store.stats[drinkId] = s;
+  const type = scope === 'detail' ? 'detail_dwell' : 'recommendation_dwell';
+  const log = Array.isArray(store.events) ? store.events : [];
+  log.push({ type, drinkId, eventId: genId('evt'), sessionId: SESSION_ID, timestamp: Date.now(), metadata: { dwellMs: capped } } as BehaviorEventEntry);
+  if (log.length > EVENT_LOG_CAP) log.splice(0, log.length - EVENT_LOG_CAP);
+  store.events = log;
   persist(store);
 }
 

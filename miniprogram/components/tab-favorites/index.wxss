@@ -1,4 +1,4 @@
-/* 酒���页主容器：flex 弹性列，自动适配屏幕高度 */
+/* 酒柜页主容器：scroll-view 替代 view（见 index.wxml 顶部注释）。flex 弹性列，自动适配屏幕高度 */
 .page {
   display: flex;
   flex-direction: column;
@@ -58,6 +58,11 @@
   color: var(--ink);
   font-size: 30rpx;
   line-height: 1.7;
+  display: block;
+  visibility: visible;
+  /* 2026-08-28：兜底最小高度，防止 buildInsight 返回空 body 或被压缩时卡片塌缩只显 label */
+  min-height: 60rpx;
+  word-break: break-word;
 }
 
 .section-label {

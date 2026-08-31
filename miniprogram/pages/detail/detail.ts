@@ -2,7 +2,7 @@ import { getDrinkById } from '../../utils/drinks';
 import { LIQUID } from '../../utils/tokens';
 import { isFavorite, toggleFavorite } from '../../utils/storage';
 import { computeNextStep, nextStepLabel } from '../../utils/make-flow';
-import { recordEvent, getMakeCompleteCount, incrementMakeComplete, pickMatchCopy } from '../../utils/behavior';
+import { recordEvent, getMakeCompleteCount, incrementMakeComplete, pickMatchCopy, recordDwell } from '../../utils/behavior';
 import { setPendingReroll } from '../../utils/context-store';
 import { goTab } from '../../utils/nav';
 const LEVEL_PCT: Record<string, number> = { 强: 100, 中: 60, 弱: 30 };
@@ -55,9 +55,10 @@ Page({
     doneShowDiscover: false,
     // B1：来源页（discover / library / favorites），用于来源返回
     source: 'discover',
-    // §6 / §7：navigationEntryId（每次进入详情唯一，去重 detail_view）+ Mixing 会话幂等
-    navEntryId: '',
-    mixSessionId: '',
+        // §6 / §7：navigationEntryId（每次进入详情唯一，去重 detail_view）+ Mixing 会话幂等
+        navEntryId: '',
+        detailShownAt: 0,
+        mixSessionId: '',
         makeCompleted: false
     },
 
@@ -71,8 +72,19 @@ Page({
 
   onShow() {
     const id = this.data.id;
-    this.setData({ fav: isFavorite(id) });
+    this.setData({ fav: isFavorite(id), detailShownAt: Date.now() });
     recordEvent({ type: 'detail_view', drinkId: id, source: 'detail', navigationEntryId: this.data.navEntryId });
+  },
+
+  // 离页结算停留时长（返回 / 切到其它 tab / 「换一杯」返回发现页时触发），用于实时优化推荐
+  onHide() {
+    const id = this.data.id;
+    const start = this.data.detailShownAt;
+    if (id && start) {
+      const dur = Date.now() - start;
+      if (dur > 0) recordDwell(id, dur, 'detail');
+    }
+    this.setData({ detailShownAt: 0 });
   },
 
   loadDrink(id: string) {

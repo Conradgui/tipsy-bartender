@@ -4,7 +4,7 @@
 
 const { DRINKS, getDrinkById } = require('./drinks');
 const { loadBehaviorStore } = require('./behavior');
-const { mirrorNeighbors, familyNeighbors } = require('./flavor-graph');
+const { mirrorNeighbors, familyNeighbors, flavorDistance } = require('./flavor-graph');
 
 const FLAVOR_NUM = { 弱: 1, 中: 2, 强: 3 };
 
@@ -51,7 +51,8 @@ function learnFromBehavior() {
     const s = stats[id];
     const made = s.makeCompleteCount || 0;
     const viewed = s.detailViewCount || 0;
-    const count = made * 2 + viewed;
+    const dwellUnits = Math.min(Math.floor((s.dwellMsTotal || 0) / 10000), 10); // 停留每 ~10s 计 1 单位，封顶 10
+    const count = made * 2 + viewed + dwellUnits; // 调成权重最高、查看次之、停留作软信号
     if (count <= 0) continue;
     const d = getDrinkById(id);
     if (!d) continue;
@@ -291,16 +292,20 @@ function scoreDrink(d, prefs, learned, globalModel) {
   };
 }
 
-function rankDrinks(prefs, learned, globalModel) {
-  return DRINKS.map((d) => scoreDrink(d, prefs, learned, globalModel)).sort((a, b) => {
+function rankDrinks(prefs, learned, globalModel, excludeIds) {
+  const EX = excludeIds && excludeIds.length ? new Set(excludeIds) : null;
+  const pool = EX ? DRINKS.filter((d) => !EX.has(d.id)) : DRINKS;
+  return pool.map((d) => scoreDrink(d, prefs, learned, globalModel)).sort((a, b) => {
     if (b.score !== a.score) return b.score - a.score;
     return a.id < b.id ? -1 : 1;
   });
 }
 
-function coldStartBand(size = 8, globalModel) {
+function coldStartBand(size = 8, globalModel, excludeIds) {
+  const EX = excludeIds && excludeIds.length ? new Set(excludeIds) : null;
+  const pool = EX ? DRINKS.filter((d) => !EX.has(d.id)) : DRINKS;
   const bySpirit = {};
-  for (const d of DRINKS) {
+  for (const d of pool) {
     (bySpirit[d.baseSpirit] = bySpirit[d.baseSpirit] || []).push(d);
   }
   const spirits = Object.keys(bySpirit);
@@ -321,9 +326,9 @@ function coldStartBand(size = 8, globalModel) {
   return rotated.map((d) => scoreDrink(d, {}, undefined, globalModel)).slice(0, Math.max(3, size));
 }
 
-function topBand(prefs, size = 8, learned, globalModel) {
-  if (!hasSignal(prefs, learned)) return coldStartBand(size, globalModel);
-  const ranked = rankDrinks(prefs, learned, globalModel);
+function topBand(prefs, size = 8, learned, globalModel, excludeIds) {
+  if (!hasSignal(prefs, learned)) return coldStartBand(size, globalModel, excludeIds);
+  const ranked = rankDrinks(prefs, learned, globalModel, excludeIds);
   const top = ranked.length ? ranked[0].score : 0;
   const threshold = Math.max(40, Math.round(top * 0.7));
   let band = ranked.filter((r) => r.score >= threshold);
@@ -333,12 +338,70 @@ function topBand(prefs, size = 8, learned, globalModel) {
   return band.slice(0, Math.max(3, size));
 }
 
-function buildExplorationBand(prefs, size = 8, useBehavior = true, globalModel) {
+// ---- 关系图谱组合层（主流程生效，非酒柜专属）----
+// 架构：第一层 scoreDrink 算「倾向分」(公式+埋点)为主；第二层图谱只做组合，不新增打分、不推翻分数：
+//   ① tie-break 重排：同分(近分)按图谱邻接度(相对 anchors：当前卡/收藏/已互动)降序；
+//   ② 气泡守卫：单一基酒占比>50% 时注入 anchors 的 mirror/family 邻居。
+// anchors = cabinetFavs ∪ behavior 高频互动 ∪ anchorId(当前卡)。冷启动无锚点时不生效。
+function collectAnchors(prefs, anchorId) {
+  const ids = {};
+  if (prefs.cabinetFavs) prefs.cabinetFavs.forEach(function (id) { ids[id] = true; });
+  if (anchorId) ids[anchorId] = true;
+  try {
+    const store = loadBehaviorStore();
+    if (store && store.drinks) {
+      Object.keys(store.drinks)
+        .map(function (id) {
+          return {
+            id: id,
+            w:
+              (store.drinks[id].makeCompleteCount || 0) * 2 +
+              (store.drinks[id].detailViewCount || 0) +
+              (store.drinks[id].dwellMsTotal || 0) / 600000
+          };
+        })
+        .filter(function (x) { return x.w > 0; })
+        .sort(function (a, b) { return b.w - a.w; })
+        .slice(0, 3)
+        .forEach(function (x) { ids[x.id] = true; });
+    }
+  } catch (e) {
+    /* 行为库读取失败不影响图谱组合 */
+  }
+  return Object.keys(ids).map(function (id) { return getDrinkById(id); }).filter(Boolean);
+}
+
+// 单杯对 anchors 的图谱亲和度 0..1：同族封顶 0.6，跨界按风味距离线性 0..0.4
+function graphAffinity(d, anchors) {
+  if (!anchors.length) return 0;
+  let best = 0;
+  for (const a of anchors) {
+    if (!a) continue;
+    if (a.baseSpirit === d.baseSpirit) best = Math.max(best, 0.6);
+    const dist = flavorDistance(a, d);
+    if (dist <= 1.8) best = Math.max(best, 0.4 * (1 - dist / 1.8));
+  }
+  return best;
+}
+
+// 图谱组合重排：分数优先，同分(近分)内按图谱亲和度降序——只做 tie-break，不推翻倾向
+function rankWithGraph(band, anchors) {
+  if (!anchors.length) return band;
+  const aff = {};
+  band.forEach(function (r) { aff[r.id] = graphAffinity(getDrinkById(r.id), anchors); });
+  return band.slice().sort(function (a, b) {
+    if (b.score !== a.score) return b.score - a.score;
+    return (aff[b.id] || 0) - (aff[a.id] || 0);
+  });
+}
+
+function buildExplorationBand(prefs, size = 8, useBehavior = true, globalModel, excludeIds, anchorId) {
+  const EX = excludeIds && excludeIds.length ? new Set(excludeIds) : null;
   const learned = useBehavior ? learnFromBehavior() : undefined;
-  let band = topBand(prefs, size, learned, globalModel);
+  let band = topBand(prefs, size, learned, globalModel, excludeIds);
   if (band.length <= 1) return band;
 
-  // 防信息茧房：偏好明显且带内全为已探索基酒时，注入 1 杯未探索基酒
+  // 防信息茧房：偏好明显且带内全为已探索基酒时，注入 1 杯未探索基酒（排除已展示过的）
   if (learned && learned.active && learned.baseSpiritAffinity) {
     const explored = {};
     for (const k of Object.keys(learned.baseSpiritAffinity)) explored[k] = true;
@@ -347,7 +410,7 @@ function buildExplorationBand(prefs, size = 8, useBehavior = true, globalModel) 
       return d && explored[d.baseSpirit];
     });
     if (allExplored) {
-      const unexplored = DRINKS.filter((d) => !explored[d.baseSpirit]);
+      const unexplored = DRINKS.filter((d) => !explored[d.baseSpirit] && (!EX || !EX.has(d.id)));
       if (unexplored.length) {
         const scored = unexplored
           .map((d) => scoreDrink(d, prefs, learned, globalModel))
@@ -361,29 +424,45 @@ function buildExplorationBand(prefs, size = 8, useBehavior = true, globalModel) 
     }
   }
 
-  // 酒柜模式多样性：带内主导基酒占比 > 50% 时，强制掺入跨界(mirror)与同族进阶(family)候选
-  if (prefs.cabinetFavs && prefs.cabinetFavs.length >= 3) {
-    var favs = prefs.cabinetFavs.map(function (id) { return getDrinkById(id); }).filter(Boolean);
-    if (favs.length >= 3) {
-      var spiritCount = {};
-      band.forEach(function (rr) {
-        var d = getDrinkById(rr.id);
-        if (d) spiritCount[d.baseSpirit] = (spiritCount[d.baseSpirit] || 0) + 1;
-      });
-      var dominant = 0;
-      Object.keys(spiritCount).forEach(function (k) { if (spiritCount[k] > dominant) dominant = spiritCount[k]; });
-      if (dominant > band.length / 2) {
-        var mirrors = mirrorNeighbors(favs, 2).map(function (m) { return scoreDrink(m, prefs, learned, globalModel); });
-        var fams = familyNeighbors(favs, 1).map(function (m) { return scoreDrink(m, prefs, learned, globalModel); });
-        var inject = mirrors.concat(fams).filter(function (r) { return !band.some(function (b) { return b.id === r.id; }); });
-        if (inject.length) {
-          var keep = band.slice(0, 2);
-          var rest = band.slice(2).filter(function (r) { return !inject.some(function (i) { return i.id === r.id; }); });
-          band = keep.concat(rest).concat(inject).slice(0, Math.max(3, size));
-        }
+  // 关系图谱组合层（主流程生效，不限于酒柜）：先按图谱亲和度做同分 tie-break 重排
+  const anchors = collectAnchors(prefs, anchorId);
+  band = rankWithGraph(band, anchors);
+
+  // 关系图谱组合注入（主流程生效，不限于酒柜）：
+  //  (1) 当前卡锚点相关卡：anchorId 存在时注入其 mirror/family 邻居 1–2 张（实时结合图谱）；
+  //  (2) 气泡守卫：单一基酒占比>50% 时再注入 anchors 邻居。两者仅替换尾部、保留带首 2 杯。
+  if (anchors.length >= 1) {
+    var injectCands = [];
+    if (anchorId) {
+      const ad = getDrinkById(anchorId);
+      if (ad) {
+        injectCands = injectCands.concat(mirrorNeighbors([ad], 1), familyNeighbors([ad], 1));
       }
     }
+    var spiritCount = {};
+    band.forEach(function (rr) {
+      var d = getDrinkById(rr.id);
+      if (d) spiritCount[d.baseSpirit] = (spiritCount[d.baseSpirit] || 0) + 1;
+    });
+    var dominant = 0;
+    Object.keys(spiritCount).forEach(function (k) { if (spiritCount[k] > dominant) dominant = spiritCount[k]; });
+    if (dominant > band.length / 2) {
+      injectCands = injectCands.concat(mirrorNeighbors(anchors, 2), familyNeighbors(anchors, 1));
+    }
+    var inject = injectCands
+      .map(function (m) { return scoreDrink(m, prefs, learned, globalModel); })
+      .filter(function (r) { return !band.some(function (b) { return b.id === r.id; }) && (!EX || !EX.has(r.id)); })
+      .slice(0, 2);
+    if (inject.length) {
+      var keep = band.slice(0, 2);
+      var rest = band.slice(2).filter(function (r) { return !inject.some(function (i) { return i.id === r.id; }); });
+      band = keep.concat(inject).concat(rest).slice(0, Math.max(3, size));
+    }
   }
+
+  // 末尾去重（防注入重复）
+  const seen = new Set();
+  band = band.filter((r) => (seen.has(r.id) ? false : (seen.add(r.id), true)));
 
   const off = Math.floor(Math.random() * band.length);
   return band.slice(off).concat(band.slice(0, off));

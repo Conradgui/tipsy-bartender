@@ -1,5 +1,6 @@
 <page-shell tab="{{true}}">
-  <view class="page">
+  <!-- 2026-08-28：用 scroll-view 做原生滚动，与 tab-favorites 同方案（swiper-item 内 .page overflow-y 有渲染风险） -->
+  <scroll-view scroll-y class="page" style="height:100%;box-sizing:border-box;">
     <view class="t-h2">想调一杯什么样的？</view>
     <view class="t-sub">选几个条件，剩下的交给我。</view>
 
@@ -32,7 +33,7 @@
     </view>
 
     <view class="cta-spacer"></view>
-  </view>
+  </scroll-view>
 </page-shell>
 
 <!-- 主 CTA：固定在 tabBar 之上（修 P0-B），不随页面滚动 -->

@@ -1,4 +1,5 @@
 {
+  "component": true,
   "usingComponents": {
     "page-shell": "/components/page-shell/page-shell",
     "welcome-overlay": "/components/welcome-overlay/welcome-overlay",

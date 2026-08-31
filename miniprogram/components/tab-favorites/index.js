@@ -1,7 +1,9 @@
 const { getDrinkById, buildInsight } = require('../../utils/drinks');
+const { learnFromBehavior, rankDrinks } = require('../../utils/recommend'); // 与首页推荐同源的口味模型
 const { LIQUID } = require('../../utils/tokens');
 const { getFavorites, toggleFavorite } = require('../../utils/storage');
 const { getMakeCompleteCount, recordEvent, exportBehaviorStore } = require('../../utils/behavior');
+const { getRecPrefs } = require('../../utils/rec-prefs'); // 持久化的显式筛选，使分析语随时联动
 const { goTab } = require('../../utils/nav');
 const { CART } = require('../../utils/icons');
 
@@ -46,7 +48,10 @@ Component({
         return;
       }
       const drinks = ids.map((id) => getDrinkById(id)).filter(Boolean).map(drinkVM);
-      const insight = buildInsight();
+      const learned = learnFromBehavior();
+      const ranked = rankDrinks({}, learned);
+      const topDrink = ranked.length ? { id: ranked[0].id, name: ranked[0].name } : undefined;
+      const insight = buildInsight({ learned: learned, topDrink: topDrink, recPrefs: getRecPrefs() });
       this.setData({ hasFav: true, count: ids.length, insight, grid: drinks });
     },
 
@@ -76,7 +81,7 @@ Component({
         return;
       }
       const drinks = ids.map((i) => getDrinkById(i)).filter(Boolean).map(drinkVM);
-      const insight = buildInsight();
+      const insight = buildInsight({ recPrefs: getRecPrefs() });
       this.setData({ hasFav: true, count: ids.length, insight, grid: drinks });
     },
 

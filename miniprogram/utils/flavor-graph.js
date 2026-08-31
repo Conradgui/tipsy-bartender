@@ -5,6 +5,7 @@
 // require 每次返回当前 module.exports，函数调用时 drinks 已完全加载，引用即有效。
 
 var FLAVOR_NUM = { 弱: 1, 中: 2, 强: 3 };
+// 导出供 taste-profile 复用（不重复定义）
 
 function flavorVec(d) {
   return [d.flavor.酸, d.flavor.甜, d.flavor.苦, d.flavor.烈, d.flavor.清爽].map(function (lv) {
@@ -74,6 +75,7 @@ function suggestFromFavorites(favIds) {
 }
 
 module.exports = {
+  FLAVOR_NUM: FLAVOR_NUM,
   flavorDistance: flavorDistance,
   mirrorNeighbors: mirrorNeighbors,
   familyNeighbors: familyNeighbors,

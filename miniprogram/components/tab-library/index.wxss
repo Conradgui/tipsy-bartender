@@ -1,4 +1,5 @@
-/* 资料库页主容器：flex 弹性列，自动适配屏幕高度 */
+/* 资料库页主容器：scroll-view 替代 view（见 index.wxml 顶部注释）
+   2026-08-28：用 <scroll-view> 做原生滚动，避开 swiper-item 嵌套时 flex+overflow 不渲染的坑 */
 .page {
   display: flex;
   flex-direction: column;

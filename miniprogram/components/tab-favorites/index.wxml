@@ -1,5 +1,7 @@
 <page-shell tab="{{true}}">
-  <view class="page">
+  <!-- 2026-08-28 修复：用 <scroll-view> 包内容做原生滚动（最稳的 WeChat 嵌套滚动方式），
+       避免 hub 的 swiper-item 内 .page + overflow-y:auto 的布局上下文冲突导致内容渲染异常。 -->
+  <scroll-view scroll-y class="page" style="height:100%;box-sizing:border-box;">
     <!-- A6：Page Header Layer（极淡暖色渐变 + 细分隔线），与内容区拉开层级，不过度卡片化 -->
     <view class="fav-header">
       <view class="t-h2" bindlongpress="onExportLongPress">你的酒柜</view>
@@ -23,14 +25,13 @@
         <view class="insight__body t-body">{{insight.body}}</view>
       </view>
 
-      <view wx:if="{{hasFav}}" class="fav-row">
+      <view class="fav-row">
         <view class="section-label t-section">酒柜 · {{count}} 杯</view>
         <view class="fav-tools__btn" bindtap="onShopping">
           <image class="fav-tools__icon" src="{{cartIcon}}" mode="aspectFit"></image>
           <text>生成采购清单</text>
         </view>
       </view>
-      <view wx:elif="{{hasFav === false}}" class="section-label t-section">酒柜 · {{count}} 杯</view>
 
       <view class="grid">
         <view
@@ -46,6 +47,9 @@
           <view wx:if="{{item.madeText}}" class="fav-card__made">{{item.madeText}}</view>
         </view>
       </view>
+
+      <!-- 2026-08-28：底部避让 40rpx，防止最后一行卡片被 custom-tabBar 切掉 -->
+      <view class="tabbar-spacer"></view>
     </block>
-  </view>
+  </scroll-view>
 </page-shell>

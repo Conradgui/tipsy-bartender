@@ -52,6 +52,8 @@ function defaultStat() {
         makeStartCount: 0,
         makeCompleteCount: 0,
         swapAwayCount: 0,
+        dwellMsTotal: 0,
+        dwellCount: 0,
         lastViewedAt: 0,
         lastMadeAt: 0
     };
@@ -79,6 +81,8 @@ function normalizeDrinkStat(raw) {
         makeStartCount: toNonNegInt(raw.makeStartCount),
         makeCompleteCount: toNonNegInt(raw.makeCompleteCount),
         swapAwayCount: toNonNegInt(raw.swapAwayCount),
+        dwellMsTotal: toNonNegInt(raw.dwellMsTotal),
+        dwellCount: toNonNegInt(raw.dwellCount),
         lastViewedAt: toNonNegInt(raw.lastViewedAt),
         lastMadeAt: toNonNegInt(raw.lastMadeAt)
     };
@@ -229,6 +233,25 @@ function recordEvent(entry) {
     store.events = log;
     persist(store);
 }
+// 停留(时长)埋点：推荐卡停留 / 详情页停留。累计到 DrinkStat，并写审计事件日志。
+function recordDwell(drinkId, ms, scope) {
+    if (!drinkId || !(ms > 0))
+        return;
+    const capped = Math.min(ms, 10 * 60 * 1000); // 单次采样封顶 10 分钟，防后台挂机虚高
+    const store = getStore();
+    const s = isPlainObject(store.stats[drinkId]) ? normalizeDrinkStat(store.stats[drinkId]) : defaultStat();
+    s.dwellMsTotal += capped;
+    s.dwellCount += 1;
+    store.stats[drinkId] = s;
+    const type = scope === 'detail' ? 'detail_dwell' : 'recommendation_dwell';
+    const log = Array.isArray(store.events) ? store.events : [];
+    log.push(Object.assign({}, { type: type, drinkId: drinkId, eventId: genId('evt'), sessionId: SESSION_ID, timestamp: Date.now(), metadata: { dwellMs: capped } }));
+    if (log.length > EVENT_LOG_CAP)
+        log.splice(0, log.length - EVENT_LOG_CAP);
+    store.events = log;
+    persist(store);
+}
+exports.recordDwell = recordDwell;
 function pickMatchCopy(ctx) {
     if (ctx.mood)
         return MATCH_COPIES.state;
