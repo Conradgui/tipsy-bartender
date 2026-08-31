@@ -2,7 +2,7 @@
 
 > 本文件从项目既有记忆（`.workbuddy/memory`）与 `plans/` 中**提炼**真实决策，非新编。
 > 每条采用：背景 → 方案对比 → 最终选择 → 理由。
-> 最近更新：2026-07-31（新增 ADR-009 仓库策略）
+> 最近更新：2026-08-31（新增 ADR-011 ~ ADR-015）
 
 ---
 
@@ -120,3 +120,64 @@
 - **理由**：埋点存于端侧 `wx.StorageSync`、打分亦在端侧运行，零后端不构成障碍；此前红线属规划对产品意图的误读。属性级学习（而非单杯加成）使推荐能泛化到未见过的相似酒，契合对标产品"好喝记录"的智能感。
 - **实现**：`recommend.ts/.js` 新增 `learnFromBehavior()` + `LearnedPrefs`，`scoreDrink` 接收 `learned` 作叠后加成；`buildExplorationBand(prefs, size, useBehavior=true)` 默认注入。`node` 实跑验证：地板保护、显式优先、开关对照（+12）均通过。
 - **2026-07-31 落地**：双文件（.ts/.js）已同步，README 管线图与模块表同步更新。
+
+---
+
+## ADR-011 · 关系图谱升级为推荐主流程「组合层」
+
+- **背景**：`utils/flavor-graph`（基酒家族 + 风味向量 5 维两轴邻接表）此前只接在酒柜模式支线（`cabinetFavs.length>=3` 才生效），主发现流完全未消费图谱；且旧注入写法 `keep.concat(rest).concat(inject).slice(0,8)` 在带满 8 张时会把注入卡整段切掉，注入形同虚设。用户明确架构意图：**推荐以"数据埋点 + 公式算分"产出倾向为主，再结合关系图谱做组合推荐**。
+- **方案对比**：
+  - A. 图谱分数推翻/大幅改写打分结果。
+  - B. **分数优先**：图谱只做 ① 同分 tie-break ② 锚点邻居注入，不改主排序。
+- **最终选择**：B（2026-08-28 落地）。
+- **实现**：`recommend` 新增 `collectAnchors()`（收藏 ∪ 行为高频互动 ∪ 当前卡 anchorId）与 `graphAffinity()`（同族 0.6 + 跨界 0..0.4），`rankWithGraph()` 对同分酒按邻接度重排；`buildExplorationBand` 增 `anchorId` 入参，注入改为 `keep.concat(inject).concat(rest)`（邻居插核心位之后、挤尾部），满带不再切断。
+- **理由**：公式与埋点是"倾向"的归属，图谱是"组合"的归属——两层职责分离，图谱故障时主推荐仍可用（优雅降级）。node 实跑验证：以金汤力为锚点，同族/跨界邻居进带比例从无锚点 0% → 有锚点 100%，最高分保留率 100%。
+
+---
+
+## ADR-012 · 推荐会话去重 + 停留埋点进入行为学习
+
+- **背景**：发现页「换一杯」用固定 8 张带 + `(ptr+1)%8` 取模轮转，用户 3 次点击后即见重复卡；埋点只有浏览/点击/划走，缺少"停留"这一更强隐式信号。
+- **方案对比**：
+  - A. 每次换一杯全量重算并随机打散（简单但可能立即撞上一张看过的）。
+  - B. **会话级去重**：组件维护 `sessionSeen`（本次会话已展示集）作 `excludeIds` 传入引擎，候选池过滤 + 带内二次去重，**整目录耗尽才回绕**重洗。
+- **最终选择**：B（2026-08-28 落地）。
+- **实现**：`behavior` 增 `recommendation_dwell` / `detail_dwell` 事件与 `recordDwell()`（每 ~10s 计 1 单位、封顶 10 分钟）；`learnFromBehavior` 权重改为 `made*2 + view + dwellUnits`（时间衰减半衰期 21 天）；心情/酒柜模式切换时重置 `sessionSeen`。
+- **理由**：目录仅 50 杯，"短期绝不重复 + 耗尽才回绕"是小目录下体验最优解；停留时长比点击更抗噪声（误点停留短）。验证：连续 60 次换一杯无即时重复、单轮 50 杯全唯一、停留事件入库并影响打分（`scripts/verify-recommend-dedup.js`）。
+
+---
+
+## ADR-013 · RecPrefs 显式筛选跨会话持久化
+
+- **背景**：发现页的心情/酒感等显式筛选是临时 UI 态，杀进程即失；酒柜「分析语」卡无法与筛选联动。
+- **方案对比**：
+  - A. 混入 `learnFromBehavior` 的隐式偏好一起存。
+  - B. **独立键双轨**：新增 `utils/rec-prefs`（存储键 `recPrefs`），**只存显式筛选**（mood/feel/baseSpirits/acidPref/bitterPref/bodyPref/scene/easyOnly）；派生字段（haveIngredients/cabinetFavs）由收藏态运行时计算、不入库。
+- **最终选择**：B（2026-08-28 落地）。
+- **实现**：发现页 `initData` 水合（重启恢复选中态）+ `onPickMood`/`onQpConfirm` 落盘；`prefsNow()` 以持久化值为事实源；`buildInsight` 经 `filterNote()` 把当前筛选转成分析语尾句（如「你最近常按『放松』找酒，我也会照这个方向多推」）。
+- **理由**：显式筛选是用户意图的最高优先信号（重启应保留），隐式行为是长期倾向——两者语义不同，混存会让"取消选择"的语义无法表达；独立键使 `saveRecPrefs` 可以按键剔除（undefined 即清除）。
+
+---
+
+## ADR-014 · 酒柜口味画像：图谱分类打标 + 区间文案库
+
+- **背景**：用户收藏 17 杯仍显示「口味轮廓正在成形」——旧洞察门槛依赖"重复调成"，收藏本身这一强信号被忽略；关系图谱也没成为洞察卡的分类骨架。
+- **方案对比**：
+  - A. 引入 LLM 生成口味分析语（需后端托管密钥，偏离零后端与既定腾讯云路线）。
+  - B. **纯端侧结构化画像**：新增 `utils/taste-profile`——每杯收藏按 `baseSpirit`（7 家族）+ `flavor` 5 维打标出主导 `flavorSig`（酸>甜>苦>烈>清爽 优先级），聚合占比（精确浮点，`sum===1`），按区间桶（≥0.40 high / ≥0.20 mid / <0.20 low）从 `utils/taste-copy` 45 条文案库选句；`buildInsight` 顶部插入"图谱画像"优先分支。
+- **最终选择**：B（2026-08-28 落地）。门槛：收藏 ≥5 杯且 `topFamilyPct ≥ 0.20` 才出卡，不满足降级回既有「形成中」分支（不硬造画像）。
+- **文案规约**（`plans/taste-copy-guidelines.md`）：**禁数字**（无百分比，早期 `{pct}` 注入曾产生 `53%%` 双百分号真实 bug 后彻底移除）、禁报告腔（"占比/反映/主要/数据"）、body 与末句**不带句号**、**拼接撞头防护**（family.body + flavor.body 前 4 字结构不可相同，verify 强制 70 种组合全过）；口吻=微醺的调酒师（第二人称、建议非判定、吧台场景意象）。
+- **已知取舍**：收藏 ≥5 杯时画像分支优先于 `learnFromBehavior` 分支——画像更具体可解释（带分类与占比结构）；两者仍通过收藏/图谱与 `suggestFromFavorites` 保持同源，若需 learned 优先把分支下移一行即可。
+- **验证**：`scripts/verify-taste-profile.js` 10/10（打标/聚合/门槛/文案规约/0 与 4 杯降级）；回归 insight-correspondence 8/8、rec-prefs 9/9、dedup 全过。
+
+---
+
+## ADR-015 · hub swiper 容器内的滚动方案（scroll-view 终稿）
+
+- **背景**：IA 重构为 hub 单页容器（`<swiper>` 承载 4 个 tab 组件）后出现两个渲染问题：① `.body--tab { overflow-y:auto }` 在 swiper-item 嵌套下不触发，页面无法滚动、底部卡片被 tabBar 切掉；② 改 `.page` 自当滚动容器（flex+overflow 双重身份）后，`.insight__body` 文本塌缩消失。另发现 4 个 tab 组件 json 缺 `"component": true`（DevTools 模拟器宽松能跑、真机报 Component is not found）。
+- **方案对比**：
+  - A. swiper-item 内继续用 CSS overflow（`body--tab` 或 `.page`）。
+  - B. **每个 tab 的内容用原生 `<scroll-view scroll-y>` 包裹**，`.page` 退回纯 flex 布局。
+- **最终选择**：B（2026-08-28~08-31 落地，4 个 tab 全部迁移）。
+- **实现**：`<scroll-view scroll-y class="page" style="height:100%;box-sizing:border-box;">` + 内容末尾 `.tabbar-spacer{min-height:40rpx}`（勿用 `flex:1`，否则撑开大块底部空白）；4 个组件 json 补 `"component": true`。
+- **理由**：`scroll-view` 是 WeChat 原生滚动组件，嵌套场景不受 flex+overflow 布局上下文冲突影响；`component:true` 是官方契约，模拟器宽松不等于真机可用——**组件验收必须真机**。

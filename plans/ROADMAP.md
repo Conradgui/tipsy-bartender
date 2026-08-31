@@ -46,6 +46,13 @@
 - 分享功能：✅ 已落地（detail/discover/library 三页 `onShareAppMessage` + `onShareTimeline`，P2.1）。
 - 埋点导出：✅ 已闭环（酒柜页长按标题 → `exportBehaviorStore()` 全保真 JSON → 导出页屏显+复制；`analyze-behavior.py` 出 7 指标报告，P3）。
 - **酒图标资产管线（cocktail-asset）**：✅ 已定型（2026-08-17 收口提交）。50 杯全部配程序化 SVG 图标（`miniprogram/assets/cocktails/*.svg` + `data/catalog.v1.json` 的 `presentation.visual.assetPath`）；方法论固化于 `pipeline/cocktail-asset/SOP.md`，可复用（新增酒单按 SOP 跑一遍）。嵌入方式=assetPath 包内路径引用（非内联/base64，规避微信版本碎片化）；双事实源（visual 主 + liquid 兜底）。
+- **2026-08-28 ~ 08-31 迭代（推荐系统 v2 + 口味画像 + hub 滚动修复，commit `5353f1e`）**：
+  - **推荐会话去重 + 实时优化** ✅（ADR-012）：`sessionSeen`/`excludeIds` 整目录耗尽才回绕，60 次换一杯零即时重复；埋点增停留（每 10s 计 1 单位）进行为学习。
+  - **关系图谱升级主流程组合层** ✅（ADR-011）：`rankWithGraph` 同分 tie-break + 锚点邻居注入（含注入截断修复）；金汤力锚点实测邻居进带 0%→100%。
+  - **RecPrefs 显式筛选持久化** ✅（ADR-013）：`utils/rec-prefs`（键 `recPrefs`），发现页水合/落盘，分析语 `filterNote` 联动。
+  - **酒柜口味画像** ✅（ADR-014）：`utils/taste-profile` 打标聚合（门槛 ≥5 杯且有明确倾向，否则降级）+ `utils/taste-copy` 45 条文案库（微醺调酒师口吻：无数字/无报告词/末句无句号/拼接撞头防护）；17 杯收藏不再「形成中」。
+  - **hub swiper 滚动修复** ✅（ADR-015）：4 个 tab 统一迁移 `<scroll-view>` + tabbar-spacer；4 个组件 json 补 `component:true`（真机 Component is not found 风险）。
+  - 验证证据：4 个 verify 脚本全过（10/10、8/8、9/9、8 组）+ 全量 `node --check`；收尾经回归型/渲染型独立 Agent 审阅（渲染型揪出 P0 `component:true` 缺失，已修）。
 
 ---
 
@@ -118,6 +125,7 @@
 - **G1 · P5 预提交就绪 gate（2026-07-22）**：审计结论 = **可以封板（预提交就绪）**。证据：分区 12/12 + CRI 27/27 + behavior 16/16（自上次跑通后无 miniprogram 代码改动）；零后端 Grep 全仓零命中；双文件 behavior.ts/.js 均含 `exportBehaviorStore`、无 `getStats` 残留；submission-packet.md 物料齐备；§7 追踪表就位；plans/ 无谎报。审计执行方：主代理亲自（质量/PM 控制 Agent 因本环境底层瞬时故障未能后台启动，待基础设施恢复后补建为常设控制者）。
 - **G2 · 提审前加固 gate（2026-07-22）**：3-Agent 独立审阅（A 合规/平台 ✅ · B 运行健壮/回归 ✅ · C 设计系统/代码质量 ❌→修复后✅）+ 质量/PM 控制者复核 = **可以封板**。修复项：① 8 处真脱板硬编码色（#DDE3DD/#F4F6F3/#FDEFD9/#F3D9B4/#B4BBB3/#FBF4E9/#EAD9BE/#666F6B）登记为 app.wxss 命名 token（--amber-tint/--amber-tint-2/--neutral-tint/--neutral-line/--paper-tint/--paper-line/--cup-stroke/--sub-soft）并逐处改 `var()`；② detail.ts/.js 缺 id 加 `wx.showToast('未找到该酒款')` 守卫。验证：脱板 hex 仅存于 token 定义、零后端 Grep 零命中、detail.js node --check 通过、CRI 27/27 + 分区 12/12 + behavior 16/16 复跑全绿、plans/ 无谎报。遗留（不阻塞）：核心色板等价硬编码（值=token 未用 var()，如 #5C6B68=--sub）属 v3.2.6 设计冻结留痕，列为**提审后清理项 P7-UX**；**Open Decision：首启 Overlay「AI Bartender」字样是否保留（微信 AI 宣称敏感，合规权衡，待 Conrad 决策，见 §6）**。
 - **G3 · Open Decision 收口 + 最终提审就绪（2026-07-22）**：Conrad 拍板「改名去 AI」→ 首启 Overlay「AI Bartender」改为「今晚的调酒师」（保留调酒师人设、去敏感词）。已改 discover.ts/.js + welcome-overlay.ts/.js 四处双文件；验证：旧词 0 命中、新词 4 处就位、全仓用户可见面无 AI/算法/智能字样（残留仅代码注释且均否认 AI 能力）、node --check 双文件通过。**最终状态：P0–P4 ✅ · P5 预提交就绪 100%（仅待 Conrad 在 MP 后台提交，见 §7.1 / submission-packet.md）· 质量/PM 控制者 G2/G3 连续签字可以封板。** 下一步推进到 P5 提交（Conrad 账户动作），不阻塞。
+- **G4 · 推荐系统 v2 + 口味画像 + UI 修复 封版 gate（2026-08-31）**：改动集 = 推荐去重/图谱组合层/停留埋点（ADR-011/012）+ RecPrefs 持久化（ADR-013）+ 酒柜口味画像与文案库（ADR-014）+ hub swiper 滚动修复（ADR-015），commit `5353f1e`（40 files, +2679/-252）。验证：4 个 verify 脚本全过（taste-profile 10/10、insight-correspondence 8/8、rec-prefs 9/9、dedup 8 组）+ 全量 `node --check` + 4 个组件 json JSON.parse 合法。收尾审阅：回归型 Agent ✅ 可以封板（双文件同步/消费方/循环依赖全过）；渲染型 Agent 揪出 **P0**（4 个 tab 组件 json 缺 `component:true`，模拟器宽松/真机严格）→ 已修复，并顺带把 3 个 tab 迁移 scroll-view 统一滚动方案、清理死代码与乱码注释。真机验收项移交 Conrad：4 tab 滚动、口味画像卡文案、RecPrefs 重启保留、无 Component is not found。**结论：代码侧可以封板**（真机清单见 2026-08-31 收尾日志）。
 
 ## 8. 酒图标资产管线（cocktail-asset）· 已定型
 

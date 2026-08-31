@@ -19,6 +19,8 @@
   - [3.1 系统架构总览（Mermaid）](#31-系统架构总览mermaid)
   - [3.2 推荐引擎管线（Mermaid）](#32-推荐引擎管线mermaid)
   - [3.3 推荐的三层职责：信号 / 算法 / 文案](#33-推荐的三层职责信号--算法--文案)
+  - [3.4 关系图谱（flavor-graph）：两条轴 + 三种消费方式](#34-关系图谱flavor-graph两条轴--三种消费方式)
+  - [3.5 酒柜口味画像（taste-profile + taste-copy）](#35-酒柜口味画像taste-profile--taste-copy)
 - [四、核心模块划分](#四核心模块划分)
 - [五、用户使用流程](#五用户使用流程)
 - [六、设计思路](#六设计思路)
@@ -40,6 +42,11 @@
 ## 二、功能特性
 
 - **酒柜驱动推荐**：以你实际拥有的酒为信号，先按「可制作性」硬性分层再打分，天然避免推荐重复感。
+- **「换一杯」会话去重**：本次会话内绝不重复，50 杯目录整轮耗尽才回绕重洗（ADR-012）。
+- **关系图谱组合推荐**：基酒家族 × 风味向量两轴邻接表，同分按邻接度 tie-break，并按当前卡注入同族进阶 / 跨界相似邻居，破信息茧房（ADR-011）。
+- **酒柜口味画像卡**：收藏按图谱分类打标 → 占比聚合 → 从 45 条文案库选出「微醺的调酒师」口吻的画像（如「你总爱金酒那一抹明亮，像吧台灯打亮的一杯」），17 杯收藏不再显示「形成中」（ADR-014）。
+- **越用越懂你（行为反哺）**：浏览 / 停留 / 调成埋点端侧聚合为属性级偏好，对匹配酒封顶 +12 加成；停留时长（每 10s 计 1 单位）纳入学习权重（ADR-010 / ADR-012）。
+- **筛选偏好跨会话保留**：发现页选的心情 / 酒感持久化存储，重启仍在，并联动到酒柜分析语（ADR-013）。
 - **采购清单聚合**：跨收藏酒汇总缺料、去重并按使用杯数排序，一眼看清「最该先买哪一味」。
 - **卖点 / 买点导出**：单杯结构化导出（卖点 + 要买的清单 + 做法 + 风味），便于分享与自制。
 - **端侧纯算法推荐**：多信号加权（心情 / 口感 / 基酒 / 场景 / 酸甜苦 / 易得 / 拥有度）+ 冷启动轮转，零后端零联网。
@@ -89,17 +96,22 @@
 
 ### 3.1 系统架构总览（Mermaid）
 
-下图从**用户入口（tabBar 6 个页面）**出发，逐层向下梳理到组件层、算法/工具层、数据层，并标出模块间的依赖与数据流向。在 GitHub 上会自动渲染；本地不支持 Mermaid 的预览器会显示为代码块。
+下图从**用户入口**出发，逐层向下梳理到组件层、算法/工具层、数据层，并标出模块间的依赖与数据流向。在 GitHub 上会自动渲染；本地不支持 Mermaid 的预览器会显示为代码块。
+
+> IA 现状：4 个主 tab 收敛进 **hub 单页容器**（`<swiper>` 左右滑切换 + 自定义底栏），detail / shopping 为独立页；每个 tab 内容由原生 `<scroll-view>` 承载滚动（ADR-015）。
 
 ```mermaid
 flowchart TB
-    subgraph Entry["用户入口 Pages 6 屏"]
+    subgraph Entry["hub 单页容器（swiper 4 tab + custom-tab-bar）"]
         direction LR
-        P1["discover 发现/推荐"]
-        P2["filter 筛选"]
-        P3["library 酒库"]
+        T1["tab-discover 发现/推荐"]
+        T2["tab-filter 筛选"]
+        T3["tab-library 酒库"]
+        T4["tab-favorites 酒柜"]
+    end
+
+    subgraph Pages["独立页"]
         P4["detail 详情"]
-        P5["favorites 酒柜/收藏"]
         P6["shopping 采购清单"]
     end
 
@@ -108,35 +120,48 @@ flowchart TB
         C2["chip 筛选芯片"]
         C3["prep-sheet 做法卡"]
         C4["welcome-overlay 人设首启"]
+        C6["mini-drink-visual 杯型可视化"]
     end
 
     subgraph Core["算法/工具层 utils"]
-        U1["recommend 多信号加权引擎"]
+        U1["recommend<br/>多信号加权 + 会话去重 + 图谱组合层"]
+        U1b["flavor-graph 关系图谱<br/>(家族×风味 邻接表)"]
+        U1c["taste-profile 口味画像<br/>打标/聚合/区间"]
+        U1d["taste-copy 画像文案库(45条)"]
+        U1e["rec-prefs 显式筛选持久化"]
         U2["buying-analysis 采购聚合"]
         U3["export-cocktail 卖点/买点导出"]
         U4["adapter 目录适配/守卫"]
         U5["taxonomy 基酒分类法(7)"]
+        U6["behavior 行为埋点<br/>(浏览/停留/调成)"]
     end
 
     subgraph Data["数据层"]
         D1["data/catalog 50 杯酒"]
-        D2["本地 Storage 收藏/酒柜/偏好/埋点"]
+        D2["本地 Storage<br/>收藏/酒柜/recPrefs/behaviorStore"]
         D3["设计 token 色板(深色)"]
     end
 
-    P5 --> D2
-    P1 --> U1
-    P1 --> D2
-    P2 --> C2
-    P3 --> D1
-    P4 --> C3
+    T1 --> U1
+    T1 --> U1e
+    T2 --> C2
+    T3 --> D1
+    T4 --> U1c
+    T4 --> U1e
+    T4 --> U6
     P4 --> U3
+    P4 --> U6
     P6 --> U2
-    U2 --> D2
+    U1 --> U1b
+    U1 --> U6
+    U1c --> U1b
+    U1c --> U1d
     U1 --> U5
-    U1 --> D2
     U1 --> U4
     U4 --> D1
+    U1e --> D2
+    U6 --> D2
+    U2 --> D2
     C1 --> D3
     C4 --> D3
 ```
@@ -160,23 +185,28 @@ flowchart TB
 
 ```mermaid
 flowchart TB
-    S0["用户显式信号<br/>mood / feel / base / scene<br/>acid / bitter / body / easy"] --> S1["买点信号 owned<br/>(酒柜拥有度, 显式输入)"]
-    S2["埋点行为信号 learned<br/>(端侧行为反哺: 调成+查看→属性级偏好)"] -->|"封顶 +12 加成"| S3
+    S0["用户显式信号<br/>mood / feel / base / scene<br/>acid / bitter / body / easy<br/>(rec-prefs 持久化, 重启保留)"] --> S1["买点信号 owned<br/>(酒柜拥有度, 显式输入)"]
+    S2["埋点行为信号 learned<br/>(浏览+停留+调成 → 属性级偏好<br/>停留每10s计1单位, 半衰期21天)"] -->|"封顶 +12 加成"| S3
     S0 --> S3
     S1 --> S3
     S3["scoreDrink 显式加权 0-100<br/>+ 行为封顶加成(≤12)"]
-    S3 --> S4["rankDrinks 排序"]
-    S4 --> S5{"带型分配"}
+    S3 --> S4["rankDrinks 排序<br/>(excludeIds 会话去重)"]
+    S4 --> GX["rankWithGraph 图谱组合层<br/>同分按邻接度 tie-break<br/>+ 锚点邻居注入(同族进阶/跨界相似)"]
+    GX --> S5{"带型分配"}
     S5 --> B1["高分带 topBand"]
     S5 --> B2["冷启动轮转 coldStartBand<br/>(跨7基酒 按天旋转)"]
     S5 --> B3["探索带 buildExplorationBand"]
     B1 --> R["动态理由 (好喝记录式两段)"]
     B2 --> R
     B3 --> R
-    R --> OUT["discover 渲染: 高分带 + 探索带"]
+    R --> OUT["discover 渲染: 高分带 + 探索带<br/>(sessionSeen 会话内绝不重复)"]
 ```
 
-> **行为反哺（埋点 → 推荐）**：`utils/behavior` 在端侧记录 `make_complete` / `detail_view` / `recommendation_impression` 等事件；`recommend.learnFromBehavior()` 跨你调成/查看的**多杯酒**按互动量加权聚合（近期行为权重更高），产出各基酒/心情/场景的**亲和度向量**（0–1），对匹配的酒**封顶 +12 加分**，并支持"金酒+威士忌都爱"这类多重喜好。护栏：① 活跃度地板（累计加权互动 < 5 不生效，防误点噪声）；② 不反超显式偏好（仅作加成，非归一化主信号）；③ 忽略负反馈（`recommendation_swap` 划走仅记录、不进减分）；④ 探索机制（`buildExplorationBand` 在偏好明显时强制掺入 1 杯未探索基酒，防信息茧房）。详见 `DECISION_LOG.md` ADR-010。
+> **行为反哺（埋点 → 推荐）**：`utils/behavior` 在端侧记录 `make_complete` / `detail_view` / `detail_dwell` / `recommendation_dwell` 等事件；`recommend.learnFromBehavior()` 跨你调成/查看/停留的**多杯酒**按互动量加权聚合（权重 `made*2 + view + dwellUnits`，近期行为权重更高），产出各基酒/心情/场景的**亲和度向量**（0–1），对匹配的酒**封顶 +12 加分**，并支持"金酒+威士忌都爱"这类多重喜好。护栏：① 活跃度地板（累计加权互动不足不生效，防误点噪声）；② 不反超显式偏好（仅作加成，非归一化主信号）；③ 忽略负反馈（`recommendation_swap` 划走仅记录、不进减分）；④ 探索机制（`buildExplorationBand` 在偏好明显时强制掺入未探索基酒，防信息茧房）。详见 `DECISION_LOG.md` ADR-010 / ADR-012。
+
+> **会话去重（换一杯绝不重复）**：组件维护 `sessionSeen`（本次会话已展示集）作 `excludeIds` 传入引擎，候选池过滤 + 带内二次去重；50 杯目录**整轮耗尽才回绕**重洗（ADR-012）。
+
+> **图谱组合层（分数优先，图谱做组合）**：`rankWithGraph` 对**同分**酒按 `graphAffinity`（同族 0.6 + 跨界相似 0..0.4）tie-break，并以当前卡为锚点注入其同族进阶 / 跨界相似邻居 1–2 张——图谱只做组合、不改写主排序，图谱无锚点时优雅降级（ADR-011）。
 
 ### 3.3 推荐的三层职责：信号 / 算法 / 文案
 
@@ -190,6 +220,42 @@ flowchart TB
 
 > 三层边界刻意收紧：① 信号层封顶 +12 且为加成（不进分母），避免行为数据喧宾夺主；② 文案层纯展示，杜绝"为凑理由而改分"；③ 算法层对显式偏好零后端本地计算，确保离线可用、隐私不出端；已预留全局模型接入点（未来云聚合），当前为纯本地学习、不影响零后端架构。
 
+### 3.4 关系图谱（flavor-graph）：两条轴 + 三种消费方式
+
+`utils/flavor-graph` 是一张静态邻接表，**两条轴**：
+- **纵向 sameFamily**：相同基酒家族（朗姆 → 朗姆里更复杂的款），支撑"同族进阶"；
+- **横向 flavorMirror**：风味向量（酸/甜/苦/烈/清爽，弱=1/中=2/强=3）欧氏距离相近、但基酒不同（威士忌酸 ↔ 金酸酒），支撑"跨界相似"。
+
+**三种消费方式**（同一张图，三处各取所需）：
+
+| 消费方 | 用什么 | 干什么 |
+|---|---|---|
+| 推荐组合层（`recommend.rankWithGraph`） | `graphAffinity` / `collectAnchors` | 同分 tie-break + 锚点邻居注入（ADR-011） |
+| 酒柜画像（`taste-profile`） | 仅 `FLAVOR_NUM` 数值化 | 单杯主导风味结构打标（**不调距离函数**，ADR-014） |
+| 洞察卡建议（`suggestFromFavorites`） | `mirrorNeighbors` / `familyNeighbors` | "不如试试「X」"的具体推荐（跨界优先，退同族） |
+
+> 纪律：`flavorDistance` 是**酒与酒的距离**，单杯打标只取自身 5 维向量的最大维——两者语义不同，混用会让打标结果不可解释。
+
+### 3.5 酒柜口味画像（taste-profile + taste-copy）
+
+把"收藏了 17 杯却只显示形成中"的洞察卡，升级为**可解释的分类画像**：
+
+```mermaid
+flowchart LR
+    A["收藏 ids<br/>(favoritesStore)"] --> B["tagFavorites 逐杯打标<br/>family=baseSpirit(7类)<br/>flavorSig=5维最大维<br/>(并列 酸>甜>苦>烈>清爽)"]
+    B --> C["aggregate 占比聚合<br/>(精确浮点, sum===1)"]
+    C --> D{"门槛<br/>≥5杯 且 topFamilyPct≥0.20"}
+    D -->|不满足| E["降级: 形成中/刚开始<br/>(不硬造画像)"]
+    D -->|满足| F["pickProfileCard 区间桶<br/>high≥0.40 / mid≥0.20 / low"]
+    F --> G["taste-copy 45条文案库<br/>byCombo命中优先, 否则家族句+风味句"]
+    G --> H["buildInsight 返回<br/>+ filterNote 筛选联动句"]
+```
+
+- **门槛与降级**：少于 5 杯、或无明显家族倾向（6 杯六不同家族）→ 回落既有分支，绝不硬给画像；
+- **文案库分层**：`byFamily`（7 家族 × 3 桶）+ `byFlavorSig`（5 结构 × 3 桶）+ `byCombo`（9 条家族×风味的凝练联合句）；
+- **文案铁律**（详见 [`plans/taste-copy-guidelines.md`](./plans/taste-copy-guidelines.md)）：无数字、无报告腔、末句无句号、拼接前 4 字不撞头，口吻 = 微醺的调酒师；
+- **验证**：`node scripts/verify-taste-profile.js`（10 组断言含降级路径与文案规约校验）。
+
 ---
 
 ## 四、核心模块划分
@@ -198,13 +264,19 @@ flowchart TB
 
 | 页面 / 模块 | 职责 | 消费的核心 utils | 关键数据 |
 |---|---|---|---|
-| `discover` | 推荐首页：高分带 + 探索带，可切酒柜模式 | `recommend` | catalog, Storage(偏好/酒柜) |
-| `filter` | 单维度横向互斥分区筛选 | `adapter`, `taxonomy` | taxonomy 枚举 |
-| `library` | 全量酒库浏览 | `adapter` | catalog |
-| `detail` | 单杯详情：卖点 + 做法 + 导出入口 | `export-cocktail`, `adapter` | catalog 单杯 |
-| `favorites` | 酒柜 / 收藏：声明拥有度 | —（Storage 读写） | Storage |
+| `hub` | 单页容器：swiper 承载 4 个 tab，左右滑切换 | —（组合 tab-* 组件） | tabIndex |
+| `tab-discover` | 推荐首页：高分带 + 探索带，可切酒柜模式；筛选持久化水合/落盘 | `recommend`, `rec-prefs` | catalog, Storage(偏好/recPrefs/行为) |
+| `tab-filter` | 单维度横向互斥分区筛选 | `adapter`, `taxonomy` | taxonomy 枚举 |
+| `tab-library` | 全量酒库浏览 | `adapter` | catalog |
+| `tab-favorites` | 酒柜 / 收藏：口味画像卡 + 网格 + 采购入口 | `taste-profile`, `taste-copy`, `recommend`, `rec-prefs` | Storage(收藏/recPrefs/行为) |
+| `detail` | 单杯详情：卖点 + 做法 + 导出入口 + 停留埋点 | `export-cocktail`, `adapter`, `behavior` | catalog 单杯 |
 | `shopping` | 跨收藏汇总缺料采购清单 | `buying-analysis` | Storage(收藏配方) |
-| `recommend` | 多信号加权 + 行为反哺(埋点封顶+12) + 冷启动轮转 | `taxonomy`, `adapter`, `behavior` | catalog, Storage(偏好/行为) |
+| `recommend` | 多信号加权 + 行为反哺(封顶+12) + 会话去重 + 图谱组合层 | `taxonomy`, `adapter`, `behavior`, `flavor-graph` | catalog, Storage(偏好/行为) |
+| `flavor-graph` | 关系图谱：家族×风味邻接表（同族/跨界/距离） | `taxonomy` | catalog(DRINKS) |
+| `taste-profile` | 口味画像：单杯打标 + 占比聚合 + 区间选卡 | `flavor-graph`(仅 FLAVOR_NUM) | catalog, Storage(收藏) |
+| `taste-copy` | 画像文案库 45 条 + 查表（微醺调酒师口吻） | —（纯数据） | — |
+| `rec-prefs` | 显式筛选持久化（键 recPrefs） | —（Storage 读写） | Storage |
+| `behavior` | 行为埋点：浏览/点击/停留/调成/划走 | —（Storage 读写） | Storage(behaviorStore) |
 | `buying-analysis` | 采购聚合 + 买点信号 | —（读 catalog 配料） | Storage |
 | `export-cocktail` | 卖点 / 买点结构化导出文本 | —（读 catalog 单杯） | — |
 | `adapter` | 目录适配 + token 守卫回退 | `taxonomy` | catalog |
@@ -249,7 +321,7 @@ flowchart LR
 
 ## 七、关键技术决策及理由
 
-完整记录见 [`DECISION_LOG.md`](./DECISION_LOG.md)（ADR-001 ~ ADR-010）。摘要：
+完整记录见 [`DECISION_LOG.md`](./DECISION_LOG.md)（ADR-001 ~ ADR-015）。摘要：
 
 1. **零后端是约束不是红线**（ADR-001）：当前因"不会做后端"而零后端，引入云开发后解除。
 2. **深色主题默认**（ADR-002）：掩盖短板 + 贴合品类。
@@ -260,6 +332,11 @@ flowchart LR
 7. **网易云式点对点分享**（ADR-007）：个人主体即可，公开社区才需企业主体。
 8. **IA 以酒柜为主轴**（ADR-008）：重构方向。
 9. **仓库策略：公开(AGPL-3.0) + 精简集**（ADR-009）：排除构建 / 记忆目录，见 `.gitignore`。
+10. **关系图谱 = 主流程组合层**（ADR-011）：分数优先，图谱只做同分 tie-break + 锚点邻居注入；`rankWithGraph` + 注入截断修复（满带不再切掉注入卡）。
+11. **推荐会话去重 + 停留埋点**（ADR-012）：`sessionSeen`/`excludeIds` 整目录耗尽才回绕；停留（每 10s 计 1 单位）进入行为学习权重。
+12. **RecPrefs 显式筛选持久化**（ADR-013）：独立键 `recPrefs` 双轨于隐式行为学习，发现页水合/落盘并联动分析语。
+13. **酒柜口味画像 = 图谱分类打标 + 区间文案库**（ADR-014）：门槛（≥5 杯且有明确倾向）不满足即降级；文案规约禁数字/禁报告腔/末句无句号/拼接撞头防护。
+14. **swiper 内滚动用原生 scroll-view**（ADR-015）：CSS overflow 在 swiper-item 嵌套下不可靠；组件 json 必须声明 `component: true`（模拟器宽松、真机严格）。
 
 ---
 
@@ -290,6 +367,15 @@ flowchart LR
 ## 九、本地开发与上线
 
 - **本地开发**：用微信开发者工具打开本仓库（识别 `project.config.json`），即可预览 / 调试。
+- **验证脚本（Node 实跑，非编译检查）**：
+  ```bash
+  node scripts/verify-taste-profile.js           # 口味画像：打标/聚合/门槛/文案规约（10 组）
+  node scripts/verify-insight-correspondence.js  # 分析语卡与推荐卡同源联动（8 组）
+  node scripts/verify-rec-prefs-persist.js       # RecPrefs 持久化与筛选联动（9 组）
+  node scripts/verify-recommend-dedup.js         # 换一杯去重 + 图谱组合层（8 组）
+  ```
+  脚本内置 `wx` storage mock，无需开发者工具即可运行；改动 `utils/` 后建议全量跑一遍作回归。
+- **双文件纪律**：`utils/**.ts` 为文档源，DevTools 实际运行 `.js`——改导出/require 必须 `.ts`+`.js` 同步，并各跑 `node --check`。
 - **上线（提审）**：属微信平台动作，与 GitHub 无关。分步指引见 [`plans/github-setup/LAUNCH-GUIDE.md`](./plans/github-setup/LAUNCH-GUIDE.md)。
 - **路线图**：后续迭代入口见 [`plans/ROADMAP.md`](./plans/ROADMAP.md)。
 
